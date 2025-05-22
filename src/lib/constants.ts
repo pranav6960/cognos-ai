@@ -1,4 +1,4 @@
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle } from './types';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, GeographyQuestion } from './types';
 import { Puzzle, LayoutGrid, Combine, Flag, FlaskConical, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
@@ -125,7 +125,6 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
     id: 'easy-2',
     difficulty: 'Easy',
-    // Swapped rows 1 and 2 from easy-1
     board: [
       [6,0,0,1,9,5,0,0,0],
       [5,3,0,0,7,0,0,0,0],
@@ -152,7 +151,6 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
     id: 'easy-3',
     difficulty: 'Easy',
-    // Swapped columns 1 and 2 from easy-1
     board: [
       [3,5,0,0,7,0,0,0,0],
       [0,6,0,1,9,5,0,0,0],
@@ -166,7 +164,7 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
     ],
     solution: [
       [3,5,4,6,7,8,9,1,2],
-      [7,6,2,1,9,5,3,4,8], // Note: Solutions also need careful swapping
+      [7,6,2,1,9,5,3,4,8], 
       [9,1,8,3,4,2,5,6,7],
       [5,8,9,7,6,1,4,2,3],
       [2,4,6,8,5,3,7,9,1],
@@ -179,7 +177,6 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
     id: 'easy-4',
     difficulty: 'Easy',
-    // Numbers shifted +1 (9->1) from easy-1
     board: [
       [6,4,0,0,8,0,0,0,0],
       [7,0,0,2,1,6,0,0,0],
@@ -206,7 +203,6 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
     id: 'easy-5',
     difficulty: 'Easy',
-    // Swapped rows 4 and 5 from easy-1
     board: [
       [5,3,0,0,7,0,0,0,0],
       [6,0,0,1,9,5,0,0,0],
@@ -246,7 +242,7 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
     difficulty: 'Easy',
     fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',
     description: 'White to play and win material (Scholar\'s Mate threat).',
-    solution: ['Nxe5'], // Nxe5 (wins a pawn or leads to mate if Black recaptures wrongly)
+    solution: ['Nxe5'],
     turn: 'White',
   },
   {
@@ -254,7 +250,7 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
     difficulty: 'Medium',
     fen: '5rk1/1ppb2p1/p1p2q1p/2b1p2Q/4P3/2NP4/PPP2PPP/R4RK1 w - - 0 14',
     description: 'White to play and find a strong attacking move.',
-    solution: ['Qxf7+'], // Qxf7+ (leads to material advantage or checkmate)
+    solution: ['Qxf7+'],
     turn: 'White',
   },
   {
@@ -262,7 +258,7 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
     difficulty: 'Medium',
     fen: '2kr3r/pp1q1ppp/2p1bn2/8/3P4/1QB2NP1/P4PBP/R3R1K1 w - - 1 18',
     description: 'White to play and win material.',
-    solution: ['Qb4'], // Qb4 (forking rook on d8 and pawn on b7)
+    solution: ['Qb4'],
     turn: 'White',
   },
   {
@@ -270,7 +266,54 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
     difficulty: 'Hard',
     fen: '6k1/5p2/6p1/7p/7P/5qPK/8/8 b - - 1 46',
     description: 'Black to play and force a draw (stalemate).',
-    solution: ['Qh1+'], // Qh1+ (forces stalemate as Kh2 is met by Qg2# and Kg4 is met by Qg5# but white can't move king)
+    solution: ['Qh1+'],
     turn: 'Black',
   }
+];
+
+export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
+  {
+    id: 'gq-001',
+    countryName: 'Japan',
+    flagIconHint: 'Japan flag',
+    options: ['China', 'South Korea', 'Japan', 'Vietnam'],
+    correctAnswer: 'Japan',
+  },
+  {
+    id: 'gq-002',
+    countryName: 'Canada',
+    flagIconHint: 'Canada flag',
+    options: ['United States', 'Canada', 'Mexico', 'United Kingdom'],
+    correctAnswer: 'Canada',
+  },
+  {
+    id: 'gq-003',
+    countryName: 'Brazil',
+    flagIconHint: 'Brazil flag',
+    options: ['Argentina', 'Colombia', 'Brazil', 'Peru'],
+    correctAnswer: 'Brazil',
+  },
+  {
+    id: 'gq-004',
+    countryName: 'Australia',
+    flagIconHint: 'Australia flag',
+    options: ['New Zealand', 'Australia', 'Papua New Guinea', 'Indonesia'],
+    correctAnswer: 'Australia',
+  },
+  {
+    id: 'gq-005',
+    countryName: 'Germany',
+    flagIconHint: 'Germany flag',
+    options: ['France', 'Poland', 'Germany', 'Austria'],
+    correctAnswer: 'Germany',
+  },
+  // You can expand this list with up to 50 questions.
+  // Example for question 6 (not fully implemented here to keep it concise):
+  // {
+  //   id: 'gq-006',
+  //   countryName: 'India',
+  //   flagIconHint: 'India flag',
+  //   options: ['Pakistan', 'India', 'Sri Lanka', 'Bangladesh'],
+  //   correctAnswer: 'India',
+  // },
 ];

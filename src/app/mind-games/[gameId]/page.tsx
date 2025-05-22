@@ -12,10 +12,14 @@ interface GamePageProps {
   params: { gameId: string };
 }
 
-const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles']; // Games with dedicated pages
+const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles', 'geography-quiz']; // Games with dedicated pages
 
 export default function GamePage({ params }: GamePageProps) {
   if (EXCLUDED_GAMES.includes(params.gameId)) {
+    // This ensures that if a game has a dedicated page (like sudoku or chess-puzzles),
+    // this dynamic route handler doesn't try to render it.
+    // In a real app, you might redirect or show a specific message,
+    // but for now, returning null is sufficient as Next.js will render the dedicated page.
     return null; 
   }
 

@@ -44,3 +44,11 @@ export interface ChessPuzzle {
   solution: string[]; // Array of moves in algebraic notation, e.g., ["Qh5#"] or ["Nf6+", "Kg8", "Qh7#"]
   turn: 'White' | 'Black';
 }
+
+export interface GeographyQuestion {
+  id: string;
+  countryName: string;
+  flagIconHint: string; // For data-ai-hint for flag placeholder
+  options: string[]; // Array of 4 country names
+  correctAnswer: string; // The correct country name from options
+}
