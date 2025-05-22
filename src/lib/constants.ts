@@ -307,6 +307,14 @@ export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
     options: ['France', 'Poland', 'Germany', 'Austria'],
     correctAnswer: 'Germany',
   },
+  {
+    id: 'gq-006',
+    countryName: 'United States',
+    flagIconHint: 'USA flag', // Kept for consistency, but will be overridden by flagImageFileName
+    flagImageFileName: 'usa.svg', // Or 'usa.png' if you saved it as PNG
+    options: ['United States', 'Canada', 'United Kingdom', 'Liberia'],
+    correctAnswer: 'United States',
+  },
   // You can expand this list with up to 50 questions.
   // Example for question 6 (not fully implemented here to keep it concise):
   // {

@@ -30,6 +30,12 @@ export default function GeographyQuizDisplay({ question, onAnswerSelect, questio
     );
   }
 
+  const imageSrc = question.flagImageFileName
+    ? `/images/flags/${question.flagImageFileName}`
+    : `https://placehold.co/400x250.png`;
+  
+  const imageAlt = `Flag of ${question.countryName}`;
+
   return (
     <Card className="w-full max-w-2xl mx-auto shadow-lg">
       <CardHeader className="text-center">
@@ -39,13 +45,14 @@ export default function GeographyQuizDisplay({ question, onAnswerSelect, questio
       <CardContent className="space-y-6">
         <div className="relative w-full h-56 sm:h-64 md:h-72 bg-muted rounded-md overflow-hidden border border-border flex items-center justify-center">
           <Image
-            src={`https://placehold.co/400x250.png`} // Placeholder for flag image
-            alt={`Flag of ${question.countryName}`}
+            src={imageSrc}
+            alt={imageAlt}
             layout="intrinsic"
             width={400}
             height={250}
             objectFit="contain"
-            data-ai-hint={`${question.flagIconHint} flag`}
+            // Only add data-ai-hint if we are using a placeholder
+            {...(!question.flagImageFileName && { "data-ai-hint": `${question.flagIconHint} flag` })}
             className="max-h-full max-w-full"
           />
         </div>

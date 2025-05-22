@@ -49,6 +49,7 @@ export interface GeographyQuestion {
   id: string;
   countryName: string;
   flagIconHint: string; // For data-ai-hint for flag placeholder
+  flagImageFileName?: string; // Optional: filename for local flag image in public/images/flags/
   options: string[]; // Array of 4 country names
   correctAnswer: string; // The correct country name from options
 }
