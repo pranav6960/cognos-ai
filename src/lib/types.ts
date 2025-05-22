@@ -25,3 +25,13 @@ export interface UserScore {
   avatarUrl?: string; // URL to user's avatar image
   score: number;
 }
+
+// 0 represents an empty cell, numbers 1-9 for filled cells
+export type SudokuBoard = (number | 0)[][];
+
+export interface SudokuPuzzle {
+  id: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  board: SudokuBoard;
+  solution: SudokuBoard;
+}

@@ -13,6 +13,17 @@ interface GamePageProps {
 }
 
 export default function GamePage({ params }: GamePageProps) {
+  // Sudoku has its own page, this page should not render for it.
+  // Next.js routing priority will handle this if a specific page exists.
+  // This dynamic route is a fallback for other games.
+  if (params.gameId === 'sudoku') {
+    // This check might be redundant if Next.js always picks the more specific route.
+    // However, it's a safeguard. A better approach might be to filter 'sudoku'
+    // from generateStaticParams if its page is meant to be entirely separate.
+    // For now, let specific page take precedence.
+    return null; 
+  }
+
   const game = MIND_GAMES.find(g => g.id === params.gameId);
 
   if (!game) {
@@ -73,7 +84,10 @@ export default function GamePage({ params }: GamePageProps) {
 }
 
 export async function generateStaticParams() {
-  return MIND_GAMES.map((game) => ({
-    gameId: game.id,
-  }));
+  // Filter out 'sudoku' as it has its own dedicated page
+  return MIND_GAMES
+    .filter(game => game.id !== 'sudoku')
+    .map((game) => ({
+      gameId: game.id,
+    }));
 }
