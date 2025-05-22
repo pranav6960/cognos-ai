@@ -7,7 +7,7 @@ import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import ChessPuzzleDisplay from '@/components/games/ChessPuzzleDisplay';
 import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { CHESS_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { ChessPuzzle } from '@/lib/types';
