@@ -53,3 +53,30 @@ export interface GeographyQuestion {
   options: string[]; // Array of 4 country names
   correctAnswer: string; // The correct country name from options
 }
+
+export type WordDirection = 
+  | 'horizontal' 
+  | 'vertical' 
+  | 'diagonal_down_right' 
+  | 'diagonal_up_right'
+  | 'diagonal_down_left'
+  | 'diagonal_up_left';
+
+export interface WordInPuzzle {
+  text: string;
+  start: [number, number]; // [row, col]
+  end: [number, number];   // [row, col]
+  direction: WordDirection; // To help reconstruct the path for highlighting
+}
+
+export interface WordSearchPuzzle {
+  id: string;
+  difficulty: string;
+  grid: string[][]; // The 10x10 (or other size) grid of characters
+  words: WordInPuzzle[];
+}
+
+export interface CellCoordinate {
+  row: number;
+  col: number;
+}
