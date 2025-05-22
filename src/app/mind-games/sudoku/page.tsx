@@ -105,13 +105,13 @@ export default function SudokuPage() {
   };
   
   const handleNewPuzzle = () => {
-    // For now, only one puzzle. This can be expanded.
+    const nextIndex = (currentPuzzleIndex + 1) % SUDOKU_PUZZLES.length;
+    setCurrentPuzzleIndex(nextIndex);
     toast({
         title: "New Puzzle",
-        description: "Only one sample puzzle available for now. Resetting current puzzle.",
+        description: `Loading puzzle ${nextIndex + 1} of ${SUDOKU_PUZZLES.length}.`,
     });
-    setCurrentPuzzleIndex(0); // Or cycle if more puzzles: (currentPuzzleIndex + 1) % SUDOKU_PUZZLES.length
-    // Effect hook will handle resetting board
+    // Effect hook will handle resetting board state based on new currentPuzzleIndex
   };
 
   if (!gameInfo) {
@@ -150,7 +150,7 @@ export default function SudokuPage() {
               <gameInfo.lucideIcon className="mr-2 h-6 w-6 text-primary" />
               {gameInfo.name}
             </CardTitle>
-            <CardDescription>Difficulty: {currentPuzzle.difficulty}</CardDescription>
+            <CardDescription>Difficulty: {currentPuzzle.difficulty} - Puzzle {currentPuzzleIndex + 1} of {SUDOKU_PUZZLES.length}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
