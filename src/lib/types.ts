@@ -7,6 +7,7 @@ export interface Game {
   iconHint: string; // For data-ai-hint on placeholder image
   path: string;
   lucideIcon: LucideIcon;
+  coverImagePath?: string; // Optional path to a specific cover image
 }
 
 export interface Activity {
@@ -73,10 +74,4 @@ export interface WordSearchPuzzle {
   id: string;
   difficulty: string;
   grid: string[][]; // The 10x10 (or other size) grid of characters
-  words: WordInPuzzle[];
-}
-
-export interface CellCoordinate {
-  row: number;
-  col: number;
-}
+  words
