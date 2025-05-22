@@ -1,3 +1,4 @@
+
 import type { Game, Activity, SudokuPuzzle, ChessPuzzle, GeographyQuestion } from './types';
 import { Puzzle, LayoutGrid, Combine, Flag, FlaskConical, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
 
@@ -274,54 +275,92 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
 export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
   {
     id: 'gq-001',
+    countryName: 'United States',
+    flagIconHint: 'USA flag',
+    flagImageFileName: 'usa.svg',
+    options: ['United States', 'Canada', 'United Kingdom', 'Liberia'],
+    correctAnswer: 'United States',
+  },
+  {
+    id: 'gq-002',
     countryName: 'Japan',
     flagIconHint: 'Japan flag',
+    flagImageFileName: 'japan.svg',
     options: ['China', 'South Korea', 'Japan', 'Vietnam'],
     correctAnswer: 'Japan',
   },
   {
-    id: 'gq-002',
+    id: 'gq-003',
     countryName: 'Canada',
     flagIconHint: 'Canada flag',
+    flagImageFileName: 'canada.svg',
     options: ['United States', 'Canada', 'Mexico', 'United Kingdom'],
     correctAnswer: 'Canada',
   },
   {
-    id: 'gq-003',
+    id: 'gq-004',
     countryName: 'Brazil',
     flagIconHint: 'Brazil flag',
+    flagImageFileName: 'brazil.svg',
     options: ['Argentina', 'Colombia', 'Brazil', 'Peru'],
     correctAnswer: 'Brazil',
   },
   {
-    id: 'gq-004',
+    id: 'gq-005',
     countryName: 'Australia',
     flagIconHint: 'Australia flag',
+    flagImageFileName: 'australia.svg',
     options: ['New Zealand', 'Australia', 'Papua New Guinea', 'Indonesia'],
     correctAnswer: 'Australia',
   },
   {
-    id: 'gq-005',
+    id: 'gq-006',
     countryName: 'Germany',
     flagIconHint: 'Germany flag',
+    flagImageFileName: 'germany.svg',
     options: ['France', 'Poland', 'Germany', 'Austria'],
     correctAnswer: 'Germany',
   },
   {
-    id: 'gq-006',
-    countryName: 'United States',
-    flagIconHint: 'USA flag', // Kept for consistency, but will be overridden by flagImageFileName
-    flagImageFileName: 'usa.svg', // Or 'usa.png' if you saved it as PNG
-    options: ['United States', 'Canada', 'United Kingdom', 'Liberia'],
-    correctAnswer: 'United States',
+    id: 'gq-007',
+    countryName: 'France',
+    flagIconHint: 'France flag',
+    flagImageFileName: 'france.svg',
+    options: ['Spain', 'Italy', 'France', 'Belgium'],
+    correctAnswer: 'France',
   },
-  // You can expand this list with up to 50 questions.
-  // Example for question 6 (not fully implemented here to keep it concise):
+  {
+    id: 'gq-008',
+    countryName: 'India',
+    flagIconHint: 'India flag',
+    flagImageFileName: 'india.svg',
+    options: ['Pakistan', 'India', 'Bangladesh', 'Nepal'],
+    correctAnswer: 'India',
+  },
+  {
+    id: 'gq-009',
+    countryName: 'South Africa',
+    flagIconHint: 'South Africa flag',
+    flagImageFileName: 'south_africa.svg',
+    options: ['Nigeria', 'Kenya', 'South Africa', 'Egypt'],
+    correctAnswer: 'South Africa',
+  },
+  {
+    id: 'gq-010',
+    countryName: 'United Kingdom',
+    flagIconHint: 'UK flag',
+    flagImageFileName: 'uk.svg',
+    options: ['Ireland', 'United Kingdom', 'Norway', 'Denmark'],
+    correctAnswer: 'United Kingdom',
+  },
+  // You can continue adding more questions up to 50 (or more)
+  // by following the same pattern. For example:
   // {
-  //   id: 'gq-006',
-  //   countryName: 'India',
-  //   flagIconHint: 'India flag',
-  //   options: ['Pakistan', 'India', 'Sri Lanka', 'Bangladesh'],
-  //   correctAnswer: 'India',
+  //   id: 'gq-011',
+  //   countryName: 'Italy',
+  //   flagIconHint: 'Italy flag',
+  //   flagImageFileName: 'italy.svg', // You would need to add italy.svg to public/images/flags
+  //   options: ['Greece', 'Italy', 'Spain', 'Switzerland'],
+  //   correctAnswer: 'Italy',
   // },
 ];
