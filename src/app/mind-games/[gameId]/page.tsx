@@ -12,15 +12,10 @@ interface GamePageProps {
   params: { gameId: string };
 }
 
+const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles']; // Games with dedicated pages
+
 export default function GamePage({ params }: GamePageProps) {
-  // Sudoku has its own page, this page should not render for it.
-  // Next.js routing priority will handle this if a specific page exists.
-  // This dynamic route is a fallback for other games.
-  if (params.gameId === 'sudoku') {
-    // This check might be redundant if Next.js always picks the more specific route.
-    // However, it's a safeguard. A better approach might be to filter 'sudoku'
-    // from generateStaticParams if its page is meant to be entirely separate.
-    // For now, let specific page take precedence.
+  if (EXCLUDED_GAMES.includes(params.gameId)) {
     return null; 
   }
 
@@ -84,9 +79,8 @@ export default function GamePage({ params }: GamePageProps) {
 }
 
 export async function generateStaticParams() {
-  // Filter out 'sudoku' as it has its own dedicated page
   return MIND_GAMES
-    .filter(game => game.id !== 'sudoku')
+    .filter(game => !EXCLUDED_GAMES.includes(game.id))
     .map((game) => ({
       gameId: game.id,
     }));

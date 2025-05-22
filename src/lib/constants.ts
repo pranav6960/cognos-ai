@@ -1,4 +1,4 @@
-import type { Game, Activity, SudokuPuzzle } from './types';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle } from './types';
 import { Puzzle, LayoutGrid, Combine, Flag, FlaskConical, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
@@ -123,4 +123,47 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
     ]
   }
   // Add more puzzles here later
+];
+
+export const CHESS_PUZZLES: ChessPuzzle[] = [
+  {
+    id: 'cp-easy-001',
+    difficulty: 'Easy',
+    fen: 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+    description: 'Black to play and mate in 1.',
+    solution: ['Qh4#'],
+    turn: 'Black',
+  },
+  {
+    id: 'cp-easy-002',
+    difficulty: 'Easy',
+    fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',
+    description: 'White to play and win material (Scholar\'s Mate threat).',
+    solution: ['Nxe5'], // Nxe5 (wins a pawn or leads to mate if Black recaptures wrongly)
+    turn: 'White',
+  },
+  {
+    id: 'cp-medium-001',
+    difficulty: 'Medium',
+    fen: '5rk1/1ppb2p1/p1p2q1p/2b1p2Q/4P3/2NP4/PPP2PPP/R4RK1 w - - 0 14',
+    description: 'White to play and find a strong attacking move.',
+    solution: ['Qxf7+'], // Qxf7+ (leads to material advantage or checkmate)
+    turn: 'White',
+  },
+  {
+    id: 'cp-medium-002',
+    difficulty: 'Medium',
+    fen: '2kr3r/pp1q1ppp/2p1bn2/8/3P4/1QB2NP1/P4PBP/R3R1K1 w - - 1 18',
+    description: 'White to play and win material.',
+    solution: ['Qb4'], // Qb4 (forking rook on d8 and pawn on b7)
+    turn: 'White',
+  },
+  {
+    id: 'cp-hard-001',
+    difficulty: 'Hard',
+    fen: '6k1/5p2/6p1/7p/7P/5qPK/8/8 b - - 1 46',
+    description: 'Black to play and force a draw (stalemate).',
+    solution: ['Qh1+'], // Qh1+ (forces stalemate as Kh2 is met by Qg2# and Kg4 is met by Qg5# but white can't move king)
+    turn: 'Black',
+  }
 ];

@@ -35,3 +35,12 @@ export interface SudokuPuzzle {
   board: SudokuBoard;
   solution: SudokuBoard;
 }
+
+export interface ChessPuzzle {
+  id: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  fen: string; // Forsyth-Edwards Notation for the board state
+  description: string; // e.g., "White to play and mate in 2"
+  solution: string[]; // Array of moves in algebraic notation, e.g., ["Qh5#"] or ["Nf6+", "Kg8", "Qh7#"]
+  turn: 'White' | 'Black';
+}
