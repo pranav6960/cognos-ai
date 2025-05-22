@@ -319,7 +319,7 @@ export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
 const wordSearchGridActual: string[][] = [
     //0    1    2    3    4    5    6    7    8    9
     ['R', 'E', 'A', 'C', 'T', 'N', 'X', 'Y', 'Z', 'S'], // REACT
-    ['A', 'G', 'E', 'N', 'T', 'E', 'A', 'B', 'C', 'H'], // AGENT
+    ['A', 'G', 'E', 'N', 'T', 'E', 'A', 'B', 'C', 'H'], // AGENT, SHADCN (down)
     ['C', 'O', 'D', 'E', 'P', 'X', 'P', 'D', 'E', 'A'], // CODE APP
     ['F', 'L', 'O', 'W', 'A', 'T', 'L', 'F', 'G', 'D'], // FLOW
     ['J', 'S', 'F', 'U', 'N', 'J', 'W', 'H', 'I', 'C'], // FUN NEXTJS(JS part)
@@ -331,9 +331,17 @@ const wordSearchGridActual: string[][] = [
 ];
 
 const createPlaceholderGrid = (): string[][] => Array(10).fill(null).map(() => Array(10).fill('X'));
-const createPlaceholderWords = (puzzleNum: number): WordSearchPuzzle['words'] => 
-  Array(10).fill(null).map((_, i) => ({
-    text: `PUZZLE${puzzleNum}WORD${i+1}`,
+
+const natureWords = ["FOREST", "RIVER", "MOUNTAIN", "OCEAN", "VALLEY", "DESERT", "GLACIER", "VOLCANO", "MEADOW", "CANYON"];
+const techWords = ["LAPTOP", "ROBOT", "INTERNET", "SOFTWARE", "SENSOR", "DRONE", "CIRCUIT", "NETWORK", "QUANTUM", "SERVER"];
+const spaceWords = ["GALAXY", "PLANET", "COMET", "METEOR", "ORBIT", "ROCKET", "NEBULA", "ECLIPSE", "GRAVITY", "ASTEROID"];
+const foodWords = ["PIZZA", "BURGER", "NOODLES", "SANDWICH", "PANCAKE", "SALAD", "TACOS", "MUFFIN", "CHICKEN", "SUSHI"];
+const sportsWords = ["CRICKET", "TENNIS", "SOCCER", "HOCKEY", "BASEBALL", "BADMINTON", "GOLF", "SWIMMING", "CYCLING", "BOXING"];
+
+
+const createPlaceholderWords = (words: string[]): WordSearchPuzzle['words'] => 
+  words.map((word) => ({
+    text: word.toUpperCase(), // Ensure words are uppercase to match typical grid style
     start: [0,0] as [number, number], // Placeholder
     end: [0,0] as [number, number], // Placeholder
     direction: 'horizontal' as 'horizontal' // Placeholder
@@ -348,7 +356,7 @@ export const WORD_SEARCH_PUZZLES_ACTUAL: WordSearchPuzzle[] = [
       { text: 'REACT', start: [0, 0], end: [0, 4], direction: 'horizontal' },
       { text: 'AGENT', start: [1, 0], end: [1, 4], direction: 'horizontal' },
       { text: 'CODE', start: [2, 0], end: [2, 3], direction: 'horizontal' },
-      { text: 'APP', start: [2, 4], end: [2, 6], direction: 'horizontal' },
+      { text: 'APP', start: [2, 4], end: [2, 6], direction: 'horizontal' }, // Assuming APP is 3 letters
       { text: 'FUN', start: [4, 2], end: [4, 4], direction: 'horizontal' },
       { text: 'NEXTJS', start: [5, 1], end: [5, 6], direction: 'horizontal' },
       { text: 'TAILWIND', start: [6, 0], end: [6, 7], direction: 'horizontal' },
@@ -360,33 +368,33 @@ export const WORD_SEARCH_PUZZLES_ACTUAL: WordSearchPuzzle[] = [
   },
   {
     id: 'ws-puzzle-2',
-    difficulty: 'Custom',
+    difficulty: 'Nature Theme',
     grid: createPlaceholderGrid(),
-    words: createPlaceholderWords(2),
+    words: createPlaceholderWords(natureWords),
   },
   {
     id: 'ws-puzzle-3',
-    difficulty: 'Custom',
+    difficulty: 'Technology Theme',
     grid: createPlaceholderGrid(),
-    words: createPlaceholderWords(3),
+    words: createPlaceholderWords(techWords),
   },
   {
     id: 'ws-puzzle-4',
-    difficulty: 'Custom',
+    difficulty: 'Space Theme',
     grid: createPlaceholderGrid(),
-    words: createPlaceholderWords(4),
+    words: createPlaceholderWords(spaceWords),
   },
   {
     id: 'ws-puzzle-5',
-    difficulty: 'Custom',
+    difficulty: 'Food Theme',
     grid: createPlaceholderGrid(),
-    words: createPlaceholderWords(5),
+    words: createPlaceholderWords(foodWords),
   },
   {
     id: 'ws-puzzle-6',
-    difficulty: 'Custom',
+    difficulty: 'Sports Theme',
     grid: createPlaceholderGrid(),
-    words: createPlaceholderWords(6),
+    words: createPlaceholderWords(sportsWords),
   }
 ];
 
@@ -416,3 +424,4 @@ additionalCountries.forEach(country => {
     });
   }
 });
+
