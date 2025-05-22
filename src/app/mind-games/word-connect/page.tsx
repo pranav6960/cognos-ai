@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { WORD_SEARCH_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { WordSearchPuzzle, WordInPuzzle, CellCoordinate, WordDirection } from '@/lib/types';
 import { ArrowLeft, RefreshCw, Lightbulb, CheckCircle, ListChecks, Palette } from 'lucide-react';
+import { cn } from '@/lib/utils'; // Added import for cn
 
 const pathHighlightColors = [
   'bg-yellow-400/70', 'bg-blue-400/70', 'bg-green-400/70', 
@@ -215,3 +216,4 @@ export default function WordConnectPage() {
     </AppLayout>
   );
 }
+
