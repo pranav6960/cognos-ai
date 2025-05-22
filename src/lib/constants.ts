@@ -318,35 +318,75 @@ export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
 
 const wordSearchGridActual: string[][] = [
     //0    1    2    3    4    5    6    7    8    9
-    ['R', 'E', 'A', 'C', 'T', 'S', 'A', 'B', 'C', 'S'], // REACT ---- SHADCN col 9
-    ['A', 'N', 'X', 'Y', 'Z', 'F', 'D', 'E', 'F', 'H'], //             . FLOW[0]
-    ['A', 'G', 'E', 'N', 'T', 'U', 'L', 'H', 'I', 'A'], // AGENT       . FLOW[1]
-    ['N', 'E', 'S', 'T', 'U', 'D', 'I', 'O', 'K', 'D'], //   STUDIO    . FLOW[2]
-    ['O', 'F', 'F', 'U', 'N', 'P', 'I', 'P', 'W', 'C'], //     FUN     . FLOW[3]
-    ['P', 'N', 'E', 'X', 'T', 'J', 'S', 'T', 'U', 'N'], //  NEXTJS --- SHADCN col 9 ends
-    ['Q', 'T', 'A', 'I', 'L', 'W', 'I', 'N', 'D', 'P'], //  TAILWIND
-    ['G', 'U', 'B', 'E', 'D', 'H', 'J', 'K', 'L', 'Z'], // GUBED (DEBUG backwards)
-    ['X', 'C', 'G', 'E', 'N', 'K', 'I', 'T', 'E', 'R'], //   GENKIT
-    ['Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G']
+    ['R', 'E', 'A', 'C', 'T', 'N', 'X', 'Y', 'Z', 'S'], // REACT
+    ['A', 'G', 'E', 'N', 'T', 'E', 'A', 'B', 'C', 'H'], // AGENT
+    ['C', 'O', 'D', 'E', 'P', 'X', 'P', 'D', 'E', 'A'], // CODE APP
+    ['F', 'L', 'O', 'W', 'A', 'T', 'L', 'F', 'G', 'D'], // FLOW
+    ['J', 'S', 'F', 'U', 'N', 'J', 'W', 'H', 'I', 'C'], // FUN NEXTJS(JS part)
+    ['P', 'N', 'E', 'X', 'T', 'S', 'I', 'J', 'K', 'N'], // NEXTJS(NEXT part)
+    ['T', 'A', 'I', 'L', 'W', 'I', 'N', 'D', 'L', 'M'], // TAILWIND
+    ['D', 'E', 'B', 'U', 'G', 'C', 'D', 'E', 'F', 'Q'], // DEBUG
+    ['G', 'E', 'N', 'K', 'I', 'T', 'G', 'H', 'I', 'R'], // GENKIT
+    ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
 ];
+
+const createPlaceholderGrid = (): string[][] => Array(10).fill(null).map(() => Array(10).fill('X'));
+const createPlaceholderWords = (puzzleNum: number): WordSearchPuzzle['words'] => 
+  Array(10).fill(null).map((_, i) => ({
+    text: `PUZZLE${puzzleNum}WORD${i+1}`,
+    start: [0,0] as [number, number], // Placeholder
+    end: [0,0] as [number, number], // Placeholder
+    direction: 'horizontal' as 'horizontal' // Placeholder
+  }));
 
 export const WORD_SEARCH_PUZZLES_ACTUAL: WordSearchPuzzle[] = [
   {
-    id: 'ws-puzzle-1',
+    id: 'ws-puzzle-1', // Original puzzle
     difficulty: 'Medium',
-    grid: wordSearchGridActual,
+    grid: wordSearchGridActual, // The actual grid you designed
     words: [
       { text: 'REACT', start: [0, 0], end: [0, 4], direction: 'horizontal' },
-      { text: 'AGENT', start: [2, 0], end: [2, 4], direction: 'horizontal' },
-      { text: 'STUDIO', start: [3, 2], end: [3, 7], direction: 'horizontal' },
+      { text: 'AGENT', start: [1, 0], end: [1, 4], direction: 'horizontal' },
+      { text: 'CODE', start: [2, 0], end: [2, 3], direction: 'horizontal' },
+      { text: 'APP', start: [2, 4], end: [2, 6], direction: 'horizontal' },
       { text: 'FUN', start: [4, 2], end: [4, 4], direction: 'horizontal' },
       { text: 'NEXTJS', start: [5, 1], end: [5, 6], direction: 'horizontal' },
-      { text: 'TAILWIND', start: [6, 1], end: [6, 8], direction: 'horizontal' },
+      { text: 'TAILWIND', start: [6, 0], end: [6, 7], direction: 'horizontal' },
       { text: 'SHADCN', start: [0, 9], end: [5, 9], direction: 'vertical' },
-      { text: 'GENKIT', start: [8, 2], end: [8, 7], direction: 'horizontal' },
-      { text: 'FLOW', start: [1, 5], end: [4, 8], direction: 'diagonal_down_right' },
-      { text: 'DEBUG', start: [7, 4], end: [7, 0], direction: 'horizontal' }, // Start col > End col indicates backwards
+      { text: 'GENKIT', start: [8, 0], end: [8, 5], direction: 'horizontal' },
+      { text: 'FLOW', start: [3, 0], end: [3, 3], direction: 'horizontal' },
+      { text: 'DEBUG', start: [7, 0], end: [7, 4], direction: 'horizontal' },
     ],
+  },
+  {
+    id: 'ws-puzzle-2',
+    difficulty: 'Custom',
+    grid: createPlaceholderGrid(),
+    words: createPlaceholderWords(2),
+  },
+  {
+    id: 'ws-puzzle-3',
+    difficulty: 'Custom',
+    grid: createPlaceholderGrid(),
+    words: createPlaceholderWords(3),
+  },
+  {
+    id: 'ws-puzzle-4',
+    difficulty: 'Custom',
+    grid: createPlaceholderGrid(),
+    words: createPlaceholderWords(4),
+  },
+  {
+    id: 'ws-puzzle-5',
+    difficulty: 'Custom',
+    grid: createPlaceholderGrid(),
+    words: createPlaceholderWords(5),
+  },
+  {
+    id: 'ws-puzzle-6',
+    difficulty: 'Custom',
+    grid: createPlaceholderGrid(),
+    words: createPlaceholderWords(6),
   }
 ];
 

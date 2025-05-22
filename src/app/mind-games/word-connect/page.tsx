@@ -1,3 +1,4 @@
+
 // src/app/mind-games/word-connect/page.tsx
 "use client";
 
@@ -12,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { WORD_SEARCH_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { WordSearchPuzzle, WordInPuzzle, CellCoordinate, WordDirection } from '@/lib/types';
 import { ArrowLeft, RefreshCw, Lightbulb, CheckCircle, ListChecks, Palette } from 'lucide-react';
-import { cn } from '@/lib/utils'; // Added import for cn
+import { cn } from '@/lib/utils'; 
 
 const pathHighlightColors = [
   'bg-yellow-400/70', 'bg-blue-400/70', 'bg-green-400/70', 
@@ -52,10 +53,28 @@ export default function WordConnectPage() {
     while (true) {
       path.push({ row: r, col: c });
       if (r === end.row && c === end.col) break;
-      if ((direction.startsWith('diagonal') || direction === 'vertical') && r !== end.row) r += dr;
-      if ((direction.startsWith('diagonal') || direction === 'horizontal') && c !== end.col) c += dc;
-       // Safety break for misconfigured words or issues
-      if (path.length > Math.max(currentPuzzle.grid.length, currentPuzzle.grid[0]?.length || 0) * 2) break;
+      
+      // Determine movement based on direction
+      let moved = false;
+      if (direction === 'horizontal' || direction === 'diagonal_down_right' || direction === 'diagonal_up_right' || direction === 'diagonal_down_left' || direction === 'diagonal_up_left') {
+        if (c !== end.col) {
+          c += dc;
+          moved = true;
+        }
+      }
+      if (direction === 'vertical' || direction === 'diagonal_down_right' || direction === 'diagonal_up_right' || direction === 'diagonal_down_left' || direction === 'diagonal_up_left') {
+         if (r !== end.row) {
+          r += dr;
+          moved = true;
+        }
+      }
+
+      // If direction is strictly horizontal or vertical but one dimension is already matched, stop early for that dimension
+      if (direction === 'horizontal' && r !== end.row) break; // Should not happen if word is truly horizontal
+      if (direction === 'vertical' && c !== end.col) break; // Should not happen if word is truly vertical
+      
+       // Safety break for misconfigured words or issues, or if no move was made
+      if (path.length > Math.max(currentPuzzle.grid.length, currentPuzzle.grid[0]?.length || 0) * 2 || !moved) break;
     }
     return path;
   };
@@ -79,15 +98,21 @@ export default function WordConnectPage() {
           (wordDef.start[0] === endCell.row && wordDef.start[1] === endCell.col && wordDef.end[0] === startCell.row && wordDef.end[1] === startCell.col);
 
         if (potentialMatch) {
-          const wordPath = getPathCells(
-            {row: wordDef.start[0], col: wordDef.start[1]}, 
-            {row: wordDef.end[0], col: wordDef.end[1]},
-            wordDef.direction
-          );
+          // For reversed selection, use wordDef's start/end for path generation
+          const pathStart = {row: wordDef.start[0], col: wordDef.start[1]};
+          const pathEnd = {row: wordDef.end[0], col: wordDef.end[1]};
+
+          const wordPath = getPathCells(pathStart, pathEnd, wordDef.direction);
           
           let extractedWord = "";
           for (const cell of wordPath) {
-            extractedWord += currentPuzzle.grid[cell.row][cell.col];
+             if(currentPuzzle.grid[cell.row] && currentPuzzle.grid[cell.row][cell.col]) {
+                extractedWord += currentPuzzle.grid[cell.row][cell.col];
+             } else {
+                // Invalid cell access, likely bad path or grid
+                extractedWord = "INVALID_PATH"; 
+                break;
+             }
           }
           
           if (extractedWord === wordDef.text) {
@@ -135,7 +160,7 @@ export default function WordConnectPage() {
     // useEffect will handle resetting game state
      toast({
         title: "New Puzzle",
-        description: `Loading puzzle ${nextIndex + 1} of ${WORD_SEARCH_PUZZLES.length}. Currently, there's only one sample puzzle.`,
+        description: `Loading puzzle ${nextIndex + 1} of ${WORD_SEARCH_PUZZLES.length}.`,
     });
   };
 
@@ -163,7 +188,7 @@ export default function WordConnectPage() {
       
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         <div className="flex-grow w-full lg:max-w-xl"> {/* Adjusted for larger grid potentially */}
-          <PageTitle>{gameInfo.name}</PageTitle>
+          <PageTitle>{gameInfo.name} - Puzzle {currentPuzzleIndex + 1}</PageTitle>
           <WordSearchDisplay 
             grid={currentPuzzle.grid}
             onCellClick={handleCellClick}
@@ -178,7 +203,7 @@ export default function WordConnectPage() {
               <ListChecks className="mr-2 h-6 w-6 text-primary" />
               Words to Find
             </CardTitle>
-            <CardDescription>Difficulty: {currentPuzzle.difficulty} - Puzzle {currentPuzzleIndex + 1}</CardDescription>
+            <CardDescription>Difficulty: {currentPuzzle.difficulty} - {foundWords.length}/{wordsToFindList.length} Found</CardDescription>
              {allWordsFound && (
                 <p className="text-green-600 font-semibold flex items-center mt-2">
                     <CheckCircle className="mr-2 h-5 w-5" /> All words found!
@@ -209,6 +234,11 @@ export default function WordConnectPage() {
                  <p className="text-xs text-muted-foreground pt-2">
                     Click the first and last letter of a word to select it. Words can be horizontal, vertical, or diagonal.
                  </p>
+                 {currentPuzzle.difficulty === 'Custom' && (
+                    <p className="text-xs text-yellow-600 dark:text-yellow-400 pt-1">
+                        Note: This is a placeholder puzzle. You'll need to design the grid and word placements.
+                    </p>
+                 )}
             </div>
           </CardContent>
         </Card>
@@ -216,4 +246,3 @@ export default function WordConnectPage() {
     </AppLayout>
   );
 }
-
