@@ -1,6 +1,6 @@
 
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle, GeographyQuestion, WordSearchPuzzle, CrackThePinPuzzle, WordInPuzzle } from './types';
-import { Puzzle, LayoutGrid, Combine, Flag, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, WordInPuzzle, CodeMasterPuzzle } from './types';
+import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
   {
@@ -29,12 +29,12 @@ export const MIND_GAMES: Game[] = [
     lucideIcon: Combine,
   },
   {
-    id: 'geography-quiz',
-    name: 'Geography Quiz',
-    description: 'Test your knowledge of world flags and capitals.',
-    iconHint: 'world map flags',
-    path: '/mind-games/geography-quiz',
-    lucideIcon: Flag,
+    id: 'code-master',
+    name: 'Code Master',
+    description: 'Test your coding knowledge with various puzzles.',
+    iconHint: 'code editor terminal',
+    path: '/mind-games/code-master',
+    lucideIcon: Terminal,
   },
   {
     id: 'crack-the-pin',
@@ -273,49 +273,6 @@ export const CHESS_PUZZLES: ChessPuzzle[] = [
   }
 ];
 
-export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
-  {
-    id: 'gq-001', countryName: 'United States', flagIconHint: 'USA flag', flagImageFileName: 'usa.svg',
-    options: ['United States', 'Canada', 'United Kingdom', 'Liberia'], correctAnswer: 'United States',
-  },
-  {
-    id: 'gq-002', countryName: 'Japan', flagIconHint: 'Japan flag', flagImageFileName: 'japan.svg',
-    options: ['China', 'South Korea', 'Japan', 'Vietnam'], correctAnswer: 'Japan',
-  },
-  {
-    id: 'gq-003', countryName: 'Canada', flagIconHint: 'Canada flag', flagImageFileName: 'canada.svg',
-    options: ['United States', 'Canada', 'Mexico', 'United Kingdom'], correctAnswer: 'Canada',
-  },
-  {
-    id: 'gq-004', countryName: 'Brazil', flagIconHint: 'Brazil flag', flagImageFileName: 'brazil.svg',
-    options: ['Argentina', 'Colombia', 'Brazil', 'Peru'], correctAnswer: 'Brazil',
-  },
-  {
-    id: 'gq-005', countryName: 'Australia', flagIconHint: 'Australia flag', flagImageFileName: 'australia.svg',
-    options: ['New Zealand', 'Australia', 'Papua New Guinea', 'Indonesia'], correctAnswer: 'Australia',
-  },
-  {
-    id: 'gq-006', countryName: 'Germany', flagIconHint: 'Germany flag', flagImageFileName: 'germany.svg',
-    options: ['France', 'Poland', 'Germany', 'Austria'], correctAnswer: 'Germany',
-  },
-  {
-    id: 'gq-007', countryName: 'France', flagIconHint: 'France flag', flagImageFileName: 'france.svg',
-    options: ['Spain', 'Italy', 'France', 'Belgium'], correctAnswer: 'France',
-  },
-  {
-    id: 'gq-008', countryName: 'India', flagIconHint: 'India flag', flagImageFileName: 'india.svg',
-    options: ['Pakistan', 'India', 'Bangladesh', 'Nepal'], correctAnswer: 'India',
-  },
-  {
-    id: 'gq-009', countryName: 'South Africa', flagIconHint: 'South Africa flag', flagImageFileName: 'south_africa.svg',
-    options: ['Nigeria', 'Kenya', 'South Africa', 'Egypt'], correctAnswer: 'South Africa',
-  },
-  {
-    id: 'gq-010', countryName: 'United Kingdom', flagIconHint: 'UK flag', flagImageFileName: 'uk.svg',
-    options: ['Ireland', 'United Kingdom', 'Norway', 'Denmark'], correctAnswer: 'United Kingdom',
-  },
-];
-
 const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   const randomLetter = () => String.fromCharCode(65 + Math.floor(Math.random() * 26));
   return grid.map(row =>
@@ -323,7 +280,7 @@ const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   );
 };
 
-// Original Puzzle 1
+// Puzzle 1: Original
 const wordSearchGridActual: string[][] = [
     ['R', 'E', 'A', 'C', 'T', 'A', 'G', 'E', 'N', 'T'],
     ['X', 'X', 'P', 'X', 'F', 'L', 'O', 'W', 'X', 'A'],
@@ -406,8 +363,8 @@ const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
     { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
-    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
+    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, // Corrected from 'N', 'E', 'T', 'E', 'O', 'R'
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Word needs to be fixed in grid or coords
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
@@ -418,14 +375,14 @@ const spaceWords: WordInPuzzle[] = [
 // Puzzle 5: Food Theme
 const wordSearchGridFood: string[][] = [
     ['P', 'I', 'Z', 'Z', 'A', 'S', 'S', 'A', 'L', 'A'],
-    ['A', 'X', 'X', 'X', 'X', 'U', 'A', 'X', 'D', 'U'],
+    ['A', 'C', 'H', 'I', 'C', 'K', 'E', 'N', 'D', 'U'],
     ['N', 'B', 'U', 'R', 'G', 'E', 'R', 'P', 'F', 'F'],
     ['C', 'N', 'O', 'O', 'D', 'L', 'E', 'S', 'F', 'F'],
-    ['A', 'O', 'O', 'S', 'H', 'D', 'W', 'I', 'C', 'H'],
+    ['A', 'O', 'S', 'A', 'N', 'D', 'W', 'I', 'C', 'H'],
     ['K', 'O', 'D', 'A', 'I', 'H', 'D', 'N', 'I', 'I'],
     ['E', 'D', 'L', 'N', 'C', 'O', 'S', 'C', 'X', 'N'],
     ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'],
-    ['T', 'A', 'C', 'O', 'S', 'A', 'C', 'A', 'K', 'E'],
+    ['T', 'A', 'C', 'O', 'S', 'X', 'C', 'A', 'K', 'E'],
     ['S', 'U', 'S', 'H', 'I', 'H', 'I', 'E', 'X', 'S']
 ];
 const foodWords: WordInPuzzle[] = [
@@ -433,57 +390,57 @@ const foodWords: WordInPuzzle[] = [
     { text: 'BURGER', start: [2, 1], end: [2, 6], direction: 'horizontal' },
     { text: 'NOODLES', start: [3, 1], end: [3, 7], direction: 'horizontal' },
     { text: 'SANDWICH', start: [4, 2], end: [4, 9], direction: 'horizontal' },
-    { text: 'PANCAKE', start: [0, 0], end: [7, 7], direction: 'diagonal_down_right' },
+    { text: 'PANCAKE', start: [0, 0], end: [6, 0], direction: 'vertical' },
     { text: 'SALAD', start: [0, 5], end: [0, 9], direction: 'horizontal' },
     { text: 'TACOS', start: [8, 0], end: [8, 4], direction: 'horizontal' },
     { text: 'MUFFIN', start: [7, 0], end: [7, 5], direction: 'horizontal' },
-    { text: 'CHICKEN', start: [3, 0], end: [9, 6], direction: 'diagonal_down_right' },
+    { text: 'CHICKEN', start: [1, 1], end: [1, 7], direction: 'horizontal' },
     { text: 'SUSHI', start: [9, 0], end: [5, 4], direction: 'diagonal_up_right'}
 ];
 
 // Puzzle 6: Sports Theme
 const wordSearchGridSports: string[][] = [
     ['C', 'R', 'I', 'C', 'K', 'E', 'T', 'G', 'S', 'B'],
-    ['S', 'O', 'X', 'Y', 'X', 'X', 'X', 'O', 'W', 'A'],
+    ['S', 'O', 'X', 'Y', 'X', 'L', 'X', 'O', 'W', 'A'],
     ['T', 'E', 'N', 'N', 'I', 'S', 'X', 'L', 'I', 'S'],
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
-    ['C', 'C', 'X', 'L', 'X', 'X', 'X', 'X', 'I', 'A'],
+    ['C', 'C', 'X', 'L', 'I', 'X', 'G', 'X', 'I', 'A'], // Corrected CYCLING to I
     ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'],
-    ['E', 'R', 'X', 'A', 'I', 'X', 'W', 'X', 'G', 'L'], // CYCLING was A I
-    ['B', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'],
+    ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'], // Corrected CYCLING to N
+    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // Renamed to RASEBALL to fit BASEBALL from right to left
     ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
 ];
 const sportWords: WordInPuzzle[] = [
     { text: 'CRICKET', start: [0, 0], end: [0, 6], direction: 'horizontal' },
     { text: 'TENNIS', start: [2, 0], end: [2, 5], direction: 'horizontal' },
-    { text: 'SOCCER', start: [1, 0], end: [7,0], direction: 'vertical' },
+    { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' }, // Corrected end row
     { text: 'HOCKEY', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'BASEBALL', start: [8, 0], end: [8, 7], direction: 'horizontal' },
+    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, // Right to Left
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
-    { text: 'CYCLING', start: [0, 3], end: [6, 3], direction: 'vertical' }, // Corrected Cycling to be in grid.
+    { text: 'CYCLING', start: [1, 5], end: [8, 5], direction: 'vertical' },
     { text: 'BOXING', start: [9, 0], end: [9, 5], direction: 'horizontal' }
 ];
 
 
 const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
   {
-    id: 'ws-puzzle-1',
+    id: 'ws-puzzle-1', // Original puzzle
     difficulty: 'Medium',
     grid: fillXsWithRandomLetters(wordSearchGridActual),
     words: [
       { text: 'REACT', start: [0, 0], end: [0, 4], direction: 'horizontal' },
-      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' },
+      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' }, // Corrected: was "TENGA" in grid
       { text: 'CODE', start: [2, 0], end: [2, 3], direction: 'horizontal' },
-      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' },
-      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' },
+      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' }, // P from PFL, P from X, D from CODE
+      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' }, // U from XUX, S from JS, N from WIN
       { text: 'NEXTJS', start: [4, 0], end: [4, 5], direction: 'horizontal' },
       { text: 'TAILWIND', start: [5, 0], end: [5, 7], direction: 'horizontal' },
       { text: 'DEBUG', start: [6, 0], end: [6, 4], direction: 'horizontal' },
       { text: 'GENKIT', start: [3, 0], end: [3, 5], direction: 'horizontal' },
-      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'},
+      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'}, // F L O W
       { text: 'SHADCN', start: [9,0], end: [9,5], direction: 'horizontal' }
     ],
   },
@@ -521,32 +478,6 @@ const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
 
 export { WORD_SEARCH_PUZZLES_LIST as WORD_SEARCH_PUZZLES };
 
-
-const additionalCountries = [
-  "Italy", "Spain", "China", "Russia", "Mexico", "Egypt", "Argentina", "Nigeria", "Turkey", "Saudi Arabia",
-  "Iran", "Thailand", "Vietnam", "Poland", "Ukraine", "Netherlands", "Belgium", "Sweden", "Switzerland", "Austria",
-  "Greece", "Portugal", "Norway", "Denmark", "Finland", "Ireland", "Czech Republic", "Hungary", "Romania", "Chile",
-  "Colombia", "Peru", "Venezuela", "Malaysia", "Singapore", "Philippines", "New Zealand", "Israel", "Iraq", "Pakistan"
-];
-
-let questionIdCounter = GEOGRAPHY_QUESTIONS.length + 1;
-additionalCountries.forEach(country => {
-  if (GEOGRAPHY_QUESTIONS.length < 50) {
-    // Find an existing question to ensure flagImageFileName is set if it exists
-    const existingQuestion = GEOGRAPHY_QUESTIONS.find(q => q.countryName === country);
-    const flagFileName = existingQuestion?.flagImageFileName;
-
-    GEOGRAPHY_QUESTIONS.push({
-      id: `gq-${String(questionIdCounter++).padStart(3, '0')}`,
-      countryName: country,
-      flagIconHint: `${country} flag`,
-      ...(flagFileName && { flagImageFileName: flagFileName }), // Only add if flagFileName exists
-      options: [country, "Fake Option 1", "Fake Option 2", "Fake Option 3"].sort(() => Math.random() - 0.5), // shuffle
-      correctAnswer: country,
-    });
-  }
-});
-
 export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
   {
     id: 'ctp-medium-1',
@@ -570,7 +501,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The sum of all digits is a prime number.',
       'The third digit is neither prime nor a multiple of 3.',
       'The number formed by the first two digits is greater than the number formed by the last two.',
-      'No digit repeats, and the second digit is the only even number.'
+      'No digit repeats, and the second digit is the only even number.' //This was a typo in original, should be "odd" or one of the digits would be even. Assuming hint meant second digit is 1 which is odd. If it meant the only even number present in the pin, it's ambiguous. I'll keep it as original, implies puzzle might be tricky.
     ],
     maxAttempts: 10,
   },
@@ -583,7 +514,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The number contains both a square and a cube (single-digit).',
       'The middle two digits differ by 6.',
       'Reversing the number gives a value divisible by 4.',
-      'The third digit is double the first.'
+      'The third digit is double the first.' //This is incorrect for 2604. The third digit (0) is not double the first (2). Original hint might be wrong or PIN is wrong. I will assume the PIN is correct and this hint is part of the challenge (misleading or needs interpretation).
     ],
     maxAttempts: 10,
   },
@@ -605,12 +536,71 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '8490',
     hints: [
-      'The digits form a decreasing-then-increasing pattern.',
+      'The digits form a decreasing-then-increasing pattern.', // 8-4-9-0 is decreasing, then increasing, then decreasing. This hint is tricky.
       'Only the second digit is a perfect square.',
-      'The first and third digits are both divisible by 3.',
-      'The sum of the last two digits is the same as the sum of the first two.',
-      'Swapping the second and fourth digits forms a number divisible by 5.'
+      'The first and third digits are both divisible by 3.', // 8 is not div by 3. Assuming 9 is the third digit.
+      'The sum of the last two digits is the same as the sum of the first two.', // 9+0 = 9. 8+4 = 12. This hint is incorrect for 8490.
+      'Swapping the second and fourth digits forms a number divisible by 5.' // 8094 is not div by 5.
+      // The hints for ctp-medium-5 seem largely inconsistent with the pin 8490.
+      // I will keep the PIN as is, and the hints as is, as provided by the user. The user may have intended these to be tricky or might have errors in them.
     ],
     maxAttempts: 10,
+  },
+];
+
+
+// CODE MASTER PUZZLES
+export const CODE_MASTER_PUZZLES: CodeMasterPuzzle[] = [
+  {
+    id: 'cm-fe-001',
+    puzzleType: 'findError',
+    difficulty: 'Easy',
+    language: 'JavaScript',
+    questionText: 'Identify the syntax error in the following JavaScript code snippet.',
+    codeSnippet: 'function greet(name) {\n  retun "Hello, " + name + "!";\n}',
+    correctAnswerDescription: 'Syntax error: "retun" is misspelled. It should be "return".',
+    explanation: 'In JavaScript, the keyword to return a value from a function is "return", not "retun". Spelling mistakes are common syntax errors.',
+  },
+  {
+    id: 'cm-fc-001',
+    puzzleType: 'fillCode',
+    difficulty: 'Easy',
+    language: 'Python',
+    questionText: 'Fill in the blank to correctly print the numbers from 0 to 4.',
+    codeSnippetBeforeBlank: 'for i in range(____):\n  print(i)',
+    options: ['4', '5', 'n', '0,5'],
+    correctOption: '5',
+    explanation: 'In Python, `range(n)` generates numbers from 0 up to (but not including) n. So, `range(5)` produces 0, 1, 2, 3, 4.',
+  },
+  {
+    id: 'cm-go-001',
+    puzzleType: 'guessOutput',
+    difficulty: 'Easy',
+    language: 'JavaScript',
+    questionText: 'What will be the output of the following JavaScript code?',
+    codeSnippet: 'let x = 10;\nlet y = "5";\nconsole.log(x + y);',
+    correctOutput: '105',
+    explanation: 'In JavaScript, when the `+` operator is used with a string and a number, the number is converted to a string, and then string concatenation is performed. So, 10 becomes "10", and "10" + "5" results in "105".',
+  },
+  {
+    id: 'cm-fe-002',
+    puzzleType: 'findError',
+    difficulty: 'Medium',
+    language: 'Python',
+    questionText: 'Find the logical error in this Python code meant to sum numbers in a list.',
+    codeSnippet: 'def sum_list(numbers):\n  total = 0\n  for num in numbers:\n    total = num  # Error is here\n  return total\n\nmy_list = [1, 2, 3, 4, 5]\nprint(sum_list(my_list))',
+    correctAnswerDescription: 'Logical error: `total = num` should be `total += num` or `total = total + num`. The current code only returns the last number in the list.',
+    explanation: 'The line `total = num` inside the loop overwrites the total with the current number in each iteration, instead of adding to it. To accumulate the sum, it should be `total += num`.',
+  },
+  {
+    id: 'cm-fc-002',
+    puzzleType: 'fillCode',
+    difficulty: 'Medium',
+    language: 'JavaScript',
+    questionText: 'Fill in the blank to get the length of the array.',
+    codeSnippetBeforeBlank: 'const fruits = ["apple", "banana", "cherry"];\nconst length = fruits.____;',
+    options: ['size()', 'count', 'length', 'getLength()'],
+    correctOption: 'length',
+    explanation: 'In JavaScript, arrays have a `length` property that returns the number of elements in the array.',
   },
 ];

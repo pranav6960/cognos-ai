@@ -31,7 +31,7 @@ export default function ModulesPage() {
                 <li>Chess Puzzles</li>
                 <li>Sudoku</li>
                 <li>Word Connect</li>
-                <li>Geography Quiz</li>
+                <li>Code Master</li>
                 <li>Crack the Pin</li>
               </ul>
             </CardContent>

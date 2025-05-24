@@ -12,7 +12,7 @@ interface GamePageProps {
   params: { gameId: string };
 }
 
-const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles', 'geography-quiz', 'word-connect', 'crack-the-pin']; // Games with dedicated pages
+const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles', 'word-connect', 'crack-the-pin', 'code-master']; // Games with dedicated pages
 
 export default function GamePage({ params }: GamePageProps) {
   if (EXCLUDED_GAMES.includes(params.gameId)) {

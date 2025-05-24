@@ -46,15 +46,6 @@ export interface ChessPuzzle {
   turn: 'White' | 'Black';
 }
 
-export interface GeographyQuestion {
-  id: string;
-  countryName: string;
-  flagIconHint: string; // For data-ai-hint for flag placeholder
-  flagImageFileName?: string; // Optional: filename for local flag image in public/images/flags/
-  options: string[]; // Array of 4 country names
-  correctAnswer: string; // The correct country name from options
-}
-
 export type WordDirection =
   | 'horizontal'
   | 'vertical'
@@ -84,3 +75,38 @@ export interface CrackThePinPuzzle {
   hints: string[]; // Array of textual hints
   maxAttempts: number;
 }
+
+// Types for Code Master game
+export type CodePuzzleType = 'findError' | 'fillCode' | 'guessOutput';
+
+export interface BaseCodePuzzle {
+  id: string;
+  puzzleType: CodePuzzleType;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  language: 'JavaScript' | 'Python' | 'HTML'; // Example languages
+  questionText: string; // General instruction or question for the puzzle
+  explanation: string; // Explanation of the answer/concept
+}
+
+export interface FindErrorPuzzle extends BaseCodePuzzle {
+  puzzleType: 'findError';
+  codeSnippet: string; // The code containing an error
+  // Describes what's wrong or what the user should identify
+  correctAnswerDescription: string;
+}
+
+export interface FillCodePuzzle extends BaseCodePuzzle {
+  puzzleType: 'fillCode';
+  codeSnippetBeforeBlank: string;
+  codeSnippetAfterBlank?: string; // Optional if blank is at the end of a line or block
+  options: string[]; // Multiple choice options for the blank
+  correctOption: string; // The correct string from the options
+}
+
+export interface GuessOutputPuzzle extends BaseCodePuzzle {
+  puzzleType: 'guessOutput';
+  codeSnippet: string; // The code to evaluate
+  correctOutput: string; // The expected output as a string
+}
+
+export type CodeMasterPuzzle = FindErrorPuzzle | FillCodePuzzle | GuessOutputPuzzle;
