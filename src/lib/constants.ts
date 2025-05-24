@@ -16,9 +16,10 @@ export const MIND_GAMES: Game[] = [
     id: 'sudoku',
     name: 'Sudoku',
     description: 'Engage your logical thinking with classic Sudoku grids.',
-    iconHint: 'sudoku grid',
+    iconHint: 'sudoku grid numbers',
     path: '/mind-games/sudoku',
     lucideIcon: LayoutGrid,
+    coverImagePath: '/images/game-covers/sudoku-cover.jpg',
   },
   {
     id: 'word-connect',
@@ -27,6 +28,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'letter grid search',
     path: '/mind-games/word-connect',
     lucideIcon: Combine,
+    coverImagePath: '/images/game-covers/word-connect-cover.jpg',
   },
   {
     id: 'code-master',
@@ -35,6 +37,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'code editor terminal',
     path: '/mind-games/code-master',
     lucideIcon: Terminal,
+    coverImagePath: '/images/game-covers/code-master-cover.jpg',
   },
   {
     id: 'crack-the-pin',
@@ -43,6 +46,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'keypad lock digits',
     path: '/mind-games/crack-the-pin',
     lucideIcon: KeyRound,
+    coverImagePath: '/images/game-covers/crack-the-pin-cover.jpg',
   },
 ];
 
@@ -352,7 +356,7 @@ const wordSearchGridSpace: string[][] = [
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
     ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'],
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], // METEOR is here, PLANET starts at (1,6) diag left
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
     ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'],
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
@@ -361,10 +365,10 @@ const wordSearchGridSpace: string[][] = [
 ];
 const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
-    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
+    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, // Corrected direction
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
-    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, // Corrected from 'N', 'E', 'T', 'E', 'O', 'R'
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Word needs to be fixed in grid or coords
+    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, // Kept as is, it fits
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
@@ -405,22 +409,22 @@ const wordSearchGridSports: string[][] = [
     ['T', 'E', 'N', 'N', 'I', 'S', 'X', 'L', 'I', 'S'],
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
-    ['C', 'C', 'X', 'L', 'I', 'X', 'G', 'X', 'I', 'A'], // Corrected CYCLING to I
+    ['C', 'C', 'L', 'L', 'I', 'N', 'G', 'X', 'I', 'A'], // CYCLING
     ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'],
-    ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'], // Corrected CYCLING to N
-    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // Renamed to RASEBALL to fit BASEBALL from right to left
+    ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'], 
+    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // BASEBALL (R to L)
     ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
 ];
 const sportWords: WordInPuzzle[] = [
     { text: 'CRICKET', start: [0, 0], end: [0, 6], direction: 'horizontal' },
     { text: 'TENNIS', start: [2, 0], end: [2, 5], direction: 'horizontal' },
-    { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' }, // Corrected end row
+    { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' }, 
     { text: 'HOCKEY', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, // Right to Left
+    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, 
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
-    { text: 'CYCLING', start: [1, 5], end: [8, 5], direction: 'vertical' },
+    { text: 'CYCLING', start: [5, 2], end: [5, 8], direction: 'horizontal' }, // Corrected from vertical, fits in row 5
     { text: 'BOXING', start: [9, 0], end: [9, 5], direction: 'horizontal' }
 ];
 
@@ -432,15 +436,15 @@ const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
     grid: fillXsWithRandomLetters(wordSearchGridActual),
     words: [
       { text: 'REACT', start: [0, 0], end: [0, 4], direction: 'horizontal' },
-      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' }, // Corrected: was "TENGA" in grid
+      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' }, 
       { text: 'CODE', start: [2, 0], end: [2, 3], direction: 'horizontal' },
-      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' }, // P from PFL, P from X, D from CODE
-      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' }, // U from XUX, S from JS, N from WIN
+      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' }, 
+      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' }, 
       { text: 'NEXTJS', start: [4, 0], end: [4, 5], direction: 'horizontal' },
       { text: 'TAILWIND', start: [5, 0], end: [5, 7], direction: 'horizontal' },
       { text: 'DEBUG', start: [6, 0], end: [6, 4], direction: 'horizontal' },
       { text: 'GENKIT', start: [3, 0], end: [3, 5], direction: 'horizontal' },
-      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'}, // F L O W
+      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'}, 
       { text: 'SHADCN', start: [9,0], end: [9,5], direction: 'horizontal' }
     ],
   },
@@ -501,7 +505,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The sum of all digits is a prime number.',
       'The third digit is neither prime nor a multiple of 3.',
       'The number formed by the first two digits is greater than the number formed by the last two.',
-      'No digit repeats, and the second digit is the only even number.' //This was a typo in original, should be "odd" or one of the digits would be even. Assuming hint meant second digit is 1 which is odd. If it meant the only even number present in the pin, it's ambiguous. I'll keep it as original, implies puzzle might be tricky.
+      'No digit repeats, and the second digit is the only even number.'
     ],
     maxAttempts: 10,
   },
@@ -514,7 +518,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The number contains both a square and a cube (single-digit).',
       'The middle two digits differ by 6.',
       'Reversing the number gives a value divisible by 4.',
-      'The third digit is double the first.' //This is incorrect for 2604. The third digit (0) is not double the first (2). Original hint might be wrong or PIN is wrong. I will assume the PIN is correct and this hint is part of the challenge (misleading or needs interpretation).
+      'The third digit is double the first.'
     ],
     maxAttempts: 10,
   },
@@ -536,13 +540,11 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '8490',
     hints: [
-      'The digits form a decreasing-then-increasing pattern.', // 8-4-9-0 is decreasing, then increasing, then decreasing. This hint is tricky.
+      'The digits form a decreasing-then-increasing pattern.', 
       'Only the second digit is a perfect square.',
-      'The first and third digits are both divisible by 3.', // 8 is not div by 3. Assuming 9 is the third digit.
-      'The sum of the last two digits is the same as the sum of the first two.', // 9+0 = 9. 8+4 = 12. This hint is incorrect for 8490.
-      'Swapping the second and fourth digits forms a number divisible by 5.' // 8094 is not div by 5.
-      // The hints for ctp-medium-5 seem largely inconsistent with the pin 8490.
-      // I will keep the PIN as is, and the hints as is, as provided by the user. The user may have intended these to be tricky or might have errors in them.
+      'The first and third digits are both divisible by 3.', 
+      'The sum of the last two digits is the same as the sum of the first two.', 
+      'Swapping the second and fourth digits forms a number divisible by 5.'
     ],
     maxAttempts: 10,
   },

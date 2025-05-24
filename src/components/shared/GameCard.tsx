@@ -12,21 +12,32 @@ interface GameCardProps {
   iconHint: string;
   path: string;
   lucideIcon: LucideIcon;
+  coverImagePath?: string; // Added to accept a specific cover image path
 }
 
-export default function GameCard({ name, description, iconHint, path, lucideIcon: Icon }: GameCardProps) {
+export default function GameCard({ name, description, iconHint, path, lucideIcon: Icon, coverImagePath }: GameCardProps) {
   return (
     <Link href={path} className="group">
       <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-200">
         <div className="relative w-full h-48 bg-secondary overflow-hidden">
-          <Image
-            src={`https://placehold.co/300x200.png`} // Standard placeholder size
-            alt={name}
-            layout="fill"
-            objectFit="cover"
-            className="group-hover:scale-105 transition-transform duration-300"
-            data-ai-hint={iconHint}
-          />
+          {coverImagePath ? (
+            <Image
+              src={coverImagePath}
+              alt={name}
+              layout="fill"
+              objectFit="cover"
+              className="group-hover:scale-105 transition-transform duration-300"
+            />
+          ) : (
+            <Image
+              src={`https://placehold.co/300x200.png`} // Standard placeholder size
+              alt={name}
+              layout="fill"
+              objectFit="cover"
+              className="group-hover:scale-105 transition-transform duration-300"
+              data-ai-hint={iconHint}
+            />
+          )}
            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
            <Icon className="absolute top-4 right-4 h-8 w-8 text-white/80" />
         </div>

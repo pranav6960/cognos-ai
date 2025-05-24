@@ -26,6 +26,7 @@ export default function MindGamesPage() {
             iconHint={game.iconHint}
             path={game.path}
             lucideIcon={game.lucideIcon}
+            coverImagePath={game.coverImagePath} // Pass the cover image path
           />
         ))}
       </div>
