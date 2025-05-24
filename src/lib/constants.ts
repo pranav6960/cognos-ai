@@ -19,7 +19,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'sudoku grid numbers',
     path: '/mind-games/sudoku',
     lucideIcon: LayoutGrid,
-    coverImagePath: '/images/game-covers/sudoku-cover.jpg',
+    coverImagePath: '/images/game-covers/sudoku-cover.avif',
   },
   {
     id: 'word-connect',

@@ -12,7 +12,7 @@ interface GameCardProps {
   iconHint: string;
   path: string;
   lucideIcon: LucideIcon;
-  coverImagePath?: string; // Added to accept a specific cover image path
+  coverImagePath?: string;
 }
 
 export default function GameCard({ name, description, iconHint, path, lucideIcon: Icon, coverImagePath }: GameCardProps) {
@@ -39,10 +39,13 @@ export default function GameCard({ name, description, iconHint, path, lucideIcon
             />
           )}
            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-           <Icon className="absolute top-4 right-4 h-8 w-8 text-white/80" />
+           {/* Icon removed from here */}
         </div>
         <CardHeader>
-          <CardTitle className="text-xl">{name}</CardTitle>
+          <div className="flex items-center gap-3 mb-1">
+            <Icon className="h-7 w-7 text-primary" />
+            <CardTitle className="text-xl">{name}</CardTitle>
+          </div>
           <CardDescription className="text-sm min-h-[40px]">{description}</CardDescription>
         </CardHeader>
         <CardContent className="flex-grow" /> {/* Spacer */}
