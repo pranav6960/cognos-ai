@@ -32,7 +32,7 @@ export default function ModulesPage() {
                 <li>Sudoku</li>
                 <li>Word Connect</li>
                 <li>Geography Quiz</li>
-                <li>Color Sort Bottles</li>
+                <li>Crack the Pin</li>
               </ul>
             </CardContent>
             <div className="p-6 pt-0">
