@@ -12,7 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
 import { MIND_GAMES, CRACK_THE_PIN_PUZZLES } from '@/lib/constants';
 import type { CrackThePinPuzzle } from '@/lib/types';
-import { ArrowLeft, KeyRound, Lightbulb, RefreshCw, CheckCircle, XCircle, ListChecks, Info } from 'lucide-react';
+import { ArrowLeft, KeyRound, Lightbulb, RefreshCw, CheckCircle, XCircle, ListChecks, Info, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type GameStatus = 'playing' | 'won' | 'lost';
