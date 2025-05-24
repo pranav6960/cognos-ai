@@ -12,7 +12,7 @@ interface GamePageProps {
   params: { gameId: string };
 }
 
-const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles', 'geography-quiz', 'word-connect']; // Games with dedicated pages
+const EXCLUDED_GAMES = ['sudoku', 'chess-puzzles', 'geography-quiz', 'word-connect', 'crack-the-pin']; // Games with dedicated pages
 
 export default function GamePage({ params }: GamePageProps) {
   if (EXCLUDED_GAMES.includes(params.gameId)) {
@@ -20,7 +20,7 @@ export default function GamePage({ params }: GamePageProps) {
     // this dynamic route handler doesn't try to render it.
     // In a real app, you might redirect or show a specific message,
     // but for now, returning null is sufficient as Next.js will render the dedicated page.
-    return null; 
+    return null;
   }
 
   const game = MIND_GAMES.find(g => g.id === params.gameId);
@@ -51,13 +51,22 @@ export default function GamePage({ params }: GamePageProps) {
       <PageTitle>{game.name}</PageTitle>
       <Card className="overflow-hidden">
         <div className="relative w-full h-64 bg-secondary">
-           <Image
-            src={`https://placehold.co/600x300.png`}
-            alt={game.name}
-            layout="fill"
-            objectFit="cover"
-            data-ai-hint={game.iconHint}
-          />
+          {game.coverImagePath ? (
+            <Image
+              src={game.coverImagePath}
+              alt={game.name}
+              layout="fill"
+              objectFit="cover"
+            />
+          ) : (
+            <Image
+              src={`https://placehold.co/600x300.png`}
+              alt={game.name}
+              layout="fill"
+              objectFit="cover"
+              data-ai-hint={game.iconHint}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
             <game.lucideIcon className="h-12 w-12 text-white" />
           </div>

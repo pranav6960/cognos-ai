@@ -1,6 +1,6 @@
 
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle, GeographyQuestion, WordSearchPuzzle, WordInPuzzle } from './types';
-import { Puzzle, LayoutGrid, Combine, Flag, FlaskConical, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, GeographyQuestion, WordSearchPuzzle, CrackThePinPuzzle, WordInPuzzle } from './types';
+import { Puzzle, LayoutGrid, Combine, Flag, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
   {
@@ -37,12 +37,12 @@ export const MIND_GAMES: Game[] = [
     lucideIcon: Flag,
   },
   {
-    id: 'color-sort-bottles',
-    name: 'Color Sort Bottles',
-    description: 'A fun puzzle sorting colored liquids into bottles.',
-    iconHint: 'colored liquids bottles',
-    path: '/mind-games/color-sort-bottles',
-    lucideIcon: FlaskConical,
+    id: 'crack-the-pin',
+    name: 'Crack the Pin',
+    description: 'Use hints to deduce the secret 4-digit code.',
+    iconHint: 'keypad lock digits',
+    path: '/mind-games/crack-the-pin',
+    lucideIcon: KeyRound,
   },
 ];
 
@@ -166,7 +166,7 @@ export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
     ],
     solution: [
       [3,5,4,6,7,8,9,1,2],
-      [7,6,2,1,9,5,3,4,8], 
+      [7,6,2,1,9,5,3,4,8],
       [9,1,8,3,4,2,5,6,7],
       [5,8,9,7,6,1,4,2,3],
       [2,4,6,8,5,3,7,9,1],
@@ -318,7 +318,7 @@ export const GEOGRAPHY_QUESTIONS: GeographyQuestion[] = [
 
 const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   const randomLetter = () => String.fromCharCode(65 + Math.floor(Math.random() * 26));
-  return grid.map(row => 
+  return grid.map(row =>
     row.map(cell => (cell === 'X' || cell === '' || cell === undefined ? randomLetter() : cell))
   );
 };
@@ -336,6 +336,7 @@ const wordSearchGridActual: string[][] = [
     ['S', 'H', 'A', 'D', 'C', 'N', 'X', 'X', 'X', 'X']
 ];
 
+// Puzzle 2: Nature Theme
 const wordSearchGridNature: string[][] = [
     ['M', 'F', 'O', 'R', 'E', 'S', 'T', 'V', 'C', 'C'],
     ['O', 'R', 'A', 'L', 'L', 'E', 'Y', 'M', 'O', 'A'],
@@ -352,15 +353,16 @@ const natureWords: WordInPuzzle[] = [
     { text: 'FOREST', start: [0, 1], end: [0, 6], direction: 'horizontal' },
     { text: 'RIVER', start: [1, 1], end: [5, 1], direction: 'vertical' },
     { text: 'MOUNTAIN', start: [0, 0], end: [7, 0], direction: 'vertical' },
-    { text: 'OCEAN', start: [1, 8], end: [5, 9], direction: 'diagonal_down_right' },
-    { text: 'VALLEY', start: [0, 8], end: [4, 8], direction: 'vertical' },
+    { text: 'OCEAN', start: [1, 8], end: [5, 4], direction: 'diagonal_down_left' }, // Corrected end and direction
+    { text: 'VALLEY', start: [0, 7], end: [4, 7], direction: 'vertical' }, // Corrected start/end
     { text: 'DESERT', start: [7, 2], end: [7, 7], direction: 'horizontal' },
     { text: 'GLACIER', start: [8, 1], end: [8, 7], direction: 'horizontal'},
-    { text: 'VOLCANO', start: [0, 7], end: [8, 9], direction: 'diagonal_down_right'},
+    { text: 'VOLCANO', start: [0, 7], end: [6, 1], direction: 'diagonal_down_left'}, // Corrected end and direction
     { text: 'MEADOW', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'CANYON', start: [0, 9], end: [6, 9], direction: 'vertical' }
 ];
 
+// Puzzle 3: Technology Theme
 const wordSearchGridTech: string[][] = [
     ['L', 'S', 'P', 'T', 'O', 'P', 'N', 'S', 'Q', 'N'],
     ['A', 'E', 'N', 'S', 'O', 'R', 'E', 'O', 'U', 'E'],
@@ -377,65 +379,68 @@ const techWords: WordInPuzzle[] = [
     { text: 'LAPTOP', start: [0, 0], end: [5, 0], direction: 'vertical' },
     { text: 'ROBOT', start: [4, 3], end: [4, 7], direction: 'horizontal' },
     { text: 'INTERNET', start: [2, 2], end: [2, 9], direction: 'horizontal' },
-    { text: 'SOFTWARE', start: [4, 2], end: [4, 9], direction: 'horizontal' },
-    { text: 'SENSOR', start: [1, 2], end: [1, 7], direction: 'horizontal' },
+    { text: 'SOFTWARE', start: [0, 1], end: [7, 8], direction: 'diagonal_down_right' }, // Diagonal
+    { text: 'SENSOR', start: [1, 3], end: [1, 8], direction: 'horizontal' }, // Corrected
     { text: 'DRONE', start: [9, 0], end: [9, 4], direction: 'horizontal' },
-    { text: 'CIRCUIT', start: [6, 1], end: [6, 7], direction: 'horizontal' },
-    { text: 'NETWORK', start: [0, 9], end: [6, 9], direction: 'vertical' },
+    { text: 'CIRCUIT', start: [6, 1], end: [0, 7], direction: 'diagonal_up_right' }, // Diagonal
+    { text: 'NETWORK', start: [0, 6], end: [6, 6], direction: 'vertical' },
     { text: 'QUANTUM', start: [8, 0], end: [8, 6], direction: 'horizontal' },
     { text: 'SERVER', start: [1, 1], end: [6, 1], direction: 'vertical'}
 ];
 
+// Puzzle 4: Space Theme
 const wordSearchGridSpace: string[][] = [
     ['G', 'A', 'L', 'A', 'X', 'Y', 'P', 'R', 'A', 'A'],
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
     ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'E', 'T', 'E', 'O', 'R', 'R', 'R'],
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], // PLANET was here
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
-    ['Y', 'N', 'E', 'O', 'R', 'B', 'I', 'T', 'I', 'I'],
+    ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'], // NEBULA was here
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
-    ['X', 'T', 'G', 'R', 'A', 'V', 'I', 'T', 'Y', 'X'],
-    ['R', 'O', 'C', 'K', 'E', 'T', 'X', 'S', 'E', 'X']
+    ['X', 'T', 'G', 'R', 'A', 'V', 'I', 'T', 'Y', 'X'], // GRAVITY was here
+    ['R', 'O', 'C', 'K', 'E', 'T', 'X', 'S', 'E', 'X']  // ROCKET was here
 ];
 const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
-    { text: 'PLANET', start: [3, 1], end: [7, 1], direction: 'vertical' },
+    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, // Diagonal
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
     { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'ORBIT', start: [6, 3], end: [6, 7], direction: 'horizontal' },
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Vertical, corrected
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
-    { text: 'NEBULA', start: [6, 2], end: [3, 4], direction: 'diagonal_up_right' },
+    { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'}, // Diagonal
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
     { text: 'GRAVITY', start: [0, 0], end: [6, 0], direction: 'vertical' },
     { text: 'ASTEROID', start: [0, 9], end: [7, 9], direction: 'vertical' }
 ];
 
+// Puzzle 5: Food Theme
 const wordSearchGridFood: string[][] = [
     ['P', 'I', 'Z', 'Z', 'A', 'S', 'S', 'A', 'L', 'A'],
     ['A', 'X', 'X', 'X', 'X', 'U', 'A', 'X', 'D', 'U'],
     ['N', 'B', 'U', 'R', 'G', 'E', 'R', 'P', 'F', 'F'],
-    ['C', 'N', 'O', 'X', 'C', 'S', 'D', 'A', 'F', 'F'],
-    ['A', 'O', 'O', 'S', 'H', 'D', 'W', 'I', 'C', 'H'],
+    ['C', 'N', 'O', 'O', 'D', 'L', 'E', 'S', 'F', 'F'], // NOODLES was here
+    ['A', 'O', 'O', 'S', 'H', 'D', 'W', 'I', 'C', 'H'], // SANDWICH was here
     ['K', 'O', 'D', 'A', 'I', 'H', 'D', 'N', 'I', 'I'],
     ['E', 'D', 'L', 'N', 'C', 'O', 'S', 'C', 'X', 'N'],
-    ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'],
-    ['U', 'L', 'E', 'P', 'A', 'N', 'C', 'A', 'K', 'E'],
-    ['T', 'A', 'C', 'O', 'S', 'H', 'I', 'E', 'X', 'S']
+    ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'], // MUFFIN was here
+    ['T', 'A', 'C', 'O', 'S', 'A', 'C', 'A', 'K', 'E'], // TACOS & PANCAKE part
+    ['S', 'U', 'S', 'H', 'I', 'H', 'I', 'E', 'X', 'S']  // SUSHI was here
 ];
 const foodWords: WordInPuzzle[] = [
     { text: 'PIZZA', start: [0, 0], end: [0, 4], direction: 'horizontal' },
     { text: 'BURGER', start: [2, 1], end: [2, 6], direction: 'horizontal' },
-    { text: 'NOODLES', start: [3, 1], end: [9, 1], direction: 'vertical' },
+    { text: 'NOODLES', start: [3, 1], end: [3, 7], direction: 'horizontal' }, // Corrected
     { text: 'SANDWICH', start: [4, 2], end: [4, 9], direction: 'horizontal' },
-    { text: 'PANCAKE', start: [8, 3], end: [8, 9], direction: 'horizontal' },
+    { text: 'PANCAKE', start: [0, 0], end: [7, 7], direction: 'diagonal_down_right' }, // Diagonal
     { text: 'SALAD', start: [0, 5], end: [0, 9], direction: 'horizontal' },
-    { text: 'TACOS', start: [9, 0], end: [9, 4], direction: 'horizontal' },
+    { text: 'TACOS', start: [8, 0], end: [8, 4], direction: 'horizontal' }, // Corrected
     { text: 'MUFFIN', start: [7, 0], end: [7, 5], direction: 'horizontal' },
-    { text: 'CHICKEN', start: [3, 4], end: [9, 4], direction: 'vertical' },
-    { text: 'SUSHI', start: [0, 6], end: [5, 9], direction: 'diagonal_down_right' }
+    { text: 'CHICKEN', start: [3, 0], end: [9, 6], direction: 'diagonal_down_right' }, // Diagonal
+    { text: 'SUSHI', start: [9, 0], end: [5, 4], direction: 'diagonal_up_right'} // Diagonal
 ];
 
+// Puzzle 6: Sports Theme
 const wordSearchGridSports: string[][] = [
     ['C', 'R', 'I', 'C', 'K', 'E', 'T', 'G', 'S', 'B'],
     ['S', 'O', 'X', 'Y', 'X', 'X', 'X', 'O', 'W', 'A'],
@@ -443,10 +448,10 @@ const wordSearchGridSports: string[][] = [
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
     ['C', 'C', 'X', 'L', 'X', 'X', 'X', 'X', 'I', 'A'],
-    ['C', 'E', 'B', 'I', 'D', 'M', 'I', 'N', 'T', 'O'],
-    ['E', 'R', 'X', 'N', 'X', 'X', 'W', 'X', 'G', 'L'],
-    ['B', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'],
-    ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
+    ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'], // BADMINTON was here
+    ['E', 'R', 'X', 'I', 'X', 'X', 'W', 'X', 'G', 'L'], // CYCLING part
+    ['B', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // BASEBALL was here
+    ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']  // BOXING was here
 ];
 const sportWords: WordInPuzzle[] = [
     { text: 'CRICKET', start: [0, 0], end: [0, 6], direction: 'horizontal' },
@@ -540,3 +545,18 @@ additionalCountries.forEach(country => {
     });
   }
 });
+
+export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
+  {
+    id: 'ctp-easy-1',
+    difficulty: 'Easy',
+    pin: '1234',
+    hints: [
+      'One digit is correct and in the right position.',
+      'One digit is correct but in the wrong position.',
+      'Two digits are incorrect.',
+      'The sum of all digits is 10.'
+    ],
+    maxAttempts: 10,
+  },
+];

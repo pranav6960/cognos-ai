@@ -55,10 +55,10 @@ export interface GeographyQuestion {
   correctAnswer: string; // The correct country name from options
 }
 
-export type WordDirection = 
-  | 'horizontal' 
-  | 'vertical' 
-  | 'diagonal_down_right' 
+export type WordDirection =
+  | 'horizontal'
+  | 'vertical'
+  | 'diagonal_down_right'
   | 'diagonal_up_right'
   | 'diagonal_down_left'
   | 'diagonal_up_left';
@@ -74,4 +74,13 @@ export interface WordSearchPuzzle {
   id: string;
   difficulty: string;
   grid: string[][]; // The 10x10 (or other size) grid of characters
-  words
+  words: WordInPuzzle[];
+}
+
+export interface CrackThePinPuzzle {
+  id: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  pin: string; // 4-digit string, e.g., "1234"
+  hints: string[]; // Array of textual hints
+  maxAttempts: number;
+}
