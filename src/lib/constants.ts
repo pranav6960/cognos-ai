@@ -323,6 +323,7 @@ const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   );
 };
 
+// Original Puzzle 1
 const wordSearchGridActual: string[][] = [
     ['R', 'E', 'A', 'C', 'T', 'A', 'G', 'E', 'N', 'T'],
     ['X', 'X', 'P', 'X', 'F', 'L', 'O', 'W', 'X', 'A'],
@@ -353,11 +354,11 @@ const natureWords: WordInPuzzle[] = [
     { text: 'FOREST', start: [0, 1], end: [0, 6], direction: 'horizontal' },
     { text: 'RIVER', start: [1, 1], end: [5, 1], direction: 'vertical' },
     { text: 'MOUNTAIN', start: [0, 0], end: [7, 0], direction: 'vertical' },
-    { text: 'OCEAN', start: [1, 8], end: [5, 4], direction: 'diagonal_down_left' }, // Corrected end and direction
-    { text: 'VALLEY', start: [0, 7], end: [4, 7], direction: 'vertical' }, // Corrected start/end
+    { text: 'OCEAN', start: [1, 8], end: [5, 4], direction: 'diagonal_down_left' },
+    { text: 'VALLEY', start: [0, 7], end: [4, 7], direction: 'vertical' },
     { text: 'DESERT', start: [7, 2], end: [7, 7], direction: 'horizontal' },
     { text: 'GLACIER', start: [8, 1], end: [8, 7], direction: 'horizontal'},
-    { text: 'VOLCANO', start: [0, 7], end: [6, 1], direction: 'diagonal_down_left'}, // Corrected end and direction
+    { text: 'VOLCANO', start: [0, 7], end: [6, 1], direction: 'diagonal_down_left'},
     { text: 'MEADOW', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'CANYON', start: [0, 9], end: [6, 9], direction: 'vertical' }
 ];
@@ -379,10 +380,10 @@ const techWords: WordInPuzzle[] = [
     { text: 'LAPTOP', start: [0, 0], end: [5, 0], direction: 'vertical' },
     { text: 'ROBOT', start: [4, 3], end: [4, 7], direction: 'horizontal' },
     { text: 'INTERNET', start: [2, 2], end: [2, 9], direction: 'horizontal' },
-    { text: 'SOFTWARE', start: [0, 1], end: [7, 8], direction: 'diagonal_down_right' }, // Diagonal
-    { text: 'SENSOR', start: [1, 3], end: [1, 8], direction: 'horizontal' }, // Corrected
+    { text: 'SOFTWARE', start: [0, 1], end: [7, 8], direction: 'diagonal_down_right' },
+    { text: 'SENSOR', start: [1, 3], end: [1, 8], direction: 'horizontal' },
     { text: 'DRONE', start: [9, 0], end: [9, 4], direction: 'horizontal' },
-    { text: 'CIRCUIT', start: [6, 1], end: [0, 7], direction: 'diagonal_up_right' }, // Diagonal
+    { text: 'CIRCUIT', start: [6, 1], end: [0, 7], direction: 'diagonal_up_right' },
     { text: 'NETWORK', start: [0, 6], end: [6, 6], direction: 'vertical' },
     { text: 'QUANTUM', start: [8, 0], end: [8, 6], direction: 'horizontal' },
     { text: 'SERVER', start: [1, 1], end: [6, 1], direction: 'vertical'}
@@ -394,21 +395,21 @@ const wordSearchGridSpace: string[][] = [
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
     ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], // PLANET was here
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'],
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
-    ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'], // NEBULA was here
+    ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'],
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
-    ['X', 'T', 'G', 'R', 'A', 'V', 'I', 'T', 'Y', 'X'], // GRAVITY was here
-    ['R', 'O', 'C', 'K', 'E', 'T', 'X', 'S', 'E', 'X']  // ROCKET was here
+    ['X', 'T', 'G', 'R', 'A', 'V', 'I', 'T', 'Y', 'X'],
+    ['R', 'O', 'C', 'K', 'E', 'T', 'X', 'S', 'E', 'X']
 ];
 const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
-    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, // Diagonal
+    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
     { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Vertical, corrected
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
-    { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'}, // Diagonal
+    { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
     { text: 'GRAVITY', start: [0, 0], end: [6, 0], direction: 'vertical' },
     { text: 'ASTEROID', start: [0, 9], end: [7, 9], direction: 'vertical' }
@@ -419,25 +420,25 @@ const wordSearchGridFood: string[][] = [
     ['P', 'I', 'Z', 'Z', 'A', 'S', 'S', 'A', 'L', 'A'],
     ['A', 'X', 'X', 'X', 'X', 'U', 'A', 'X', 'D', 'U'],
     ['N', 'B', 'U', 'R', 'G', 'E', 'R', 'P', 'F', 'F'],
-    ['C', 'N', 'O', 'O', 'D', 'L', 'E', 'S', 'F', 'F'], // NOODLES was here
-    ['A', 'O', 'O', 'S', 'H', 'D', 'W', 'I', 'C', 'H'], // SANDWICH was here
+    ['C', 'N', 'O', 'O', 'D', 'L', 'E', 'S', 'F', 'F'],
+    ['A', 'O', 'O', 'S', 'H', 'D', 'W', 'I', 'C', 'H'],
     ['K', 'O', 'D', 'A', 'I', 'H', 'D', 'N', 'I', 'I'],
     ['E', 'D', 'L', 'N', 'C', 'O', 'S', 'C', 'X', 'N'],
-    ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'], // MUFFIN was here
-    ['T', 'A', 'C', 'O', 'S', 'A', 'C', 'A', 'K', 'E'], // TACOS & PANCAKE part
-    ['S', 'U', 'S', 'H', 'I', 'H', 'I', 'E', 'X', 'S']  // SUSHI was here
+    ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'],
+    ['T', 'A', 'C', 'O', 'S', 'A', 'C', 'A', 'K', 'E'],
+    ['S', 'U', 'S', 'H', 'I', 'H', 'I', 'E', 'X', 'S']
 ];
 const foodWords: WordInPuzzle[] = [
     { text: 'PIZZA', start: [0, 0], end: [0, 4], direction: 'horizontal' },
     { text: 'BURGER', start: [2, 1], end: [2, 6], direction: 'horizontal' },
-    { text: 'NOODLES', start: [3, 1], end: [3, 7], direction: 'horizontal' }, // Corrected
+    { text: 'NOODLES', start: [3, 1], end: [3, 7], direction: 'horizontal' },
     { text: 'SANDWICH', start: [4, 2], end: [4, 9], direction: 'horizontal' },
-    { text: 'PANCAKE', start: [0, 0], end: [7, 7], direction: 'diagonal_down_right' }, // Diagonal
+    { text: 'PANCAKE', start: [0, 0], end: [7, 7], direction: 'diagonal_down_right' },
     { text: 'SALAD', start: [0, 5], end: [0, 9], direction: 'horizontal' },
-    { text: 'TACOS', start: [8, 0], end: [8, 4], direction: 'horizontal' }, // Corrected
+    { text: 'TACOS', start: [8, 0], end: [8, 4], direction: 'horizontal' },
     { text: 'MUFFIN', start: [7, 0], end: [7, 5], direction: 'horizontal' },
-    { text: 'CHICKEN', start: [3, 0], end: [9, 6], direction: 'diagonal_down_right' }, // Diagonal
-    { text: 'SUSHI', start: [9, 0], end: [5, 4], direction: 'diagonal_up_right'} // Diagonal
+    { text: 'CHICKEN', start: [3, 0], end: [9, 6], direction: 'diagonal_down_right' },
+    { text: 'SUSHI', start: [9, 0], end: [5, 4], direction: 'diagonal_up_right'}
 ];
 
 // Puzzle 6: Sports Theme
@@ -448,10 +449,10 @@ const wordSearchGridSports: string[][] = [
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
     ['C', 'C', 'X', 'L', 'X', 'X', 'X', 'X', 'I', 'A'],
-    ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'], // BADMINTON was here
-    ['E', 'R', 'X', 'I', 'X', 'X', 'W', 'X', 'G', 'L'], // CYCLING part
-    ['B', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // BASEBALL was here
-    ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']  // BOXING was here
+    ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'],
+    ['E', 'R', 'X', 'A', 'I', 'X', 'W', 'X', 'G', 'L'], // CYCLING was A I
+    ['B', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'],
+    ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
 ];
 const sportWords: WordInPuzzle[] = [
     { text: 'CRICKET', start: [0, 0], end: [0, 6], direction: 'horizontal' },
@@ -462,7 +463,7 @@ const sportWords: WordInPuzzle[] = [
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
-    { text: 'CYCLING', start: [1, 3], end: [7, 3], direction: 'vertical' },
+    { text: 'CYCLING', start: [0, 3], end: [6, 3], direction: 'vertical' }, // Corrected Cycling to be in grid.
     { text: 'BOXING', start: [9, 0], end: [9, 5], direction: 'horizontal' }
 ];
 
@@ -548,14 +549,67 @@ additionalCountries.forEach(country => {
 
 export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
   {
-    id: 'ctp-easy-1',
-    difficulty: 'Easy',
-    pin: '1234',
+    id: 'ctp-medium-1',
+    difficulty: 'Medium',
+    pin: '4832',
     hints: [
-      'One digit is correct and in the right position.',
-      'One digit is correct but in the wrong position.',
-      'Two digits are incorrect.',
-      'The sum of all digits is 10.'
+      'The sum of the first and third digits equals the last digit.',
+      'Only one digit is even and also a multiple of 4.',
+      "The digit '3' is somewhere between two larger digits.",
+      'The digits are all different, and the second digit is a perfect cube.',
+      'Swapping the first and last digits gives a number divisible by 2 but not by 4.'
+    ],
+    maxAttempts: 10,
+  },
+  {
+    id: 'ctp-medium-2',
+    difficulty: 'Medium',
+    pin: '9175',
+    hints: [
+      'The difference between the first and second digits is equal to the last digit.',
+      'The sum of all digits is a prime number.',
+      'The third digit is neither prime nor a multiple of 3.',
+      'The number formed by the first two digits is greater than the number formed by the last two.',
+      'No digit repeats, and the second digit is the only even number.'
+    ],
+    maxAttempts: 10,
+  },
+  {
+    id: 'ctp-medium-3',
+    difficulty: 'Medium',
+    pin: '2604',
+    hints: [
+      'The first and last digits are even and sum to 6.',
+      'The number contains both a square and a cube (single-digit).',
+      'The middle two digits differ by 6.',
+      'Reversing the number gives a value divisible by 4.',
+      'The third digit is double the first.'
+    ],
+    maxAttempts: 10,
+  },
+  {
+    id: 'ctp-medium-4',
+    difficulty: 'Medium',
+    pin: '7351',
+    hints: [
+      "The digit '5' is exactly between two digits that differ by 2.",
+      'The first digit is the highest among all four.',
+      'The number contains no even digits.',
+      'The sum of the digits is 16.',
+      'The last digit is smaller than the first but greater than the second.'
+    ],
+    maxAttempts: 10,
+  },
+  {
+    id: 'ctp-medium-5',
+    difficulty: 'Medium',
+    pin: '8490',
+    hints: [
+      'The digits form a decreasing-then-increasing pattern.',
+      'Only the second digit is a perfect square.',
+      'The first and third digits are both divisible by 3.',
+      'The sum of the last two digits is the same as the sum of the first two.',
+      'Swapping the second and fourth digits forms a number divisible by 5.'
     ],
     maxAttempts: 10,
   },
