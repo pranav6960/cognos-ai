@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 
 export interface Game {
@@ -118,3 +119,10 @@ export interface Poem {
   author: string;
   stanzas: string[][]; // Array of stanzas, each stanza is an array of lines
 }
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist?: string;
+  audioSrc: string; // Path to the audio file, e.g., /audio/track1.mp3
+  coverImage?: string; //

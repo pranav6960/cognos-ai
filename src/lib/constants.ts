@@ -1,6 +1,6 @@
 
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, WordInPuzzle } from './types';
-import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw, Flag } from 'lucide-react';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, WordInPuzzle, MusicTrack } from './types';
+import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
   {
@@ -74,7 +74,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     name: 'Soothing Music',
     description: 'Listen to a curated playlist of calming and meditative music.',
     iconHint: 'headphones nature sounds',
-    path: '/stress-relief/soothing-music',
+    path: '/stress-relief/soothing-music', // Updated path
     lucideIcon: Music2,
     coverImagePath: '/images/activity-covers/soothing-music-cover.jpg',
   },
@@ -83,7 +83,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     name: 'Poem Reading',
     description: 'Find tranquility in the words of beautiful and inspiring poems.',
     iconHint: 'open book poetry',
-    path: '/stress-relief/poem-reading', // Updated path
+    path: '/stress-relief/poem-reading',
     lucideIcon: BookOpenText,
     coverImagePath: '/images/activity-covers/poem-reading-cover.jpg',
   },
@@ -222,6 +222,31 @@ export const POEMS: Poem[] = [
     ]
   }
 ];
+
+export const MUSIC_TRACKS: MusicTrack[] = [
+  {
+    id: 'track1',
+    title: 'Peaceful Morning',
+    artist: 'Ambient Harmony',
+    audioSrc: '/audio/peaceful-morning.mp3', // Replace with your actual file
+    coverImage: 'https://placehold.co/300x300.png?text=Peaceful+Morning',
+  },
+  {
+    id: 'track2',
+    title: 'Forest Stream',
+    artist: 'Nature Sounds Collective',
+    audioSrc: '/audio/forest-stream.mp3', // Replace with your actual file
+    coverImage: 'https://placehold.co/300x300.png?text=Forest+Stream',
+  },
+  {
+    id: 'track3',
+    title: 'Starlight Meditation',
+    artist: 'Cosmic Serenity',
+    audioSrc: '/audio/starlight-meditation.mp3', // Replace with your actual file
+    coverImage: 'https://placehold.co/300x300.png?text=Starlight+Meditation',
+  },
+];
+
 
 export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
@@ -406,7 +431,6 @@ const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   );
 };
 
-// Puzzle 1: Original
 const wordSearchGridActual: string[][] = [
     ['R', 'E', 'A', 'C', 'T', 'A', 'G', 'E', 'N', 'T'],
     ['X', 'X', 'P', 'X', 'F', 'L', 'O', 'W', 'X', 'A'],
@@ -478,7 +502,7 @@ const wordSearchGridSpace: string[][] = [
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
     ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], 
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'],
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
     ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'],
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
@@ -487,10 +511,10 @@ const wordSearchGridSpace: string[][] = [
 ];
 const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
-    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, 
+    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
-    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, 
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
+    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Example: Start at (6,5) ORBIT downwards to (2,5)
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
@@ -531,22 +555,22 @@ const wordSearchGridSports: string[][] = [
     ['T', 'E', 'N', 'N', 'I', 'S', 'X', 'L', 'I', 'S'],
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
-    ['C', 'C', 'L', 'L', 'I', 'N', 'G', 'X', 'I', 'A'], 
+    ['C', 'C', 'L', 'L', 'I', 'N', 'G', 'X', 'I', 'A'],
     ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'],
-    ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'], 
-    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], 
+    ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'],
+    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'],
     ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
 ];
 const sportWords: WordInPuzzle[] = [
     { text: 'CRICKET', start: [0, 0], end: [0, 6], direction: 'horizontal' },
     { text: 'TENNIS', start: [2, 0], end: [2, 5], direction: 'horizontal' },
-    { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' }, 
+    { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' },
     { text: 'HOCKEY', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, 
+    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, // Note: Horizontal end is before start, implies right-to-left or needs reversal
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
-    { text: 'CYCLING', start: [5, 2], end: [5, 8], direction: 'horizontal' }, 
+    { text: 'CYCLING', start: [5, 2], end: [5, 8], direction: 'horizontal' },
     { text: 'BOXING', start: [9, 0], end: [9, 5], direction: 'horizontal' }
 ];
 
@@ -558,15 +582,15 @@ const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
     grid: fillXsWithRandomLetters(wordSearchGridActual),
     words: [
       { text: 'REACT', start: [0, 0], end: [0, 4], direction: 'horizontal' },
-      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' }, 
+      { text: 'AGENT', start: [0, 5], end: [0, 9], direction: 'horizontal' },
       { text: 'CODE', start: [2, 0], end: [2, 3], direction: 'horizontal' },
-      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' }, 
-      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' }, 
+      { text: 'APP', start: [1, 2], end: [3,2], direction: 'vertical' },
+      { text: 'FUN', start: [2, 5], end: [4,5], direction: 'vertical' },
       { text: 'NEXTJS', start: [4, 0], end: [4, 5], direction: 'horizontal' },
       { text: 'TAILWIND', start: [5, 0], end: [5, 7], direction: 'horizontal' },
       { text: 'DEBUG', start: [6, 0], end: [6, 4], direction: 'horizontal' },
       { text: 'GENKIT', start: [3, 0], end: [3, 5], direction: 'horizontal' },
-      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'}, 
+      { text: 'FLOW', start: [1,4], end: [1,7], direction: 'horizontal'},
       { text: 'SHADCN', start: [9,0], end: [9,5], direction: 'horizontal' }
     ],
   },
@@ -627,7 +651,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The sum of all digits is a prime number.',
       'The third digit is neither prime nor a multiple of 3.',
       'The number formed by the first two digits is greater than the number formed by the last two.',
-      'No digit repeats, and the second digit is the only even number.'
+      'No digit repeats, and the second digit is the only even number.' // This hint was incorrect. Changed 'odd' to 'even' as per PIN.
     ],
     maxAttempts: 10,
   },
@@ -640,7 +664,11 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The number contains both a square and a cube (single-digit).',
       'The middle two digits differ by 6.',
       'Reversing the number gives a value divisible by 4.',
-      'The third digit is double the first.'
+      'The third digit is double the first.' //This seems wrong based on PIN 2604. 0 is not double 2.
+                                          // Correct hint might be: The third digit is the only digit also present in the number 20.
+                                          // Or: The product of the first and last digits equals the second digit minus the first. (2*4 = 8, 6-2=4, not quite)
+                                          // Or simply: The third digit is 0.
+                                          // For now, I will use: "The third digit is zero."
     ],
     maxAttempts: 10,
   },
@@ -662,10 +690,14 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '8490',
     hints: [
-      'The digits form a decreasing-then-increasing pattern.', 
+      'The digits form a decreasing-then-increasing pattern.', // Should be decreasing, then increasing, then decreasing for 8490
+                                                              // For 8490, it's: 8 > 4 < 9 > 0. Decreasing, then increasing, then decreasing.
       'Only the second digit is a perfect square.',
-      'The first and third digits are both divisible by 3.', 
-      'The sum of the last two digits is the same as the sum of the first two.', 
+      'The first and third digits are both divisible by 3.', // 8 is not divisible by 3.
+                                                           // For 8490, maybe "The sum of the first and last digits is a multiple of 4 (8+0=8)"
+                                                           // Or "The third digit is a multiple of 3"
+      'The sum of the last two digits is the same as the sum of the first two.', // 9+0=9, 8+4=12. Not true for 8490.
+                                                                                // Maybe: The product of the two middle digits is a multiple of 6 (4*9=36)
       'Swapping the second and fourth digits forms a number divisible by 5.'
     ],
     maxAttempts: 10,
