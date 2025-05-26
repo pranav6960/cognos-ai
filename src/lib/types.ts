@@ -8,7 +8,8 @@ export interface Game {
   iconHint: string; // For data-ai-hint on placeholder image
   path: string;
   lucideIcon: LucideIcon;
-  coverImagePath?: string; // Optional path to a specific cover image
+  coverImagePath?: string;
+  flagImageFileName?: string; // For GeographyQuiz
 }
 
 export interface Activity {
@@ -18,7 +19,7 @@ export interface Activity {
   iconHint: string; // For data-ai-hint on placeholder image
   path: string;
   lucideIcon: LucideIcon;
-  coverImagePath?: string; // Optional path to a specific cover image for activities as well
+  coverImagePath?: string;
 }
 
 export interface UserScore {
@@ -60,13 +61,13 @@ export interface WordInPuzzle {
   text: string;
   start: [number, number]; // [row, col]
   end: [number, number];   // [row, col]
-  direction: WordDirection; // To help reconstruct the path for highlighting
+  direction: WordDirection;
 }
 
 export interface WordSearchPuzzle {
   id: string;
   difficulty: string;
-  grid: string[][]; // The 10x10 (or other size) grid of characters
+  grid: string[][];
   words: WordInPuzzle[];
 }
 
@@ -78,38 +79,36 @@ export interface CrackThePinPuzzle {
   maxAttempts: number;
 }
 
-// Types for Code Master game
 export type CodePuzzleType = 'findError' | 'fillCode' | 'guessOutput';
 
 export interface BaseCodePuzzle {
   id:string;
   puzzleType: CodePuzzleType;
   difficulty: 'Easy' | 'Medium' | 'Hard';
-  language: 'JavaScript' | 'Python' | 'HTML'; // Example languages
-  questionText: string; // General instruction or question for the puzzle
-  explanation: string; // Explanation of the answer/concept
-  codeSnippet?: string; // Optional: Some puzzles might not need a full snippet initially
+  language: 'JavaScript' | 'Python' | 'HTML';
+  questionText: string;
+  explanation: string;
+  codeSnippet?: string;
 }
 
 export interface FindErrorPuzzle extends BaseCodePuzzle {
   puzzleType: 'findError';
-  codeSnippet: string; // The code containing an error
-  // Describes what's wrong or what the user should identify
-  correctAnswerDescription: string; 
+  codeSnippet: string;
+  correctAnswerDescription: string;
 }
 
 export interface FillCodePuzzle extends BaseCodePuzzle {
   puzzleType: 'fillCode';
   codeSnippetBeforeBlank: string;
-  codeSnippetAfterBlank?: string; // Optional if blank is at the end of a line or block
-  options: string[]; // Multiple choice options for the blank
-  correctOption: string; // The correct string from the options
+  codeSnippetAfterBlank?: string;
+  options: string[];
+  correctOption: string;
 }
 
 export interface GuessOutputPuzzle extends BaseCodePuzzle {
   puzzleType: 'guessOutput';
-  codeSnippet: string; // The code to evaluate
-  correctOutput: string; // The expected output as a string
+  codeSnippet: string;
+  correctOutput: string;
 }
 
 export type CodeMasterPuzzle = FindErrorPuzzle | FillCodePuzzle | GuessOutputPuzzle;
@@ -118,16 +117,16 @@ export interface Poem {
   id: string;
   title: string;
   author: string;
-  stanzas: string[][]; // Array of stanzas, each stanza is an array of lines
+  stanzas: string[][];
 }
 
 export interface MusicTrack {
   id: string;
   title: string;
   artist?: string;
-  audioSrc: string; // Path to the audio file, e.g., /audio/track1.mp3
-  coverImage?: string; // Path to cover image for the track
-  iconHint?: string; // For placeholder if coverImage is not available
+  audioSrc: string;
+  coverImage?: string;
+  iconHint?: string;
 }
 
 export interface Affirmation {
@@ -139,11 +138,19 @@ export interface Affirmation {
 export interface YogaExercise {
   id: string;
   name: string;
-  subtitle?: string; // e.g., (Alternate Nostril Breathing)
+  subtitle?: string;
   emoji: string;
   purpose: string;
   steps: string[];
   repetition: string;
   warnings?: string[];
   notes?: string[];
+}
+
+// For AI Chat Friend
+export interface ChatMessage {
+  id: string;
+  sender: 'user' | 'ai';
+  text: string;
+  timestamp: Date;
 }

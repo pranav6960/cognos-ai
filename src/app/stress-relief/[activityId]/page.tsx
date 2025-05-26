@@ -14,13 +14,20 @@ interface ActivityPageProps {
 }
 
 // List of activities that have their own dedicated page.tsx files
-const STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES = ['ai-image-generator', 'poem-reading', 'soothing-music', 'words-of-affirmation', 'yoga'];
+const STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES = [
+  'ai-image-generator',
+  'poem-reading',
+  'soothing-music',
+  'words-of-affirmation',
+  'yoga',
+  'ai-chat-friend', // Added AI Chat Friend
+];
 
 export default function ActivityPage({ params }: ActivityPageProps) {
   if (STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(params.activityId)) {
     // These specific routes are handled by their own page.tsx
     // This check prevents this dynamic route from catching them.
-    return null; 
+    return null;
   }
 
   const activity = STRESS_RELIEF_ACTIVITIES.find(a => a.id === params.activityId);
@@ -84,9 +91,8 @@ export default function ActivityPage({ params }: ActivityPageProps) {
 
 export async function generateStaticParams() {
   return STRESS_RELIEF_ACTIVITIES
-    .filter(activity => !STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(activity.id)) 
+    .filter(activity => !STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(activity.id))
     .map((activity) => ({
       activityId: activity.id,
     }));
 }
-

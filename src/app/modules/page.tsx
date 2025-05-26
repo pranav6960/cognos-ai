@@ -5,7 +5,7 @@ import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Brain, Zap, TrendingUp, Smile, Quote, Wind } from 'lucide-react'; // Added Wind
+import { Brain, Zap, TrendingUp, Smile, BotMessageSquare } from 'lucide-react';
 
 export default function ModulesPage() {
   return (
@@ -63,6 +63,7 @@ export default function ModulesPage() {
                 <li>Soothing Music</li>
                 <li>Poem Reading</li>
                 <li>AI Image Creator</li>
+                <li>AI Chat Friend</li>
               </ul>
             </CardContent>
              <div className="p-6 pt-0">
@@ -76,4 +77,3 @@ export default function ModulesPage() {
     </AppLayout>
   );
 }
-

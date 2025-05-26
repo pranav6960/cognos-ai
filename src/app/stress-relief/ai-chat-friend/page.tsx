@@ -1,0 +1,206 @@
+
+// src/app/stress-relief/ai-chat-friend/page.tsx
+"use client";
+
+import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { useFormState, useFormStatus } from 'react-dom';
+import AppLayout from '@/components/layout/AppLayout';
+import PageTitle from '@/components/shared/PageTitle';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ArrowLeft, BotMessageSquare, Send, User, Loader2, AlertCircle } from 'lucide-react';
+import { handleSendMessageAction } from './actions';
+import type { ChatMessage } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending} className="px-6">
+      {pending ? (
+        <>
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          Sending...
+        </>
+      ) : (
+        <>
+          <Send className="mr-2 h-4 w-4" />
+          Send
+        </>
+      )}
+    </Button>
+  );
+}
+
+export default function AiChatFriendPage() {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [inputValue, setInputValue] = useState('');
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const initialState = { aiResponse: undefined, error: undefined, fieldErrors: undefined };
+  const [state, formAction] = useFormState(handleSendMessageAction, initialState);
+
+  useEffect(() => {
+    // Add initial greeting from AI
+    setMessages([
+      {
+        id: 'initial-ai-greeting',
+        sender: 'ai',
+        text: "Hello! I'm Cognos Pal, your AI companion. How are you feeling today? Feel free to share what's on your mind.",
+        timestamp: new Date(),
+      }
+    ]);
+  }, []);
+
+
+  useEffect(() => {
+    if (state?.aiResponse) {
+      setMessages(prev => [
+        ...prev,
+        { id: Date.now().toString() + '-ai', sender: 'ai', text: state.aiResponse!, timestamp: new Date() }
+      ]);
+      // Reset form state for next message if needed by resetting key or specific fields
+    }
+    // If there was an error from the AI, display it temporarily or log it
+    if (state?.error && !state.fieldErrors) {
+        // Could add error to chat or use a toast
+        setMessages(prev => [
+            ...prev,
+            { id: Date.now().toString() + '-error', sender: 'ai', text: `Sorry, I encountered an issue: ${state.error}`, timestamp: new Date() }
+        ]);
+    }
+
+  }, [state]);
+
+  useEffect(() => {
+    // Scroll to bottom when messages change
+    if (scrollAreaRef.current) {
+      const scrollableViewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+      if (scrollableViewport) {
+        scrollableViewport.scrollTop = scrollableViewport.scrollHeight;
+      }
+    }
+  }, [messages]);
+
+  const handleFormSubmit = async (formData: FormData) => {
+    const userMessageText = formData.get('message') as string;
+    if (!userMessageText.trim()) return;
+
+    setMessages(prev => [
+      ...prev,
+      { id: Date.now().toString() + '-user', sender: 'user', text: userMessageText, timestamp: new Date() }
+    ]);
+    setInputValue(''); // Clear input after preparing to send
+
+    // Directly call formAction which is bound to useFormState
+    formAction(formData);
+    formRef.current?.reset(); // Reset the native form element
+  };
+
+
+  return (
+    <AppLayout>
+      <div className="mb-6">
+        <Button asChild variant="outline" size="sm">
+          <Link href="/stress-relief">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Stress Relief
+          </Link>
+        </Button>
+      </div>
+      <PageTitle>AI Chat Friend</PageTitle>
+
+      <Card className="w-full max-w-2xl mx-auto shadow-xl flex flex-col h-[70vh]">
+        <CardHeader>
+          <CardTitle className="flex items-center text-xl">
+            <BotMessageSquare className="mr-3 h-7 w-7 text-primary" />
+            Chat with Cognos Pal
+          </CardTitle>
+          <CardDescription>
+            Your AI companion is here to listen. Share your thoughts or feelings.
+             Remember, I'm an AI and not a substitute for professional help.
+          </CardDescription>
+        </CardHeader>
+
+        <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
+          <CardContent className="space-y-4">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={cn(
+                  "flex items-end space-x-2 max-w-[85%]",
+                  msg.sender === 'user' ? 'ml-auto flex-row-reverse space-x-reverse' : ''
+                )}
+              >
+                {msg.sender === 'ai' && <BotMessageSquare className="h-8 w-8 text-primary flex-shrink-0 mb-1" />}
+                {msg.sender === 'user' && <User className="h-8 w-8 text-accent flex-shrink-0 mb-1" />}
+                <div
+                  className={cn(
+                    "p-3 rounded-lg shadow",
+                    msg.sender === 'user'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground'
+                  )}
+                >
+                  <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+                   <p className="text-xs opacity-70 mt-1 text-right">
+                    {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                </div>
+              </div>
+            ))}
+             {useFormStatus().pending && messages[messages.length -1]?.sender === 'user' && (
+                <div className="flex items-end space-x-2 max-w-[85%]">
+                    <BotMessageSquare className="h-8 w-8 text-primary flex-shrink-0 mb-1" />
+                    <div className="p-3 rounded-lg shadow bg-muted text-muted-foreground">
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                    </div>
+                </div>
+            )}
+          </CardContent>
+        </ScrollArea>
+
+        <CardFooter className="border-t pt-4 pb-4">
+          <form
+            ref={formRef}
+            action={handleFormSubmit} // Use the wrapper for optimistic update
+            className="flex w-full items-center space-x-2"
+          >
+            <Textarea
+              name="message"
+              placeholder="Type your message..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              className="flex-grow resize-none min-h-[40px] max-h-[120px] py-2"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !useFormStatus().pending) {
+                  e.preventDefault();
+                  if (inputValue.trim()) {
+                     const formData = new FormData();
+                     formData.append('message', inputValue);
+                     handleFormSubmit(formData);
+                  }
+                }
+              }}
+              disabled={useFormStatus().pending}
+              rows={1}
+            />
+            <SubmitButton />
+          </form>
+        </CardFooter>
+         {state?.fieldErrors?.message && (
+          <Alert variant="destructive" className="mt-2 mx-4 mb-2">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Input Error</AlertTitle>
+            <AlertDescription>{state.fieldErrors.message.join(', ')}</AlertDescription>
+          </Alert>
+        )}
+      </Card>
+    </AppLayout>
+  );
+}

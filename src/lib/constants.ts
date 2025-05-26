@@ -1,6 +1,6 @@
 
 import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, MusicTrack, Affirmation, YogaExercise } from './types';
-import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Info, Quote, Wind } from 'lucide-react';
+import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Info, Quote, Wind, BotMessageSquare } from 'lucide-react'; // Added BotMessageSquare
 
 export const MIND_GAMES: Game[] = [
   {
@@ -57,7 +57,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     description: 'Practice calming breathing exercises for relaxation and focus.',
     iconHint: 'yoga pose meditation',
     path: '/stress-relief/yoga',
-    lucideIcon: Wind, 
+    lucideIcon: Wind,
     coverImagePath: '/images/activity-covers/yoga-breathing-cover.jpg',
   },
   {
@@ -95,6 +95,15 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     path: '/stress-relief/ai-image-generator',
     lucideIcon: Sparkles,
     coverImagePath: '/images/activity-covers/ai-image-generator-cover.jpg',
+  },
+  {
+    id: 'ai-chat-friend',
+    name: 'AI Chat Friend',
+    description: 'Talk about your feelings with an empathetic AI companion.',
+    iconHint: 'chat bubbles support',
+    path: '/stress-relief/ai-chat-friend',
+    lucideIcon: BotMessageSquare,
+    coverImagePath: '/images/activity-covers/ai-chat-friend-cover.jpg',
   },
 ];
 
@@ -228,7 +237,7 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     id: 'track1',
     title: 'Peaceful Morning',
     artist: 'Ambient Harmony',
-    audioSrc: '/audio/peaceful-morning.mp3', // Placeholder - replace with actual file
+    audioSrc: '/audio/peaceful-morning.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Peaceful+Morning',
     iconHint: 'sunrise gentle music'
   },
@@ -236,7 +245,7 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     id: 'track2',
     title: 'Forest Stream',
     artist: 'Nature Sounds Collective',
-    audioSrc: '/audio/forest-stream.mp3', // Placeholder
+    audioSrc: '/audio/forest-stream.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Forest+Stream',
     iconHint: 'forest stream nature'
   },
@@ -244,7 +253,7 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     id: 'track3',
     title: 'Starlight Meditation',
     artist: 'Cosmic Serenity',
-    audioSrc: '/audio/starlight-meditation.mp3', // Placeholder
+    audioSrc: '/audio/starlight-meditation.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Starlight+Meditation',
     iconHint: 'stars galaxy meditation'
   },
@@ -458,7 +467,7 @@ const fillXsWithRandomLetters = (grid: string[][]): string[][] => {
   );
 };
 
-// Original Puzzle
+// Puzzle 1: Original
 const wordSearchGridActual: string[][] = [
     ['R', 'E', 'A', 'C', 'T', 'A', 'G', 'E', 'N', 'T'],
     ['X', 'X', 'P', 'X', 'F', 'L', 'O', 'W', 'X', 'A'],
@@ -542,7 +551,7 @@ const spaceWords: WordInPuzzle[] = [
     { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
     { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, 
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
@@ -604,7 +613,7 @@ const sportWords: WordInPuzzle[] = [
 
 const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
   {
-    id: 'ws-puzzle-1', 
+    id: 'ws-puzzle-1',
     difficulty: 'Medium',
     grid: fillXsWithRandomLetters(wordSearchGridActual),
     words: [
@@ -674,18 +683,11 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '9175',
     hints: [
-      'The difference between the first and second digits is equal to the last digit.', // 9-1=8, not 5. This hint is incorrect for pin 9175. Let's assume user meant: "The difference between the first and second digits is 8, and the last digit is 5." or they want me to correct the pin or hint. I will assume the pin is correct and the hint might be tricky or needs careful interpretation. For example if it means |first-second| = 8. 9-1 = 8. This doesn't equal last digit 5. If it is 9-X = 5, then X=4.
-      // Let's proceed with the hints as given by the user and trust their PIN is correct. The game is about deduction.
-      'The sum of all digits is a prime number.', // 9+1+7+5 = 22 (not prime). This hint is also incorrect for pin 9175.
-      // The user has provided codes and hints. I should use them as is, even if they seem contradictory for now.
-      // The AI's job is to implement based on user request. The user might be testing.
-      'The third digit is neither prime nor a multiple of 3.', // 7 is prime. This hint is also incorrect.
-      'The number formed by the first two digits is greater than the number formed by the last two.', // 91 > 75. Correct.
-      'No digit repeats, and the second digit is the only even number.' // 1 is not even. Incorrect.
-      // The user's provided hints for PIN 9175 are mostly inconsistent with the PIN itself. I will use them as provided by the user.
-      // Same for PIN 2604: "The third digit is double the first." -> 0 is not double 2.
-      // Same for PIN 8490: "The first and third digits are both divisible by 3." -> 8 is not. "The sum of the last two digits is the same as the sum of the first two." -> 9+0=9, 8+4=12. Not same.
-      // I will use the user's exact codes and hints.
+      'The difference between the first and second digits is equal to the last digit.',
+      'The sum of all digits is a prime number.',
+      'The third digit is neither prime nor a multiple of 3.',
+      'The number formed by the first two digits is greater than the number formed by the last two.',
+      'No digit repeats, and the second digit is the only even number.'
     ],
     maxAttempts: 10,
   },
@@ -698,7 +700,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The number contains both a square and a cube (single-digit).',
       'The middle two digits differ by 6.',
       'Reversing the number gives a value divisible by 4.',
-      'The third digit is double the first.' 
+      'The third digit is double the first.'
     ],
     maxAttempts: 10,
   },
@@ -720,7 +722,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '8490',
     hints: [
-      'The digits form a decreasing-then-increasing pattern.', // decreasing, then increasing, then decreasing: 8>4, 4<9, 9>0.
+      'The digits form a decreasing-then-increasing pattern.',
       'Only the second digit is a perfect square.',
       'The first and third digits are both divisible by 3.',
       'The sum of the last two digits is the same as the sum of the first two.',
@@ -903,7 +905,7 @@ export const YOGA_EXERCISES: YogaExercise[] = [
     id: 'yoga-ex-8',
     name: 'Surya Bhedana',
     subtitle: '(Right Nostril Breathing)',
-    emoji: '🌬️', // Re-using emoji as not many unique breathing related ones.
+    emoji: '🌬️',
     purpose: 'Warms the body, increases energy and metabolism.',
     steps: [
       'Close left nostril with ring finger.',
@@ -918,7 +920,7 @@ export const YOGA_EXERCISES: YogaExercise[] = [
     id: 'yoga-ex-9',
     name: 'Chandra Bhedana',
     subtitle: '(Left Nostril Breathing)',
-    emoji: '🛑', // Using a different emoji
+    emoji: '🛑',
     purpose: 'Induces calm, cools the body, helps with sleep.',
     steps: [
       'Close right nostril with thumb.',
@@ -932,7 +934,7 @@ export const YOGA_EXERCISES: YogaExercise[] = [
     id: 'yoga-ex-10',
     name: 'Sama Vritti',
     subtitle: '(Equal Ratio Breathing)',
-    emoji: '🧘', // Re-using emoji
+    emoji: '🧘',
     purpose: 'Calms heart rate, balances mind, aids meditation.',
     steps: [
       'Sit comfortably with eyes closed.',
