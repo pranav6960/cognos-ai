@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { AFFIRMATIONS, STRESS_RELIEF_ACTIVITIES } from '@/lib/constants';
 import type { Affirmation } from '@/lib/types';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import { ArrowLeft, Sparkles, Quote } from 'lucide-react'; // Added Quote as it's used for the activity
 import { motion, AnimatePresence } from 'framer-motion';
 
 const sectionVariants = {
@@ -75,13 +75,13 @@ export default function WordsOfAffirmationPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
             >
-              <Sparkles className="mr-3 h-7 w-7 text-accent" /> 
+              <activityInfo.lucideIcon className="mr-3 h-7 w-7 text-accent" /> 
               {category}
             </motion.h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {affirmationsList.map((affirmation) => (
                 <motion.div key={affirmation.id} variants={cardVariants}>
-                  <Card className="h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/70 backdrop-blur-sm border-primary/20 flex items-center justify-center p-2">
+                  <Card className="h-full shadow-lg bg-card/70 backdrop-blur-sm border-primary/20 flex items-center justify-center p-2 transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:ring-2 hover:ring-sky-400 hover:ring-offset-2 hover:ring-offset-background">
                     <CardContent className="pt-6 text-center">
                       <p className="text-xl font-medium leading-relaxed text-foreground/90" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>
                         {affirmation.text}
