@@ -8,7 +8,6 @@ import { useFormState, useFormStatus } from 'react-dom';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +16,7 @@ import { ArrowLeft, BotMessageSquare, Send, User, Loader2, AlertCircle } from 'l
 import { handleSendMessageAction } from './actions';
 import type { ChatMessage } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -37,6 +37,30 @@ function SubmitButton() {
   );
 }
 
+const messageVariants = {
+  hidden: (isUser: boolean) => ({
+    opacity: 0,
+    x: isUser ? 50 : -50,
+  }),
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: 'spring',
+      stiffness: 200,
+      damping: 20,
+    },
+  },
+  exit: (isUser: boolean) => ({ // Though messages are not typically removed in this chat
+    opacity: 0,
+    x: isUser ? 50 : -50,
+    transition: {
+      duration: 0.2,
+    },
+  }),
+};
+
+
 export default function AiChatFriendPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -52,7 +76,7 @@ export default function AiChatFriendPage() {
       {
         id: 'initial-ai-greeting',
         sender: 'ai',
-        text: "Hello! I'm Cognos Pal, your AI companion. How are you feeling today? Feel free to share what's on your mind.",
+        text: "Hello! I'm AI-MIGO, your AI companion. How are you feeling today? Feel free to share what's on your mind.",
         timestamp: new Date(),
       }
     ]);
@@ -65,11 +89,8 @@ export default function AiChatFriendPage() {
         ...prev,
         { id: Date.now().toString() + '-ai', sender: 'ai', text: state.aiResponse!, timestamp: new Date() }
       ]);
-      // Reset form state for next message if needed by resetting key or specific fields
     }
-    // If there was an error from the AI, display it temporarily or log it
     if (state?.error && !state.fieldErrors) {
-        // Could add error to chat or use a toast
         setMessages(prev => [
             ...prev,
             { id: Date.now().toString() + '-error', sender: 'ai', text: `Sorry, I encountered an issue: ${state.error}`, timestamp: new Date() }
@@ -79,7 +100,6 @@ export default function AiChatFriendPage() {
   }, [state]);
 
   useEffect(() => {
-    // Scroll to bottom when messages change
     if (scrollAreaRef.current) {
       const scrollableViewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
       if (scrollableViewport) {
@@ -96,11 +116,10 @@ export default function AiChatFriendPage() {
       ...prev,
       { id: Date.now().toString() + '-user', sender: 'user', text: userMessageText, timestamp: new Date() }
     ]);
-    setInputValue(''); // Clear input after preparing to send
+    setInputValue(''); 
 
-    // Directly call formAction which is bound to useFormState
     formAction(formData);
-    formRef.current?.reset(); // Reset the native form element
+    formRef.current?.reset(); 
   };
 
 
@@ -119,7 +138,7 @@ export default function AiChatFriendPage() {
         <CardHeader>
           <CardTitle className="flex items-center text-xl">
             <BotMessageSquare className="mr-3 h-7 w-7 text-primary" />
-            Chat with Cognos Pal
+            Chat with AI-MIGO
           </CardTitle>
           <CardDescription>
             Your AI companion is here to listen. Share your thoughts or feelings.
@@ -129,38 +148,53 @@ export default function AiChatFriendPage() {
 
         <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
           <CardContent className="space-y-4">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={cn(
-                  "flex items-end space-x-2 max-w-[85%]",
-                  msg.sender === 'user' ? 'ml-auto flex-row-reverse space-x-reverse' : ''
-                )}
-              >
-                {msg.sender === 'ai' && <BotMessageSquare className="h-8 w-8 text-primary flex-shrink-0 mb-1" />}
-                {msg.sender === 'user' && <User className="h-8 w-8 text-accent flex-shrink-0 mb-1" />}
-                <div
+            <AnimatePresence initial={false}>
+              {messages.map((msg) => (
+                <motion.div
+                  key={msg.id}
+                  custom={msg.sender === 'user'}
+                  variants={messageVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  layout
                   className={cn(
-                    "p-3 rounded-lg shadow",
-                    msg.sender === 'user'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground'
+                    "flex items-end space-x-2 max-w-[85%]",
+                    msg.sender === 'user' ? 'ml-auto flex-row-reverse space-x-reverse' : ''
                   )}
                 >
-                  <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
-                   <p className="text-xs opacity-70 mt-1 text-right">
-                    {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </p>
-                </div>
-              </div>
-            ))}
+                  {msg.sender === 'ai' && <BotMessageSquare className="h-8 w-8 text-primary flex-shrink-0 mb-1" />}
+                  {msg.sender === 'user' && <User className="h-8 w-8 text-accent flex-shrink-0 mb-1" />}
+                  <div
+                    className={cn(
+                      "p-3 rounded-lg shadow",
+                      msg.sender === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-secondary text-secondary-foreground' // Updated AI bubble style
+                    )}
+                  >
+                    <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
+                     <p className="text-xs opacity-70 mt-1 text-right">
+                      {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
              {useFormStatus().pending && messages[messages.length -1]?.sender === 'user' && (
-                <div className="flex items-end space-x-2 max-w-[85%]">
+                <motion.div 
+                    custom={false}
+                    variants={messageVariants}
+                    initial="hidden"
+                    animate="visible"
+                    layout
+                    className="flex items-end space-x-2 max-w-[85%]"
+                >
                     <BotMessageSquare className="h-8 w-8 text-primary flex-shrink-0 mb-1" />
-                    <div className="p-3 rounded-lg shadow bg-muted text-muted-foreground">
+                    <div className="p-3 rounded-lg shadow bg-secondary text-secondary-foreground">
                         <Loader2 className="h-5 w-5 animate-spin" />
                     </div>
-                </div>
+                </motion.div>
             )}
           </CardContent>
         </ScrollArea>
@@ -168,7 +202,7 @@ export default function AiChatFriendPage() {
         <CardFooter className="border-t pt-4 pb-4">
           <form
             ref={formRef}
-            action={handleFormSubmit} // Use the wrapper for optimistic update
+            action={handleFormSubmit}
             className="flex w-full items-center space-x-2"
           >
             <Textarea
