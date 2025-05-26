@@ -82,19 +82,20 @@ export interface CrackThePinPuzzle {
 export type CodePuzzleType = 'findError' | 'fillCode' | 'guessOutput';
 
 export interface BaseCodePuzzle {
-  id: string;
+  id:string;
   puzzleType: CodePuzzleType;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   language: 'JavaScript' | 'Python' | 'HTML'; // Example languages
   questionText: string; // General instruction or question for the puzzle
   explanation: string; // Explanation of the answer/concept
+  codeSnippet?: string; // Optional: Some puzzles might not need a full snippet initially
 }
 
 export interface FindErrorPuzzle extends BaseCodePuzzle {
   puzzleType: 'findError';
   codeSnippet: string; // The code containing an error
   // Describes what's wrong or what the user should identify
-  correctAnswerDescription: string;
+  correctAnswerDescription: string; 
 }
 
 export interface FillCodePuzzle extends BaseCodePuzzle {
@@ -133,4 +134,16 @@ export interface Affirmation {
   id: string;
   text: string;
   category: string;
+}
+
+export interface YogaExercise {
+  id: string;
+  name: string;
+  subtitle?: string; // e.g., (Alternate Nostril Breathing)
+  emoji: string;
+  purpose: string;
+  steps: string[];
+  repetition: string;
+  warnings?: string[];
+  notes?: string[];
 }
