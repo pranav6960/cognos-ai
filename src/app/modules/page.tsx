@@ -4,7 +4,7 @@ import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Brain, Zap, TrendingUp, Smile } from 'lucide-react';
+import { Brain, Zap, TrendingUp, Smile, Quote } from 'lucide-react'; // Added Quote
 
 export default function ModulesPage() {
   return (
@@ -58,7 +58,7 @@ export default function ModulesPage() {
             <CardContent className="flex-grow">
                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                 <li>Bubble Burst</li>
-                <li>Coloring Pages</li>
+                <li>Words of Affirmation</li>
                 <li>Soothing Music</li>
                 <li>Poem Reading</li>
                 <li>AI Image Creator</li>

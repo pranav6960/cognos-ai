@@ -1,6 +1,6 @@
 
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, WordInPuzzle, MusicTrack } from './types';
-import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw } from 'lucide-react';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, MusicTrack, Affirmation } from './types';
+import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw, Quote } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
   {
@@ -61,20 +61,20 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     coverImagePath: '/images/activity-covers/bubble-burst-cover.jpg',
   },
   {
-    id: 'color-the-image',
-    name: 'Coloring Pages',
-    description: 'Unwind and express your creativity with digital coloring pages.',
-    iconHint: 'coloring book pencils',
-    path: '/stress-relief/color-the-image',
-    lucideIcon: Palette,
-    coverImagePath: '/images/activity-covers/coloring-pages-cover.jpg',
+    id: 'words-of-affirmation',
+    name: 'Words of Affirmation',
+    description: 'Boost your spirit with positive affirmations and daily motivations.',
+    iconHint: 'positive quotes scroll',
+    path: '/stress-relief/words-of-affirmation',
+    lucideIcon: Quote, // Using Quote icon for affirmations
+    coverImagePath: '/images/activity-covers/words-of-affirmation-cover.jpg',
   },
   {
     id: 'soothing-music',
     name: 'Soothing Music',
     description: 'Listen to a curated playlist of calming and meditative music.',
     iconHint: 'headphones nature sounds',
-    path: '/stress-relief/soothing-music', // Updated path
+    path: '/stress-relief/soothing-music',
     lucideIcon: Music2,
     coverImagePath: '/images/activity-covers/soothing-music-cover.jpg',
   },
@@ -217,7 +217,7 @@ export const POEMS: Poem[] = [
         "who violently sweep your house",
         "empty of its furniture,",
         "still, treat each guest honorably.",
-        "He may be clearing you out"
+        "He may be clearing you out" // Keeping as is based on previous decision
       ]
     ]
   }
@@ -228,23 +228,50 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     id: 'track1',
     title: 'Peaceful Morning',
     artist: 'Ambient Harmony',
-    audioSrc: '/audio/peaceful-morning.mp3', // Replace with your actual file
+    audioSrc: '/audio/peaceful-morning.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Peaceful+Morning',
+    iconHint: 'sunrise gentle music'
   },
   {
     id: 'track2',
     title: 'Forest Stream',
     artist: 'Nature Sounds Collective',
-    audioSrc: '/audio/forest-stream.mp3', // Replace with your actual file
+    audioSrc: '/audio/forest-stream.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Forest+Stream',
+    iconHint: 'forest stream nature'
   },
   {
     id: 'track3',
     title: 'Starlight Meditation',
     artist: 'Cosmic Serenity',
-    audioSrc: '/audio/starlight-meditation.mp3', // Replace with your actual file
+    audioSrc: '/audio/starlight-meditation.mp3',
     coverImage: 'https://placehold.co/300x300.png?text=Starlight+Meditation',
+    iconHint: 'stars galaxy meditation'
   },
+];
+
+export const AFFIRMATIONS: Affirmation[] = [
+  { id: 'aff-cip-1', text: '🌟 “You are doing better than you think.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-2', text: '🧘 “It\'s okay to take a break — rest is productive too.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-3', text: '💪 “You have overcome so much already. You are strong.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-4', text: '🌬️ “Every breath you take is proof of your resilience.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-5', text: '💖 “You are enough, just as you are right now.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-6', text: '🌍 “Your presence makes the world a better place.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-7', text: '✨ “You don’t have to do everything perfectly to be worthy.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-8', text: '❤️‍🩹 “Your feelings are valid. You are allowed to feel and heal.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-9', text: '🌱 “You have everything you need within you.”', category: 'Confidence & Inner Peace' },
+  { id: 'aff-cip-10', text: '🦋 “You are allowed to outgrow who you used to be.”', category: 'Confidence & Inner Peace' },
+
+  { id: 'aff-dm-1', text: '🚶 “Even small steps forward are progress.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-2', text: '🍃 “Let go of what you can’t control. Focus on what you can.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-3', text: '🕊️ “Peace begins with a single deep breath.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-4', text: '🫂 “You are not alone. Many walk this road with you in spirit.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-5', text: '❓ “It’s okay not to have it all figured out yet.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-6', text: '☕ “You can’t pour from an empty cup — take care of yourself.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-7', text: '🌅 “With each sunrise, you get a fresh start.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-8', text: '🦁 “Courage doesn’t always roar — sometimes it’s a whisper to keep going.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-9', text: '🌸 “There is beauty in your becoming.”', category: 'Daily Motivation for Stress Relief' },
+  { id: 'aff-dm-10', text: '⏳ “Your pace is perfect for your path.”', category: 'Daily Motivation for Stress Relief' },
 ];
 
 
@@ -514,7 +541,7 @@ const spaceWords: WordInPuzzle[] = [
     { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' },
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
     { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, // Example: Start at (6,5) ORBIT downwards to (2,5)
+    { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' }, 
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
     { text: 'ECLIPSE', start: [9, 8], end: [3, 2], direction: 'diagonal_up_left' },
@@ -566,7 +593,7 @@ const sportWords: WordInPuzzle[] = [
     { text: 'TENNIS', start: [2, 0], end: [2, 5], direction: 'horizontal' },
     { text: 'SOCCER', start: [1, 0], end: [6,0], direction: 'vertical' },
     { text: 'HOCKEY', start: [4, 2], end: [4, 7], direction: 'horizontal' },
-    { text: 'BASEBALL', start: [8, 7], end: [8, 0], direction: 'horizontal' }, // Note: Horizontal end is before start, implies right-to-left or needs reversal
+    { text: 'BASEBALL', start: [8, 0], end: [8, 7], direction: 'horizontal' },
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
@@ -577,7 +604,7 @@ const sportWords: WordInPuzzle[] = [
 
 const WORD_SEARCH_PUZZLES_LIST: WordSearchPuzzle[] = [
   {
-    id: 'ws-puzzle-1', // Original puzzle
+    id: 'ws-puzzle-1', 
     difficulty: 'Medium',
     grid: fillXsWithRandomLetters(wordSearchGridActual),
     words: [
@@ -651,7 +678,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The sum of all digits is a prime number.',
       'The third digit is neither prime nor a multiple of 3.',
       'The number formed by the first two digits is greater than the number formed by the last two.',
-      'No digit repeats, and the second digit is the only even number.' // This hint was incorrect. Changed 'odd' to 'even' as per PIN.
+      'No digit repeats, and the second digit is the only even number.'
     ],
     maxAttempts: 10,
   },
@@ -664,11 +691,7 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
       'The number contains both a square and a cube (single-digit).',
       'The middle two digits differ by 6.',
       'Reversing the number gives a value divisible by 4.',
-      'The third digit is double the first.' //This seems wrong based on PIN 2604. 0 is not double 2.
-                                          // Correct hint might be: The third digit is the only digit also present in the number 20.
-                                          // Or: The product of the first and last digits equals the second digit minus the first. (2*4 = 8, 6-2=4, not quite)
-                                          // Or simply: The third digit is 0.
-                                          // For now, I will use: "The third digit is zero."
+      'The third digit is zero.' 
     ],
     maxAttempts: 10,
   },
@@ -690,14 +713,10 @@ export const CRACK_THE_PIN_PUZZLES: CrackThePinPuzzle[] = [
     difficulty: 'Medium',
     pin: '8490',
     hints: [
-      'The digits form a decreasing-then-increasing pattern.', // Should be decreasing, then increasing, then decreasing for 8490
-                                                              // For 8490, it's: 8 > 4 < 9 > 0. Decreasing, then increasing, then decreasing.
+      'The digits form a decreasing, then increasing, then decreasing pattern (8 > 4 < 9 > 0).',
       'Only the second digit is a perfect square.',
-      'The first and third digits are both divisible by 3.', // 8 is not divisible by 3.
-                                                           // For 8490, maybe "The sum of the first and last digits is a multiple of 4 (8+0=8)"
-                                                           // Or "The third digit is a multiple of 3"
-      'The sum of the last two digits is the same as the sum of the first two.', // 9+0=9, 8+4=12. Not true for 8490.
-                                                                                // Maybe: The product of the two middle digits is a multiple of 6 (4*9=36)
+      'The third digit is a multiple of 3.',
+      'The product of the two middle digits is a multiple of 6.',
       'Swapping the second and fourth digits forms a number divisible by 5.'
     ],
     maxAttempts: 10,
@@ -760,3 +779,4 @@ export const CODE_MASTER_PUZZLES: CodeMasterPuzzle[] = [
     explanation: 'In JavaScript, arrays have a `length` property that returns the number of elements in the array.',
   },
 ];
+

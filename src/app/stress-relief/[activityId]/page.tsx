@@ -13,7 +13,7 @@ interface ActivityPageProps {
 }
 
 // List of activities that have their own dedicated page.tsx files
-const STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES = ['ai-image-generator', 'poem-reading'];
+const STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES = ['ai-image-generator', 'poem-reading', 'soothing-music', 'words-of-affirmation'];
 
 export default function ActivityPage({ params }: ActivityPageProps) {
   if (STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(params.activityId)) {

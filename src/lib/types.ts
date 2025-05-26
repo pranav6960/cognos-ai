@@ -125,4 +125,12 @@ export interface MusicTrack {
   title: string;
   artist?: string;
   audioSrc: string; // Path to the audio file, e.g., /audio/track1.mp3
-  coverImage?: string; //
+  coverImage?: string; // Path to cover image for the track
+  iconHint?: string; // For placeholder if coverImage is not available
+}
+
+export interface Affirmation {
+  id: string;
+  text: string;
+  category: string;
+}
