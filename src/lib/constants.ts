@@ -1,6 +1,6 @@
 
-import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, WordInPuzzle, CodeMasterPuzzle } from './types';
-import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw } from 'lucide-react';
+import type { Game, Activity, SudokuPuzzle, ChessPuzzle, WordSearchPuzzle, CrackThePinPuzzle, CodeMasterPuzzle, Poem, WordInPuzzle } from './types';
+import { Puzzle, LayoutGrid, Combine, Terminal, KeyRound, CircleDotDashed, Palette, Music2, BookOpenText, Sparkles, Brain, MessageSquare, Settings2, Info, RotateCcw, Flag } from 'lucide-react';
 
 export const MIND_GAMES: Game[] = [
   {
@@ -19,7 +19,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'sudoku grid numbers',
     path: '/mind-games/sudoku',
     lucideIcon: LayoutGrid,
-    coverImagePath: '/images/game-covers/sudoku-cover.avif',
+    coverImagePath: '/images/game-covers/sudoku-cover.jpg',
   },
   {
     id: 'word-connect',
@@ -58,6 +58,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'soap bubbles',
     path: '/stress-relief/bubble-burst',
     lucideIcon: CircleDotDashed,
+    coverImagePath: '/images/activity-covers/bubble-burst-cover.jpg',
   },
   {
     id: 'color-the-image',
@@ -66,6 +67,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'coloring book pencils',
     path: '/stress-relief/color-the-image',
     lucideIcon: Palette,
+    coverImagePath: '/images/activity-covers/coloring-pages-cover.jpg',
   },
   {
     id: 'soothing-music',
@@ -74,14 +76,16 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'headphones nature sounds',
     path: '/stress-relief/soothing-music',
     lucideIcon: Music2,
+    coverImagePath: '/images/activity-covers/soothing-music-cover.jpg',
   },
   {
-    id: 'read-a-poem',
+    id: 'poem-reading',
     name: 'Poem Reading',
     description: 'Find tranquility in the words of beautiful and inspiring poems.',
     iconHint: 'open book poetry',
-    path: '/stress-relief/read-a-poem',
+    path: '/stress-relief/poem-reading', // Updated path
     lucideIcon: BookOpenText,
+    coverImagePath: '/images/activity-covers/poem-reading-cover.jpg',
   },
   {
     id: 'ai-image-generator',
@@ -90,6 +94,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'ai art abstract',
     path: '/stress-relief/ai-image-generator',
     lucideIcon: Sparkles,
+    coverImagePath: '/images/activity-covers/ai-image-generator-cover.jpg',
   },
 ];
 
@@ -100,6 +105,123 @@ export const NAV_LINKS = [
 ];
 
 export const APP_NAME = "Cognos";
+
+export const POEMS: Poem[] = [
+  {
+    id: 'poem-wendell-berry',
+    title: "The Peace of Wild Things",
+    author: "Wendell Berry",
+    stanzas: [
+      [
+        "When despair for the world grows in me",
+        "and I wake in the night at the least sound",
+        "in fear of what my life and my children's lives may be,",
+        "I go and lie down where the wood drake",
+        "rests in his beauty on the water, and the great heron feeds."
+      ],
+      [
+        "I come into the peace of wild things",
+        "who do not tax their lives with forethought",
+        "of grief. I come into the presence of still water."
+      ],
+      [
+        "And I feel above me the day-blind stars",
+        "waiting with their light. For a time",
+        "I rest in the grace of the world, and am free."
+      ]
+    ]
+  },
+  {
+    id: 'poem-wh-davies',
+    title: "Leisure",
+    author: "William Henry Davies",
+    stanzas: [
+      [
+        "What is this life if, full of care,",
+        "We have no time to stand and stare."
+      ],
+      [
+        "No time to stand beneath the boughs",
+        "And stare as long as sheep or cows."
+      ],
+      [
+        "No time to see, when woods we pass,",
+        "Where squirrels hide their nuts in grass."
+      ],
+      [
+        "No time to see, in broad daylight,",
+        "Streams full of stars, like skies at night."
+      ],
+      [
+        "No time to turn at Beauty's glance,",
+        "And watch her feet, how they can dance."
+      ],
+      [
+        "No time to wait till her mouth can",
+        "Enrich that smile her eyes began."
+      ],
+      [
+        "A poor life this is if, full of care,",
+        "We have no time to stand and stare."
+      ]
+    ]
+  },
+  {
+    id: 'poem-robert-frost',
+    title: "Stopping by Woods on a Snowy Evening",
+    author: "Robert Frost",
+    stanzas: [
+      [
+        "Whose woods these are I think I know.",
+        "His house is in the village though;",
+        "He will not see me stopping here",
+        "To watch his woods fill up with snow."
+      ],
+      [
+        "My little horse must think it queer",
+        "To stop without a farmhouse near",
+        "Between the woods and frozen lake",
+        "The darkest evening of the year."
+      ],
+      [
+        "He gives his harness bells a shake",
+        "To ask if there is some mistake.",
+        "The only other sound’s the sweep",
+        "Of easy wind and downy flake."
+      ],
+      [
+        "The woods are lovely, dark and deep,",
+        "But I have promises to keep,",
+        "And miles to go before I sleep,",
+        "And miles to go before I sleep."
+      ]
+    ]
+  },
+  {
+    id: 'poem-rumi',
+    title: "The Guest House",
+    author: "Rumi",
+    stanzas: [
+      [
+        "This being human is a guest house.",
+        "Every morning a new arrival."
+      ],
+      [
+        "A joy, a depression, a meanness,",
+        "some momentary awareness comes",
+        "as an unexpected visitor."
+      ],
+      [
+        "Welcome and entertain them all!",
+        "Even if they’re a crowd of sorrows,",
+        "who violently sweep your house",
+        "empty of its furniture,",
+        "still, treat each guest honorably.",
+        "He may be clearing you out"
+      ]
+    ]
+  }
+];
 
 export const SUDOKU_PUZZLES: SudokuPuzzle[] = [
   {
@@ -293,7 +415,7 @@ const wordSearchGridActual: string[][] = [
     ['N', 'E', 'X', 'T', 'J', 'S', 'D', 'A', 'F', 'W'],
     ['T', 'A', 'I', 'L', 'W', 'I', 'N', 'D', 'U', 'I'],
     ['D', 'E', 'B', 'U', 'G', 'X', 'C', 'C', 'N', 'N'],
-    ['X', 'H', 'X', 'X', 'X', 'X', 'N', 'N', 'X', 'D'],
+    ['X', 'H', 'A', 'D', 'C', 'N', 'X', 'X', 'X', 'X'],
     ['X', 'A', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X'],
     ['S', 'H', 'A', 'D', 'C', 'N', 'X', 'X', 'X', 'X']
 ];
@@ -356,7 +478,7 @@ const wordSearchGridSpace: string[][] = [
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
     ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], // METEOR is here, PLANET starts at (1,6) diag left
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'], 
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
     ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'],
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
@@ -365,9 +487,9 @@ const wordSearchGridSpace: string[][] = [
 ];
 const spaceWords: WordInPuzzle[] = [
     { text: 'GALAXY', start: [0, 0], end: [0, 5], direction: 'horizontal' },
-    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, // Corrected direction
+    { text: 'PLANET', start: [1, 6], end: [6, 1], direction: 'diagonal_down_left' }, 
     { text: 'COMET', start: [2, 1], end: [2, 5], direction: 'horizontal' },
-    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, // Kept as is, it fits
+    { text: 'METEOR', start: [4, 2], end: [4, 7], direction: 'horizontal' }, 
     { text: 'ORBIT', start: [6, 5], end: [2, 5], direction: 'vertical' },
     { text: 'ROCKET', start: [9, 0], end: [9, 5], direction: 'horizontal' },
     { text: 'NEBULA', start: [3, 7], end: [8, 2], direction: 'diagonal_down_left'},
@@ -409,10 +531,10 @@ const wordSearchGridSports: string[][] = [
     ['T', 'E', 'N', 'N', 'I', 'S', 'X', 'L', 'I', 'S'],
     ['S', 'C', 'X', 'G', 'O', 'L', 'F', 'F', 'M', 'E'],
     ['O', 'C', 'H', 'O', 'C', 'K', 'E', 'Y', 'M', 'B'],
-    ['C', 'C', 'L', 'L', 'I', 'N', 'G', 'X', 'I', 'A'], // CYCLING
+    ['C', 'C', 'L', 'L', 'I', 'N', 'G', 'X', 'I', 'A'], 
     ['C', 'E', 'B', 'A', 'D', 'M', 'I', 'N', 'T', 'O'],
     ['E', 'R', 'X', 'N', 'G', 'X', 'W', 'X', 'G', 'L'], 
-    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], // BASEBALL (R to L)
+    ['R', 'A', 'S', 'E', 'B', 'A', 'L', 'L', 'X', 'N'], 
     ['B', 'O', 'X', 'I', 'N', 'G', 'X', 'X', 'X', 'X']
 ];
 const sportWords: WordInPuzzle[] = [
@@ -424,7 +546,7 @@ const sportWords: WordInPuzzle[] = [
     { text: 'BADMINTON', start: [0, 9], end: [8, 9], direction: 'vertical' },
     { text: 'GOLF', start: [3, 3], end: [3, 6], direction: 'horizontal' },
     { text: 'SWIMMING', start: [0, 8], end: [7, 8], direction: 'vertical' },
-    { text: 'CYCLING', start: [5, 2], end: [5, 8], direction: 'horizontal' }, // Corrected from vertical, fits in row 5
+    { text: 'CYCLING', start: [5, 2], end: [5, 8], direction: 'horizontal' }, 
     { text: 'BOXING', start: [9, 0], end: [9, 5], direction: 'horizontal' }
 ];
 

@@ -12,15 +12,17 @@ interface ActivityPageProps {
   params: { activityId: string };
 }
 
-export default function ActivityPage({ params }: ActivityPageProps) {
-  const activity = STRESS_RELIEF_ACTIVITIES.find(a => a.id === params.activityId);
+// List of activities that have their own dedicated page.tsx files
+const STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES = ['ai-image-generator', 'poem-reading'];
 
-  if (params.activityId === 'ai-image-generator') {
-    // This specific route is handled by its own page.tsx
-    // This check prevents this dynamic route from catching it.
-    // In a real app with more complex routing, this might need a more robust solution.
+export default function ActivityPage({ params }: ActivityPageProps) {
+  if (STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(params.activityId)) {
+    // These specific routes are handled by their own page.tsx
+    // This check prevents this dynamic route from catching them.
     return null; 
   }
+
+  const activity = STRESS_RELIEF_ACTIVITIES.find(a => a.id === params.activityId);
 
   if (!activity) {
     return (
@@ -49,11 +51,11 @@ export default function ActivityPage({ params }: ActivityPageProps) {
       <Card className="overflow-hidden">
         <div className="relative w-full h-64 bg-secondary">
            <Image
-            src={`https://placehold.co/600x300.png`}
+            src={activity.coverImagePath || `https://placehold.co/600x300.png`}
             alt={activity.name}
             layout="fill"
             objectFit="cover"
-            data-ai-hint={activity.iconHint}
+            data-ai-hint={!activity.coverImagePath ? activity.iconHint : undefined}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
             <activity.lucideIcon className="h-12 w-12 text-white" />
@@ -81,7 +83,7 @@ export default function ActivityPage({ params }: ActivityPageProps) {
 
 export async function generateStaticParams() {
   return STRESS_RELIEF_ACTIVITIES
-    .filter(activity => activity.id !== 'ai-image-generator') // Exclude if handled by dedicated page
+    .filter(activity => !STRESS_RELIEF_ACTIVITIES_WITH_DEDICATED_PAGES.includes(activity.id)) 
     .map((activity) => ({
       activityId: activity.id,
     }));

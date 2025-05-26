@@ -17,6 +17,7 @@ export interface Activity {
   iconHint: string; // For data-ai-hint on placeholder image
   path: string;
   lucideIcon: LucideIcon;
+  coverImagePath?: string; // Optional path to a specific cover image for activities as well
 }
 
 export interface UserScore {
@@ -110,3 +111,10 @@ export interface GuessOutputPuzzle extends BaseCodePuzzle {
 }
 
 export type CodeMasterPuzzle = FindErrorPuzzle | FillCodePuzzle | GuessOutputPuzzle;
+
+export interface Poem {
+  id: string;
+  title: string;
+  author: string;
+  stanzas: string[][]; // Array of stanzas, each stanza is an array of lines
+}
