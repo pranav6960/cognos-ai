@@ -26,6 +26,7 @@ export default function StressReliefPage() {
             iconHint={activity.iconHint}
             path={activity.path}
             lucideIcon={activity.lucideIcon}
+            coverImagePath={activity.coverImagePath} // Pass the cover image path
           />
         ))}
       </div>

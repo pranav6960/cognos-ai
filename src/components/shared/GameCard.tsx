@@ -18,7 +18,7 @@ interface GameCardProps {
 export default function GameCard({ name, description, iconHint, path, lucideIcon: Icon, coverImagePath }: GameCardProps) {
   return (
     <Link href={path} className="group">
-      <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-200">
+      <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:ring-2 group-hover:ring-sky-400 group-hover:ring-offset-2 group-hover:ring-offset-background shadow-sm group-hover:shadow-xl">
         <div className="relative w-full h-48 bg-secondary overflow-hidden">
           {coverImagePath ? (
             <Image
@@ -26,7 +26,7 @@ export default function GameCard({ name, description, iconHint, path, lucideIcon
               alt={name}
               layout="fill"
               objectFit="cover"
-              className="group-hover:scale-105 transition-transform duration-300"
+              // className="group-hover:scale-105 transition-transform duration-300" // Removed redundant scaling
             />
           ) : (
             <Image
@@ -34,12 +34,11 @@ export default function GameCard({ name, description, iconHint, path, lucideIcon
               alt={name}
               layout="fill"
               objectFit="cover"
-              className="group-hover:scale-105 transition-transform duration-300"
+              // className="group-hover:scale-105 transition-transform duration-300" // Removed redundant scaling
               data-ai-hint={iconHint}
             />
           )}
            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-           {/* Icon removed from here */}
         </div>
         <CardHeader>
           <div className="flex items-center gap-3 mb-1">
