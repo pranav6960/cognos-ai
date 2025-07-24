@@ -1,10 +1,9 @@
-
 // src/app/stress-relief/ai-chat-friend/page.tsx
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useActionState } from 'react';
 import Link from 'next/link';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Button } from '@/components/ui/button';
@@ -68,7 +67,7 @@ export default function AiChatFriendPage() {
   const formRef = useRef<HTMLFormElement>(null);
 
   const initialState = { aiResponse: undefined, error: undefined, fieldErrors: undefined };
-  const [state, formAction] = useFormState(handleSendMessageAction, initialState);
+  const [state, formAction] = useActionState(handleSendMessageAction, initialState);
 
   useEffect(() => {
     // Add initial greeting from AI
@@ -170,7 +169,7 @@ export default function AiChatFriendPage() {
                       "p-3 rounded-lg shadow",
                       msg.sender === 'user'
                         ? 'bg-primary text-primary-foreground'
-                        : 'bg-secondary text-secondary-foreground' // Updated AI bubble style
+                        : 'bg-secondary text-secondary-foreground'
                     )}
                   >
                     <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
