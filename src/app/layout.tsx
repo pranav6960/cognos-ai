@@ -3,6 +3,7 @@ import {Geist, Geist_Mono} from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import PageTransition from '@/components/layout/PageTransition';
+import { AuthProvider, AuthGate } from '@/hooks/use-auth';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,9 +28,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <PageTransition>
-          {children}
-        </PageTransition>
+        <AuthProvider>
+          <AuthGate>
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </AuthGate>
+        </AuthProvider>
         <Toaster />
       </body>
     </html>

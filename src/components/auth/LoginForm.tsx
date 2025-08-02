@@ -3,30 +3,56 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "@/lib/firebase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Chrome, Facebook, Mail, Zap } from "lucide-react";
+import { Chrome, Facebook, Mail, Zap, Loader2 } from "lucide-react";
 import { APP_NAME } from "@/lib/constants";
+import { useToast } from "@/hooks/use-toast";
 
 export default function LoginForm() {
   const router = useRouter();
+  const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState<null | 'google' | 'facebook'>(null);
 
+  const handleOAuthLogin = async (providerName: 'google' | 'facebook') => {
+    setIsLoading(providerName);
+    const provider = providerName === 'google' 
+      ? new GoogleAuthProvider() 
+      : new FacebookAuthProvider();
+
+    try {
+      const result = await signInWithPopup(auth, provider);
+      // This will trigger the onAuthStateChanged listener in AuthProvider
+      // and the AuthGate will handle the redirect.
+      console.log("Logged in user:", result.user.displayName);
+      router.push("/modules");
+    } catch (error: any) {
+      console.error(`Error with ${providerName} login:`, error);
+      toast({
+        title: "Authentication Failed",
+        description: error.message || `Could not sign in with ${providerName}. Please try again.`,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(null);
+    }
+  };
+  
+  // Note: Email/Password login is not implemented in this version.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock login: In a real app, you'd validate credentials here
-    console.log("Logging in with:", email, password);
-    router.push("/modules");
-  };
-
-  const handleSocialLogin = (provider: string) => {
-    // Mock social login
-    console.log(`Logging in with ${provider}`);
-    router.push("/modules");
+    toast({
+      title: "Feature Not Available",
+      description: "Email and password login is not enabled. Please use Google or Facebook to sign in.",
+      variant: "default",
+    });
   };
 
   return (
@@ -45,18 +71,22 @@ export default function LoginForm() {
               <Button 
                 variant="outline" 
                 className="w-full py-6 text-base" 
-                onClick={() => handleSocialLogin("Google")}
+                onClick={() => handleOAuthLogin("google")}
                 type="button"
+                disabled={!!isLoading}
               >
-                <Chrome className="mr-2 h-5 w-5" /> Continue with Google
+                {isLoading === 'google' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Chrome className="mr-2 h-5 w-5" />}
+                Continue with Google
               </Button>
               <Button 
                 variant="outline" 
                 className="w-full py-6 text-base" 
-                onClick={() => handleSocialLogin("Facebook")}
+                onClick={() => handleOAuthLogin("facebook")}
                 type="button"
+                disabled={!!isLoading}
               >
-                <Facebook className="mr-2 h-5 w-5" /> Continue with Facebook
+                {isLoading === 'facebook' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Facebook className="mr-2 h-5 w-5" />}
+                Continue with Facebook
               </Button>
             </div>
             
@@ -79,6 +109,7 @@ export default function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="py-6"
+                disabled
               />
             </div>
             <div className="space-y-2">
@@ -91,10 +122,11 @@ export default function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="py-6"
+                disabled
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold">
-              <Mail className="mr-2 h-5 w-5" /> Login with Email
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled>
+              <Mail className="mr-2 h-5 w-5" /> Login with Email (Disabled)
             </Button>
           </form>
         </CardContent>

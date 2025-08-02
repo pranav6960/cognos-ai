@@ -8,14 +8,32 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, LogOut, Zap } from "lucide-react";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { auth } from "@/lib/firebase/client";
+import { signOut } from "firebase/auth";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
   const router = useRouter();
   const isMobile = useIsMobile();
+  const { toast } = useToast();
 
-  const handleLogout = () => {
-    // Mock logout: navigate to login page
-    router.push("/");
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      // The AuthGate will handle redirecting to the login page
+      toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+      });
+      router.push("/");
+    } catch (error: any) {
+      console.error("Error signing out:", error);
+      toast({
+        title: "Logout Failed",
+        description: error.message || "An error occurred during logout.",
+        variant: "destructive",
+      });
+    }
   };
 
   const NavLinks = ({ inSheet = false }: { inSheet?: boolean }) => (
