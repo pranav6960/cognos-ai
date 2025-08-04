@@ -13,7 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 import { WORD_SEARCH_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { WordSearchPuzzle, WordInPuzzle, CellCoordinate, WordDirection } from '@/lib/types';
 import { ArrowLeft, RefreshCw, Lightbulb, CheckCircle, ListChecks, Palette } from 'lucide-react';
-import { cn } from '@/lib/utils'; 
+import { cn } from '@/lib/utils';
+import { updateUserScore } from '@/lib/firebase/actions';
 
 const pathHighlightColors = [
   'bg-yellow-400/70', 'bg-blue-400/70', 'bg-green-400/70', 
@@ -90,7 +91,7 @@ export default function WordConnectPage() {
       // Attempt to find word
       const [startCell, endCell] = newSelectedCells;
       
-      currentPuzzle.words.forEach((wordDef) => {
+      currentPuzzle.words.forEach(async (wordDef) => {
         if (foundWords.includes(wordDef.text)) return;
 
         const potentialMatch = 
@@ -127,13 +128,17 @@ export default function WordConnectPage() {
             });
 
             if (foundWords.length + 1 === currentPuzzle.words.length) {
-                 toast({
-                    title: "Congratulations!",
-                    description: "You found all the words! (+10 points)",
-                    variant: "default",
-                    duration: 5000,
-                });
-                // TODO: Award points
+                const result = await updateUserScore();
+                if(result.success) {
+                    toast({
+                        title: "Congratulations!",
+                        description: "You found all the words! (+10 points)",
+                        variant: "default",
+                        duration: 5000,
+                    });
+                } else {
+                    toast({ title: "Score Error", description: result.error, variant: "destructive" });
+                }
             }
           }
         }

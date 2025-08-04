@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { SUDOKU_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { SudokuBoard, SudokuPuzzle } from '@/lib/types';
 import { ArrowLeft, CheckCircle, RotateCcw, Lightbulb, RefreshCw } from 'lucide-react';
+import { updateUserScore } from '@/lib/firebase/actions';
 
 export default function SudokuPage() {
   const { toast } = useToast();
@@ -36,7 +37,7 @@ export default function SudokuPage() {
     setIsChecking(false); // Reset checking state if user makes a change
   };
 
-  const handleCheckSolution = () => {
+  const handleCheckSolution = async () => {
     setIsChecking(true);
     let allCorrect = true;
     for (let r = 0; r < 9; r++) {
@@ -67,13 +68,17 @@ export default function SudokuPage() {
 
     if (allCorrect && allFilled) {
       setIsSolved(true);
-      toast({
-        title: "Congratulations!",
-        description: "You solved the Sudoku puzzle correctly! (+10 points)",
-        variant: "default",
-        duration: 5000,
-      });
-      // TODO: Award points
+      const result = await updateUserScore();
+      if(result.success) {
+        toast({
+            title: "Congratulations!",
+            description: "You solved the Sudoku puzzle correctly! (+10 points)",
+            variant: "default",
+            duration: 5000,
+        });
+      } else {
+         toast({ title: "Score Error", description: result.error, variant: "destructive" });
+      }
     } else if (allFilled && !allCorrect) {
        setIsSolved(false); // Keep showing errors
        toast({

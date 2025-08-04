@@ -10,13 +10,17 @@ import { useToast } from '@/hooks/use-toast';
 
 interface ChessPuzzleDisplayProps {
   puzzle: ChessPuzzle;
+  onSolutionShown: () => Promise<void>;
 }
 
-export default function ChessPuzzleDisplay({ puzzle }: ChessPuzzleDisplayProps) {
+export default function ChessPuzzleDisplay({ puzzle, onSolutionShown }: ChessPuzzleDisplayProps) {
   const [showSolution, setShowSolution] = useState(false);
   const { toast } = useToast();
 
   const handleToggleSolution = () => {
+    if(!showSolution){ // Only award points the first time it's shown per puzzle instance
+        onSolutionShown();
+    }
     setShowSolution(!showSolution);
   };
 

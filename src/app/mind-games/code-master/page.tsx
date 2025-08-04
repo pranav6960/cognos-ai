@@ -16,6 +16,7 @@ import { CODE_MASTER_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { CodeMasterPuzzle, FindErrorPuzzle, FillCodePuzzle, GuessOutputPuzzle } from '@/lib/types';
 import { ArrowLeft, CheckCircle, XCircle, Lightbulb, RefreshCw, Terminal, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { updateUserScore } from '@/lib/firebase/actions';
 
 export default function CodeMasterPage() {
   const { toast } = useToast();
@@ -60,7 +61,7 @@ export default function CodeMasterPage() {
     setIsCorrect(null);
   };
 
-  const handleAnswerSubmit = () => {
+  const handleAnswerSubmit = async () => {
     if (!currentPuzzle || showFeedback) return;
 
     let correct = false;
@@ -88,11 +89,16 @@ export default function CodeMasterPage() {
 
     if (correct) {
       setScore(prevScore => prevScore + 1);
-      toast({
-        title: "Correct!",
-        description: "Great job! You earned a point.",
-        variant: "default",
-      });
+      const result = await updateUserScore();
+      if(result.success){
+        toast({
+            title: "Correct!",
+            description: "Great job! You earned 10 points.",
+            variant: "default",
+        });
+      } else {
+        toast({ title: "Score Error", description: result.error, variant: "destructive" });
+      }
     } else {
       toast({
         title: "Incorrect",
@@ -295,4 +301,3 @@ export default function CodeMasterPage() {
 // Need to import Input component for GuessOutput
 import { Input } from "@/components/ui/input";
 import { ArrowRight } from 'lucide-react'; // Added for Next Puzzle button
-

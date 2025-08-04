@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { CHESS_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { ChessPuzzle } from '@/lib/types';
 import { ArrowLeft, ChevronLeft, ChevronRight, Puzzle as PuzzleIcon, RefreshCw } from 'lucide-react';
+import { updateUserScore } from '@/lib/firebase/actions';
 
 export default function ChessPuzzlesPage() {
   const { toast } = useToast();
@@ -39,6 +40,18 @@ export default function ChessPuzzlesPage() {
       description: "Returned to the first puzzle.",
     });
   };
+  
+  const onSolutionShown = async () => {
+    const result = await updateUserScore();
+    if (result.success) {
+      toast({
+        title: "Points Awarded!",
+        description: `You've earned 10 points for attempting the puzzle.`,
+      });
+    } else {
+      toast({ title: "Score Error", description: result.error, variant: "destructive" });
+    }
+  };
 
   if (!gameInfo) {
     return (
@@ -62,7 +75,7 @@ export default function ChessPuzzlesPage() {
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         <div className="flex-grow w-full lg:max-w-2xl"> {/* Adjusted width for chess board like display */}
           <PageTitle>{gameInfo.name}</PageTitle>
-          <ChessPuzzleDisplay puzzle={currentPuzzle} />
+          <ChessPuzzleDisplay puzzle={currentPuzzle} onSolutionShown={onSolutionShown} />
         </div>
 
         <Card className="w-full lg:w-80 sticky top-24 shadow-lg">
@@ -90,7 +103,7 @@ export default function ChessPuzzlesPage() {
             </Button>
             <p className="text-xs text-muted-foreground pt-2">
               Challenge yourself with these tactical chess scenarios. Find the best move!
-              Points awarded for correct solutions (coming soon).
+              Points awarded for attempting the puzzle.
             </p>
              <p className="text-xs text-muted-foreground pt-1">
               Note: Full board interactivity is not yet implemented. Use the FEN to analyze on an external board if desired.

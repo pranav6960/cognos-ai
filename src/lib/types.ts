@@ -30,6 +30,16 @@ export interface UserScore {
   score: number;
 }
 
+// For Firestore user documents
+export interface AppUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  avatarUrl: string | null;
+  score: number;
+}
+
+
 // 0 represents an empty cell, numbers 1-9 for filled cells
 export type SudokuBoard = (number | 0)[][];
 

@@ -14,6 +14,7 @@ import { MIND_GAMES, CRACK_THE_PIN_PUZZLES } from '@/lib/constants';
 import type { CrackThePinPuzzle } from '@/lib/types';
 import { ArrowLeft, KeyRound, Lightbulb, RefreshCw, CheckCircle, XCircle, ListChecks, Info, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { updateUserScore } from '@/lib/firebase/actions';
 
 type GameStatus = 'playing' | 'won' | 'lost';
 interface FeedbackEntry {
@@ -70,7 +71,7 @@ export default function CrackThePinPage() {
     }
   };
 
-  const handleSubmitGuess = () => {
+  const handleSubmitGuess = async () => {
     if (gameStatus !== 'playing') return;
 
     const guessedPin = guess.join('');
@@ -109,8 +110,12 @@ export default function CrackThePinPage() {
 
     if (bulls === 4) {
       setGameStatus('won');
-      toast({ title: "Congratulations!", description: "You cracked the PIN! (+10 points)", variant: "default", duration: 5000 });
-      // TODO: Award points
+      const result = await updateUserScore();
+      if (result.success) {
+        toast({ title: "Congratulations!", description: "You cracked the PIN! (+10 points)", variant: "default", duration: 5000 });
+      } else {
+        toast({ title: "Score Error", description: result.error, variant: "destructive" });
+      }
     } else if (attemptsLeft - 1 === 0) {
       setGameStatus('lost');
       toast({ title: "Game Over", description: `You ran out of attempts. The PIN was ${currentPuzzle.pin}.`, variant: "destructive", duration: 5000 });
@@ -265,31 +270,3 @@ export default function CrackThePinPage() {
     </AppLayout>
   );
 }
-
-// Helper function for future use if needed:
-// function generateFeedback(guess: string, secret: string): { bulls: number, cows: number } {
-//   let bulls = 0;
-//   let cows = 0;
-//   const secretChars = secret.split('');
-//   const guessChars = guess.split('');
-//   const secretCharCounts: Record<string, number> = {};
-//   const guessCharCounts: Record<string, number> = {};
-
-//   // Calculate bulls and count characters for cow calculation
-//   for (let i = 0; i < secret.length; i++) {
-//     if (guessChars[i] === secretChars[i]) {
-//       bulls++;
-//     } else {
-//       secretCharCounts[secretChars[i]] = (secretCharCounts[secretChars[i]] || 0) + 1;
-//       guessCharCounts[guessChars[i]] = (guessCharCounts[guessChars[i]] || 0) + 1;
-//     }
-//   }
-
-//   // Calculate cows
-//   for (const char in guessCharCounts) {
-//     if (secretCharCounts[char]) {
-//       cows += Math.min(guessCharCounts[char], secretCharCounts[char]);
-//     }
-//   }
-//   return { bulls, cows };
-// }

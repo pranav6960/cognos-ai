@@ -5,22 +5,13 @@ import { useMemo } from 'react';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle } from "lucide-react";
 import { collection, query, orderBy, limit } from "firebase/firestore";
-import { useFirestoreQuery } from "@tanstack-query-firebase/react";
-import { firestore } from "@/lib/firebase/client"; // Ensure firestore is exported from client
-import type { UserScore } from '@/lib/types';
-
-// Extend UserScore to include a raw score for sorting, if not already present
-interface FirestoreUser {
-  id: string;
-  displayName: string;
-  avatarUrl?: string;
-  score: number;
-}
+import { useFirestoreQueryData } from "@tanstack-query-firebase/react";
+import { firestore } from "@/lib/firebase/client"; 
+import type { UserScore, AppUser } from '@/lib/types';
 
 
 const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string }) => {
@@ -55,21 +46,22 @@ export default function LeaderboardPage() {
         limit(10) // Fetch top 10 users
     );
 
-    const { data: users, isLoading, error } = useFirestoreQuery<FirestoreUser[]>(
+    const { data: users, isLoading, error } = useFirestoreQueryData<AppUser>(
         ['leaderboardUsers'],
         firestoreQuery,
         {
             subscribe: true, // This enables real-time updates
+            idField: 'id'
         }
     );
 
     const scores: UserScore[] = useMemo(() => {
         if (!users) return [];
         return users.map((user, index) => ({
-            id: user.id,
+            id: user.uid,
             rank: index + 1,
-            name: user.displayName,
-            avatarUrl: user.avatarUrl,
+            name: user.displayName || 'Anonymous',
+            avatarUrl: user.avatarUrl || undefined,
             score: user.score,
         }));
     }, [users]);

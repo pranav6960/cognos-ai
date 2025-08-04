@@ -3,9 +3,13 @@
 
 import React, { useState, useEffect, useContext, createContext, ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { User, onAuthStateChanged } from 'firebase/auth';
+import { User, onIdTokenChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebase/client';
 import { Skeleton } from '@/components/ui/skeleton';
+import { setDoc, doc, serverTimestamp } from 'firebase/firestore';
+import { firestore } from '@/lib/firebase/client';
+import type { AppUser } from '@/lib/types';
+
 
 interface AuthContextType {
   user: User | null;
@@ -17,14 +21,48 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
 });
 
+// Server action to handle session logic
+async function handleSession(idToken: string | null) {
+  const response = await fetch('/api/auth/session', {
+    method: idToken ? 'POST' : 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ idToken }),
+  });
+  return response.ok;
+}
+
+async function createUserInFirestore(user: User) {
+    const userRef = doc(firestore, 'users', user.uid);
+    const userPayload: AppUser = {
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName,
+        avatarUrl: user.photoURL,
+        score: 0, // Initial score
+    };
+    // Use setDoc with merge:true to create or update, but not overwrite existing data if user logs in again.
+    // This is useful if you manually add fields to the user doc in Firestore.
+    await setDoc(userRef, userPayload, { merge: true });
+}
+
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    const unsubscribe = onIdTokenChanged(auth, async (newUser) => {
+      setUser(newUser);
       setLoading(false);
+      const idToken = newUser ? await newUser.getIdToken() : null;
+      await handleSession(idToken);
+      
+      // Create user document in Firestore on first login
+      if (newUser) {
+        await createUserInFirestore(newUser);
+      }
     });
 
     return () => unsubscribe();
@@ -47,6 +85,10 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (!loading && !user && pathname !== '/') {
       router.push('/');
+    }
+     // Redirect to modules page after login if on the landing page
+    if (!loading && user && pathname === '/') {
+      router.push('/modules');
     }
   }, [user, loading, router, pathname]);
 
