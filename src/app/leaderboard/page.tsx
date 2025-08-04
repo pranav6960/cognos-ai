@@ -1,31 +1,26 @@
 // src/app/leaderboard/page.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Crown, TrendingUp, UserCircle2 } from "lucide-react";
+import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle } from "lucide-react";
+import { collection, query, orderBy, limit } from "firebase/firestore";
+import { useFirestoreQuery } from "@tanstack-query-firebase/react";
+import { firestore } from "@/lib/firebase/client"; // Ensure firestore is exported from client
 import type { UserScore } from '@/lib/types';
 
-const mockDailyScores: UserScore[] = [
-  { id: '1', rank: 1, name: 'Alice Wonderland', avatarUrl: 'https://placehold.co/40x40.png?text=AW', score: 1250 },
-  { id: '2', rank: 2, name: 'Bob The Builder', avatarUrl: 'https://placehold.co/40x40.png?text=BB', score: 1180 },
-  { id: '3', rank: 3, name: 'Charlie Brown', avatarUrl: 'https://placehold.co/40x40.png?text=CB', score: 1100 },
-  { id: '4', rank: 4, name: 'Diana Prince', score: 1050 },
-  { id: '5', rank: 5, name: 'Edward Scissorhands', score: 990 },
-];
-
-const mockWeeklyScores: UserScore[] = [
-  { id: '1', rank: 1, name: 'Alice Wonderland', avatarUrl: 'https://placehold.co/40x40.png?text=AW', score: 8750 },
-  { id: '6', rank: 2, name: 'Fiona Apple', avatarUrl: 'https://placehold.co/40x40.png?text=FA', score: 8600 },
-  { id: '3', rank: 3, name: 'Charlie Brown', avatarUrl: 'https://placehold.co/40x40.png?text=CB', score: 8200 },
-  { id: '7', rank: 4, name: 'George Jetson', score: 7900 },
-  { id: '2', rank: 5, name: 'Bob The Builder', score: 7500 },
-];
+// Extend UserScore to include a raw score for sorting, if not already present
+interface FirestoreUser {
+  id: string;
+  displayName: string;
+  avatarUrl?: string;
+  score: number;
+}
 
 
 const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string }) => {
@@ -54,17 +49,34 @@ const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string 
 
 
 export default function LeaderboardPage() {
-  const [dailyWinner, setDailyWinner] = useState<UserScore | undefined>(undefined);
-  const [weeklyWinner, setWeeklyWinner] = useState<UserScore | undefined>(undefined);
+    const firestoreQuery = query(
+        collection(firestore, "users"),
+        orderBy("score", "desc"),
+        limit(10) // Fetch top 10 users
+    );
 
-  useEffect(() => {
-    // Simulate fetching data
-    setDailyWinner(mockDailyScores[0]);
-    setWeeklyWinner(mockWeeklyScores[0]);
-  }, []);
+    const { data: users, isLoading, error } = useFirestoreQuery<FirestoreUser[]>(
+        ['leaderboardUsers'],
+        firestoreQuery,
+        {
+            subscribe: true, // This enables real-time updates
+        }
+    );
 
+    const scores: UserScore[] = useMemo(() => {
+        if (!users) return [];
+        return users.map((user, index) => ({
+            id: user.id,
+            rank: index + 1,
+            name: user.displayName,
+            avatarUrl: user.avatarUrl,
+            score: user.score,
+        }));
+    }, [users]);
 
-  const renderScoreTable = (scores: UserScore[]) => (
+    const winner = scores.length > 0 ? scores[0] : undefined;
+
+  const renderScoreTable = (scoresToRender: UserScore[]) => (
     <Table>
       <TableHeader>
         <TableRow>
@@ -74,7 +86,7 @@ export default function LeaderboardPage() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {scores.map((player) => (
+        {scoresToRender.map((player) => (
           <TableRow key={player.id} className={player.rank === 1 ? "bg-primary/10" : ""}>
             <TableCell className="font-medium text-center">{player.rank}</TableCell>
             <TableCell>
@@ -95,48 +107,42 @@ export default function LeaderboardPage() {
     </Table>
   );
 
+  const renderContent = () => {
+    if (isLoading) {
+        return <div className="flex justify-center items-center py-10"><Loader2 className="h-8 w-8 animate-spin mr-2"/> Loading Leaderboard...</div>;
+    }
+    if (error) {
+        return <div className="flex justify-center items-center py-10 text-destructive"><AlertTriangle className="h-8 w-8 mr-2"/> Error: {error.message}</div>;
+    }
+     if (!scores || scores.length === 0) {
+      return <div className="text-center py-10 text-muted-foreground">The leaderboard is empty. Play some games to get on the board!</div>;
+    }
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div className="md:col-span-1">
+                {winner && <TopPlayerCard player={winner} period="Overall" />}
+            </div>
+            <Card className="md:col-span-2">
+                <CardHeader>
+                    <CardTitle className="flex items-center"><TrendingUp className="mr-2 h-6 w-6 text-primary"/>Top Players</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {renderScoreTable(scores)}
+                </CardContent>
+            </Card>
+        </div>
+    );
+  }
+
   return (
     <AppLayout>
       <PageTitle>Leaderboard</PageTitle>
       <p className="mb-8 text-lg text-muted-foreground max-w-2xl">
-        See who's topping the charts in Mind Games! Scores are awarded for completed games.
+        See who's topping the charts in Mind Games! Scores are updated in real-time.
       </p>
-      <Tabs defaultValue="daily" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:w-1/2 mb-6">
-          <TabsTrigger value="daily">Daily Leaderboard</TabsTrigger>
-          <TabsTrigger value="weekly">Weekly Leaderboard</TabsTrigger>
-        </TabsList>
-        <TabsContent value="daily">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="md:col-span-1">
-              {dailyWinner && <TopPlayerCard player={dailyWinner} period="Daily" />}
-            </div>
-            <Card className="md:col-span-2">
-              <CardHeader>
-                <CardTitle className="flex items-center"><TrendingUp className="mr-2 h-6 w-6 text-primary"/>Daily Top Players</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {renderScoreTable(mockDailyScores)}
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-        <TabsContent value="weekly">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-             <div className="md:col-span-1">
-              {weeklyWinner && <TopPlayerCard player={weeklyWinner} period="Weekly" />}
-            </div>
-            <Card className="md:col-span-2">
-              <CardHeader>
-                <CardTitle className="flex items-center"><TrendingUp className="mr-2 h-6 w-6 text-primary"/>Weekly Top Players</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {renderScoreTable(mockWeeklyScores)}
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-      </Tabs>
+      {/* For now, we only have one "overall" leaderboard. Tabs can be added back later for daily/weekly. */}
+      {renderContent()}
     </AppLayout>
   );
 }
