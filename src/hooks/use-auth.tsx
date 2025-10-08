@@ -94,14 +94,12 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // If not on login page, and we are not loading, and there's no user, redirect to login
-    if (!loading && !user && pathname !== '/') {
-       // Exception for the temporary bypass
-      if (pathname.startsWith('/modules')) {
-        return;
-      }
-      router.push('/');
-    }
-     // Redirect to modules page after successful login if on the landing page
+    // TEMPORARY BYPASS: The following logic is disabled to allow full app access.
+    // if (!loading && !user && pathname !== '/') {
+    //   router.push('/');
+    // }
+    
+    // Redirect to modules page after successful login if on the landing page
     if (!loading && user && pathname === '/') {
       router.push('/modules');
     }
@@ -124,15 +122,13 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  // Allow access if:
-  // 1. User is properly authenticated
-  // 2. The user is on the login page
-  // 3. The user is on a module page (temporary bypass)
-  if (user || pathname === '/' || pathname.startsWith('/modules')) {
-    return <>{children}</>;
-  }
+  // TEMPORARY BYPASS: Always render children to allow full app access
+  // until the real authentication is set up.
+  return <>{children}</>;
 
-  // If loading is finished, user is not logged in, and not on an allowed page,
-  // we don't render the children and rely on the useEffect to redirect.
-  return null;
+  // Original Logic:
+  // if (user || pathname === '/') {
+  //   return <>{children}</>;
+  // }
+  // return null;
 };
