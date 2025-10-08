@@ -8,16 +8,18 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, LogOut, Zap } from "lucide-react";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { auth } from "@/lib/firebase/client";
+import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { signOut } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
   const router = useRouter();
+  const auth = useFirebaseAuth(); // Get auth from the provider
   const isMobile = useIsMobile();
   const { toast } = useToast();
 
   const handleLogout = async () => {
+    if (!auth) return;
     try {
       await signOut(auth);
       // The AuthGate will handle redirecting to the login page

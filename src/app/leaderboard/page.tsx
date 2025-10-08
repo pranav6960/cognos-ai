@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle } from "lucide-react";
 import { collection, query, orderBy, limit } from "firebase/firestore";
 import { useFirestoreQueryData } from "@tanstack-query-firebase/react";
-import { firestore } from "@/lib/firebase/client"; 
+import { useFirestore } from "@/lib/firebase/provider"; // Import the useFirestore hook
 import type { UserScore, AppUser } from '@/lib/types';
 
 
@@ -40,18 +40,24 @@ const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string 
 
 
 export default function LeaderboardPage() {
-    const firestoreQuery = query(
-        collection(firestore, "users"),
-        orderBy("score", "desc"),
-        limit(10) // Fetch top 10 users
-    );
+    const firestore = useFirestore(); // Get firestore instance from the provider
+
+    const firestoreQuery = useMemo(() => {
+        if (!firestore) return null; // Return null if firestore is not available yet
+        return query(
+            collection(firestore, "users"),
+            orderBy("score", "desc"),
+            limit(10) // Fetch top 10 users
+        );
+    }, [firestore]);
 
     const { data: users, isLoading, error } = useFirestoreQueryData<AppUser>(
         ['leaderboardUsers'],
         firestoreQuery,
         {
             subscribe: true, // This enables real-time updates
-            idField: 'id'
+            idField: 'id',
+            enabled: !!firestoreQuery, // Only run the query when it's not null
         }
     );
 
@@ -100,7 +106,7 @@ export default function LeaderboardPage() {
   );
 
   const renderContent = () => {
-    if (isLoading) {
+    if (isLoading || !firestore) {
         return <div className="flex justify-center items-center py-10"><Loader2 className="h-8 w-8 animate-spin mr-2"/> Loading Leaderboard...</div>;
     }
     if (error) {

@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import PageTransition from '@/components/layout/PageTransition';
 import { AuthProvider, AuthGate } from '@/hooks/use-auth';
+import { FirebaseProvider } from '@/lib/firebase/provider'; // Import the new provider
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,13 +29,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <AuthProvider>
-          <AuthGate>
-            <PageTransition>
-              {children}
-            </PageTransition>
-          </AuthGate>
-        </AuthProvider>
+        <FirebaseProvider> {/* Add the FirebaseProvider at the root */}
+          <AuthProvider>
+            <AuthGate>
+              <PageTransition>
+                {children}
+              </PageTransition>
+            </AuthGate>
+          </AuthProvider>
+        </FirebaseProvider>
         <Toaster />
       </body>
     </html>

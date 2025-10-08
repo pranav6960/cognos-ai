@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from "firebase/auth";
-import { auth } from "@/lib/firebase/client";
+import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,12 +16,17 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function LoginForm() {
   const router = useRouter();
+  const auth = useFirebaseAuth(); // Get auth from the provider
   const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState<null | 'google' | 'facebook'>(null);
 
   const handleOAuthLogin = async (providerName: 'google' | 'facebook') => {
+    if (!auth) {
+        toast({ title: "Authentication service is not ready.", variant: "destructive" });
+        return;
+    }
     setIsLoading(providerName);
     const provider = providerName === 'google' 
       ? new GoogleAuthProvider() 
@@ -29,7 +34,7 @@ export default function LoginForm() {
 
     try {
       const result = await signInWithPopup(auth, provider);
-      // This will trigger the onAuthStateChanged listener in AuthProvider
+      // This will trigger the onIdTokenChanged listener in AuthProvider
       // and the AuthGate will handle the redirect.
       console.log("Logged in user:", result.user.displayName);
       router.push("/modules");
@@ -73,7 +78,7 @@ export default function LoginForm() {
                 className="w-full py-6 text-base" 
                 onClick={() => handleOAuthLogin("google")}
                 type="button"
-                disabled={!!isLoading}
+                disabled={!!isLoading || !auth}
               >
                 {isLoading === 'google' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Chrome className="mr-2 h-5 w-5" />}
                 Continue with Google
@@ -83,7 +88,7 @@ export default function LoginForm() {
                 className="w-full py-6 text-base" 
                 onClick={() => handleOAuthLogin("facebook")}
                 type="button"
-                disabled={!!isLoading}
+                disabled={!!isLoading || !auth}
               >
                 {isLoading === 'facebook' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Facebook className="mr-2 h-5 w-5" />}
                 Continue with Facebook

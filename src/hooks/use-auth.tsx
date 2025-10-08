@@ -4,10 +4,9 @@
 import React, { useState, useEffect, useContext, createContext, ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { User, onIdTokenChanged } from 'firebase/auth';
-import { auth } from '@/lib/firebase/client';
+import { useAuth as useFirebaseAuth, useFirestore } from '@/lib/firebase/provider'; // Use the new provider hooks
 import { Skeleton } from '@/components/ui/skeleton';
-import { setDoc, doc, serverTimestamp } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/client';
+import { setDoc, doc } from 'firebase/firestore';
 import type { AppUser } from '@/lib/types';
 
 
@@ -33,7 +32,8 @@ async function handleSession(idToken: string | null) {
   return response.ok;
 }
 
-async function createUserInFirestore(user: User) {
+async function createUserInFirestore(user: User, firestore: any) {
+    if (!firestore) return; // Guard against uninitialized firestore
     const userRef = doc(firestore, 'users', user.uid);
     const userPayload: AppUser = {
         uid: user.uid,
@@ -51,8 +51,15 @@ async function createUserInFirestore(user: User) {
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const auth = useFirebaseAuth(); // Get auth from the provider
+  const firestore = useFirestore(); // Get firestore from the provider
 
   useEffect(() => {
+    if (!auth) {
+        // If auth is not ready, we are still in a loading state.
+        setLoading(true);
+        return;
+    }
     const unsubscribe = onIdTokenChanged(auth, async (newUser) => {
       setUser(newUser);
       setLoading(false);
@@ -60,13 +67,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       await handleSession(idToken);
       
       // Create user document in Firestore on first login
-      if (newUser) {
-        await createUserInFirestore(newUser);
+      if (newUser && firestore) {
+        await createUserInFirestore(newUser, firestore);
       }
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [auth, firestore]);
 
   return (
     <AuthContext.Provider value={{ user, loading }}>
