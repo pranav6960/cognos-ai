@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,7 +20,8 @@ export default function LoginForm() {
   const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState<null | 'google' | 'facebook'>(null);
+  const [isLoading, setIsLoading] = useState<null | 'google' | 'facebook' | 'email'>(null);
+  const [isLoginMode, setIsLoginMode] = useState(true);
 
   const handleOAuthLogin = async (providerName: 'google' | 'facebook') => {
     if (!auth) {
@@ -34,8 +35,6 @@ export default function LoginForm() {
 
     try {
       const result = await signInWithPopup(auth, provider);
-      // This will trigger the onIdTokenChanged listener in AuthProvider
-      // and the AuthGate will handle the redirect.
       console.log("Logged in user:", result.user.displayName);
       router.push("/modules");
     } catch (error: any) {
@@ -50,14 +49,45 @@ export default function LoginForm() {
     }
   };
   
-  // Note: Email/Password login is not implemented in this version.
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Feature Not Available",
-      description: "Email and password login is not enabled. Please use Google or Facebook to sign in.",
-      variant: "default",
-    });
+    if (!auth) {
+        toast({ title: "Authentication service is not ready.", variant: "destructive" });
+        return;
+    }
+    if (!email || !password) {
+        toast({ title: "Missing Fields", description: "Please enter both email and password.", variant: "destructive" });
+        return;
+    }
+    setIsLoading('email');
+    try {
+        if (isLoginMode) {
+            await signInWithEmailAndPassword(auth, email, password);
+        } else {
+            await createUserWithEmailAndPassword(auth, email, password);
+        }
+        // Success will be handled by the AuthProvider's onIdTokenChanged listener
+        router.push('/modules');
+    } catch (error: any) {
+      console.error(`Error with email/password auth:`, error);
+      let description = "An unexpected error occurred.";
+      if (error.code === 'auth/user-not-found') {
+        description = "No account found with this email. Try signing up instead.";
+      } else if (error.code === 'auth/wrong-password') {
+        description = "Incorrect password. Please try again.";
+      } else if (error.code === 'auth/email-already-in-use') {
+        description = "An account already exists with this email. Try logging in instead.";
+      } else if (error.code === 'auth/weak-password') {
+        description = "The password must be at least 6 characters long.";
+      }
+      toast({
+        title: isLoginMode ? "Login Failed" : "Sign Up Failed",
+        description: description,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(null);
+    }
   };
 
   return (
@@ -71,39 +101,39 @@ export default function LoginForm() {
           <CardDescription>Your daily companion for mind and soul.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <Button 
-                variant="outline" 
-                className="w-full py-6 text-base" 
-                onClick={() => handleOAuthLogin("google")}
-                type="button"
-                disabled={!!isLoading || !auth}
-              >
-                {isLoading === 'google' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Chrome className="mr-2 h-5 w-5" />}
-                Continue with Google
-              </Button>
-              <Button 
-                variant="outline" 
-                className="w-full py-6 text-base" 
-                onClick={() => handleOAuthLogin("facebook")}
-                type="button"
-                disabled={!!isLoading || !auth}
-              >
-                {isLoading === 'facebook' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Facebook className="mr-2 h-5 w-5" />}
-                Continue with Facebook
-              </Button>
+          <div className="space-y-4">
+            <Button 
+              variant="outline" 
+              className="w-full py-6 text-base" 
+              onClick={() => handleOAuthLogin("google")}
+              type="button"
+              disabled={!!isLoading || !auth}
+            >
+              {isLoading === 'google' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Chrome className="mr-2 h-5 w-5" />}
+              Continue with Google
+            </Button>
+            <Button 
+              variant="outline" 
+              className="w-full py-6 text-base" 
+              onClick={() => handleOAuthLogin("facebook")}
+              type="button"
+              disabled={!!isLoading || !auth}
+            >
+              {isLoading === 'facebook' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Facebook className="mr-2 h-5 w-5" />}
+              Continue with Facebook
+            </Button>
+          </div>
+          
+          <div className="relative my-6">
+            <Separator />
+            <div className="absolute inset-0 flex items-center">
+              <span className="mx-auto bg-card px-2 text-sm text-muted-foreground">
+                Or continue with email
+              </span>
             </div>
-            
-            <div className="relative my-6">
-              <Separator />
-              <div className="absolute inset-0 flex items-center">
-                <span className="mx-auto bg-card px-2 text-sm text-muted-foreground">
-                  Or continue with email
-                </span>
-              </div>
-            </div>
+          </div>
 
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -114,7 +144,7 @@ export default function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="py-6"
-                disabled
+                disabled={!!isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -127,15 +157,19 @@ export default function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="py-6"
-                disabled
+                disabled={!!isLoading}
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled>
-              <Mail className="mr-2 h-5 w-5" /> Login with Email (Disabled)
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading}>
+              {isLoading === 'email' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Mail className="mr-2 h-5 w-5" />}
+              {isLoginMode ? 'Login with Email' : 'Sign Up with Email'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex-col text-center text-sm text-muted-foreground">
+          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2">
+            {isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login"}
+          </Button>
           <p>
             By continuing, you agree to our Terms of Service and Privacy Policy.
           </p>
