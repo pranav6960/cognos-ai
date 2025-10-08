@@ -22,6 +22,9 @@ const AuthContext = createContext<AuthContextType>({
 
 // Server action to handle session logic
 async function handleSession(idToken: string | null) {
+  // This function is now only for real authenticated users.
+  if (!idToken) return;
+
   const response = await fetch('/api/auth/session', {
     method: idToken ? 'POST' : 'DELETE',
     headers: {
@@ -90,10 +93,15 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   useEffect(() => {
+    // If not on login page, and we are not loading, and there's no user, redirect to login
     if (!loading && !user && pathname !== '/') {
+       // Exception for the temporary bypass
+      if (pathname.startsWith('/modules')) {
+        return;
+      }
       router.push('/');
     }
-     // Redirect to modules page after login if on the landing page
+     // Redirect to modules page after successful login if on the landing page
     if (!loading && user && pathname === '/') {
       router.push('/modules');
     }
@@ -116,13 +124,15 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  // Allow access to the login page, or to other pages if the user is authenticated
-  if (pathname === '/' || user) {
+  // Allow access if:
+  // 1. User is properly authenticated
+  // 2. The user is on the login page
+  // 3. The user is on a module page (temporary bypass)
+  if (user || pathname === '/' || pathname.startsWith('/modules')) {
     return <>{children}</>;
   }
 
-  // If loading is finished, user is not logged in, and not on the login page,
+  // If loading is finished, user is not logged in, and not on an allowed page,
   // we don't render the children and rely on the useEffect to redirect.
-  // A loading indicator here might be useful if redirection takes time.
   return null;
 };

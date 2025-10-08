@@ -51,42 +51,16 @@ export default function LoginForm() {
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth) {
-        toast({ title: "Authentication service is not ready.", description: "Please wait a moment and try again.", variant: "destructive" });
-        return;
-    }
-    if (!email || !password) {
-        toast({ title: "Missing Fields", description: "Please enter both email and password.", variant: "destructive" });
-        return;
-    }
-    setIsLoading('email');
-    try {
-        if (isLoginMode) {
-            await signInWithEmailAndPassword(auth, email, password);
-        } else {
-            await createUserWithEmailAndPassword(auth, email, password);
-        }
-        // Success will be handled by the AuthProvider's onIdTokenChanged listener
-        router.push('/modules');
-    } catch (error: any) {
-      console.error(`Error with email/password auth:`, error);
-      let description = "An unexpected error occurred.";
-      if (error.code === 'auth/user-not-found') {
-        description = "No account found with this email. Try signing up instead.";
-      } else if (error.code === 'auth/wrong-password') {
-        description = "Incorrect password. Please try again.";
-      } else if (error.code === 'auth/email-already-in-use') {
-        description = "An account already exists with this email. Try logging in instead.";
-      } else if (error.code === 'auth/weak-password') {
-        description = "The password must be at least 6 characters long.";
-      }
+    // Bypassing authentication as requested.
+    // This will not create a real session but will allow entry to the app.
+    if (email && password) {
       toast({
-        title: isLoginMode ? "Login Failed" : "Sign Up Failed",
-        description: description,
-        variant: "destructive",
+        title: "Bypassing Login",
+        description: "Navigating to the app. Note: You are not truly authenticated.",
       });
-    } finally {
-      setIsLoading(null);
+      router.push('/modules');
+    } else {
+        toast({ title: "Missing Fields", description: "Please enter any email and password to proceed.", variant: "destructive" });
     }
   };
 
@@ -144,7 +118,7 @@ export default function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="py-6"
-                disabled={!!isLoading || !auth}
+                disabled={!!isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -157,17 +131,17 @@ export default function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="py-6"
-                disabled={!!isLoading || !auth}
+                disabled={!!isLoading}
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading || !auth}>
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading}>
               {isLoading === 'email' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Mail className="mr-2 h-5 w-5" />}
               {isLoginMode ? 'Login with Email' : 'Sign Up with Email'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex-col text-center text-sm text-muted-foreground">
-          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2" disabled={!auth}>
+          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2">
             {isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login"}
           </Button>
           <p>
