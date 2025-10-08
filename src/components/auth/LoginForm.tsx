@@ -25,7 +25,7 @@ export default function LoginForm() {
 
   const handleOAuthLogin = async (providerName: 'google' | 'facebook') => {
     if (!auth) {
-        toast({ title: "Authentication service is not ready.", variant: "destructive" });
+        toast({ title: "Authentication service is not ready.", description: "Please wait a moment and try again.", variant: "destructive" });
         return;
     }
     setIsLoading(providerName);
@@ -52,7 +52,7 @@ export default function LoginForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!auth) {
-        toast({ title: "Authentication service is not ready.", variant: "destructive" });
+        toast({ title: "Authentication service is not ready.", description: "Please wait a moment and try again.", variant: "destructive" });
         return;
     }
     if (!email || !password) {
@@ -144,7 +144,7 @@ export default function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="py-6"
-                disabled={!!isLoading}
+                disabled={!!isLoading || !auth}
               />
             </div>
             <div className="space-y-2">
@@ -157,17 +157,17 @@ export default function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="py-6"
-                disabled={!!isLoading}
+                disabled={!!isLoading || !auth}
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading}>
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading || !auth}>
               {isLoading === 'email' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Mail className="mr-2 h-5 w-5" />}
               {isLoginMode ? 'Login with Email' : 'Sign Up with Email'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex-col text-center text-sm text-muted-foreground">
-          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2">
+          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2" disabled={!auth}>
             {isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login"}
           </Button>
           <p>
