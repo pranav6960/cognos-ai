@@ -17,3 +17,15 @@ The project is built on a modern, scalable tech stack to deliver a seamless and 
 
 *   **Generative AI Toolkit (Genkit)**
     Genkit, integrated with Google AI models, is used to power the application's intelligent features. This includes the AI Chat Friend for empathetic conversations and the AI Image Creator, which generates visuals from text prompts.
+
+## 2. Methodology
+
+The development of the Cognos application follows a systematic methodology designed to create a user-centric, engaging, and reliable mental wellness platform. Initially, the project begins with problem identification and requirement analysis. This phase focuses on understanding user needs related to cognitive fitness, stress management, and the desire for accessible self-care tools. Feedback is gathered from potential users to define clear objectives. The goals revolve around delivering a diverse range of engaging games and activities, offering a seamless and rewarding user experience, and providing interactive AI-powered tools to support mental well-being.
+
+Next, the system design and architecture are planned. This includes outlining software modules such as the User Interface, Mind Games & Stress-Relief, AI Integration, User & Scoring, and Database modules. The design emphasizes modularity, scalability, and seamless integration between components, built on a modern stack including Next.js, Firebase, and Genkit.
+
+Development and implementation involve coding the individual modules, integrating the Firebase backend for real-time data syncing, connecting with AI models via Genkit flows, and building an intuitive and calming user interface. The system is tested incrementally to verify game logic, UI responsiveness, and the reliability of AI-powered features.
+
+Testing and validation comprise functional testing, performance checks, and user acceptance testing to confirm the system meets its requirements. Feedback from test users is used to refine features, game difficulty, and overall usability.
+
+Finally, the deployment and maintenance phase ensures that the Cognos application is accessible to end-users, with provisions for ongoing support, content updates (such as new puzzles or poems), and future feature enhancements. This continuous maintenance guarantees optimal performance, user satisfaction, and adaptability as user needs and technologies evolve.
