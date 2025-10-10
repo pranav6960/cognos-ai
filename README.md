@@ -29,3 +29,28 @@ Development and implementation involve coding the individual modules, integratin
 Testing and validation comprise functional testing, performance checks, and user acceptance testing to confirm the system meets its requirements. Feedback from test users is used to refine features, game difficulty, and overall usability.
 
 Finally, the deployment and maintenance phase ensures that the Cognos application is accessible to end-users, with provisions for ongoing support, content updates (such as new puzzles or poems), and future feature enhancements. This continuous maintenance guarantees optimal performance, user satisfaction, and adaptability as user needs and technologies evolve.
+
+## 3. Implementation
+
+*   The **Cognos** application operates on a modern, secure cloud infrastructure, with a backend powered by Firebase for authentication and real-time database capabilities, and Genkit for generative AI features.
+
+*   Upon initial launch, users are greeted with the **Login Page**, which serves as the entry point to the application. Here, they can sign up or log in using email or social providers.
+
+*   After successful authentication, the user is directed to the **Modules Page**, which is the central hub of the application. This page presents two primary pathways:
+    *   **Mind Games:** This section offers access to a variety of cognitive challenges like Sudoku, Chess Puzzles, and Code Master, designed to stimulate the mind.
+    *   **Stress Relief:** This section provides a collection of calming activities, including Yoga Breathing, Poem Reading, and interactive AI tools like the Chat Friend and Image Creator.
+
+*   The user experience is divided into two main activity types:
+    *   **Game Mode:** Users select a game (e.g., Sudoku) and are taken to a dedicated page where they can play. Upon successful completion or for certain interactions (like viewing a chess puzzle solution), a server action is triggered.
+    *   **Activity Mode:** Users select a relaxation activity (e.g., AI Chat Friend) and engage with it on its dedicated page. Interactions, like sending a message to the AI, are handled by server actions that call Genkit flows.
+
+*   Upon completing a game or a rewarded action:
+    *   The user's action triggers a server function (`updateUserScore`).
+    *   This function securely validates the user's session and sends an update request to the **Firestore** database.
+    *   The user's score is incremented by a set amount (e.g., 10 points).
+    *   A notification toast is displayed on the user's screen confirming the points have been awarded.
+    *   The **Leaderboard** page, which listens for real-time updates from Firestore, automatically reflects the user's new score.
+
+*   Users can navigate between any module or page using the persistent header navigation, which provides access to the main modules, the leaderboard, and the feedback page.
+
+*   The process repeats, supporting continuous user engagement with a variety of games and activities, real-time score updates, and a dynamic leaderboard that fosters a sense of community and achievement.
