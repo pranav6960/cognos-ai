@@ -20,7 +20,7 @@ The project is built on a modern, scalable tech stack to deliver a seamless and 
 
 ## 2. Methodology
 
-The development of the Cognos application follows a systematic methodology designed to create a user-centric, engaging, and reliable mental wellness platform. Initially, the project begins with problem identification and requirement analysis. This phase focuses on understanding user needs related to cognitive fitness, stress management, and the desire for accessible self-care tools. Feedback is gathered from potential users to define clear objectives. The goals revolve around delivering a diverse range of engaging games and activities, offering a seamless and rewarding user experience, and providing interactive AI-powered tools to support mental well-being.
+The development of the Cognos application follows a systematic methodology designed to create a user-centric, engaging, and reliable mental wellness platform. Initially, the project begins with problem identification and requirement analysis. This phase focuses on a deep understanding of user needs related to cognitive fitness, stress management, and the desire for accessible self-care tools. Feedback is gathered from potential users to define clear objectives. The goals revolve around delivering a diverse range of engaging games and activities, offering a seamless and rewarding user experience, and providing interactive AI-powered tools to support mental well-being.
 
 Next, the system design and architecture are planned. This includes outlining software modules such as the User Interface, Mind Games & Stress-Relief, AI Integration, User & Scoring, and Database modules. The design emphasizes modularity, scalability, and seamless integration between components, built on a modern stack including Next.js, Firebase, and Genkit.
 
@@ -54,3 +54,23 @@ Finally, the deployment and maintenance phase ensures that the Cognos applicatio
 *   Users can navigate between any module or page using the persistent header navigation, which provides access to the main modules, the leaderboard, and the feedback page.
 
 *   The process repeats, supporting continuous user engagement with a variety of games and activities, real-time score updates, and a dynamic leaderboard that fosters a sense of community and achievement.
+
+## 4. Testing
+
+### 1. Unit Testing
+*   Verifies individual software modules, including the User Interface, Mind Games & Stress-Relief, AI Integration, User & Scoring, and Database modules, to ensure each performs correctly in isolation.
+*   Ensures that game logic is accurate, AI flows return expected outputs, user score calculations are correct, and all database interactions (reads/writes) perform as intended.
+
+### 2. Integration Testing
+*   Tests the interactions and data flows between modules to ensure seamless coordination across the entire application.
+*   Confirms that completing a game triggers the correct scoring function, that the score is updated in Firestore, and that the Leaderboard UI reflects the change in real-time. It also validates that messages sent to the AI Chat Friend are processed by the Genkit flow and that the AI's response is correctly displayed.
+
+### 3. Functional Testing
+*   Assesses the system’s adherence to its functional requirements, verifying that all intended features perform correctly from the user's perspective.
+*   Validates user authentication, game completion rewards, the functionality of all mind games and stress-relief activities, and the accuracy of the leaderboard display under various scenarios.
+
+### 4. User Interface Testing
+*   Evaluates the usability, accessibility, and responsiveness of the user interface across different devices and screen sizes.
+*   Ensures intuitive navigation, clear presentation of game boards and activities, and a consistent, calming aesthetic that aligns with the application's mental wellness goals.
+
+Testing is a critical phase to guarantee the **Cognos** application’s reliability and user satisfaction. It begins with thorough unit tests for each module, followed by integration tests to confirm smooth data passing and module collaboration. Functional tests validate that the system meets all user requirements accurately. User interface testing ensures that the platform is friendly and accessible. Feedback obtained during testing guides refinements before final deployment, ensuring a polished, dependable user experience.
