@@ -74,3 +74,27 @@ Finally, the deployment and maintenance phase ensures that the Cognos applicatio
 *   Ensures intuitive navigation, clear presentation of game boards and activities, and a consistent, calming aesthetic that aligns with the application's mental wellness goals.
 
 Testing is a critical phase to guarantee the **Cognos** application’s reliability and user satisfaction. It begins with thorough unit tests for each module, followed by integration tests to confirm smooth data passing and module collaboration. Functional tests validate that the system meets all user requirements accurately. User interface testing ensures that the platform is friendly and accessible. Feedback obtained during testing guides refinements before final deployment, ensuring a polished, dependable user experience.
+
+## 5. List of Abbreviations
+
+*   **AI:** Artificial Intelligence
+*   **API:** Application Programming Interface
+*   **Auth:** Authentication
+*   **CSS:** Cascading Style Sheets
+*   **FEN:** Forsyth-Edwards Notation (for chess)
+*   **HTML:** HyperText Markup Language
+*   **ID:** Identifier
+*   **IDE:** Integrated Development Environment
+*   **JSON:** JavaScript Object Notation
+*   **JSX:** JavaScript XML
+*   **MIME:** Multipurpose Internet Mail Extensions
+*   **NoSQL:** Not Only SQL (database type)
+*   **NPM:** Node Package Manager
+*   **PII:** Personally Identifiable Information
+*   **SDK:** Software Development Kit
+*   **TS / TSX:** TypeScript / TypeScript XML
+*   **UI:** User Interface
+*   **UID:** User Identifier
+*   **URL:** Uniform Resource Locator
+*   **UX:** User Experience
+*   **Zod:** A TypeScript-first schema declaration and validation library
