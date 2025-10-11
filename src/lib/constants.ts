@@ -19,7 +19,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'sudoku grid numbers',
     path: '/mind-games/sudoku',
     lucideIcon: LayoutGrid,
-    coverImagePath: '/images/game-covers/sudoku-cover.jpg',
+    coverImagePath: 'https://placehold.co/300x200/190/90/png?text=Sudoku',
   },
   {
     id: 'word-connect',
@@ -492,7 +492,7 @@ const wordSearchGridNature: string[][] = [
     ['I', 'L', 'S', 'A', 'W', 'I', 'E', 'O', 'E', 'X'],
     ['N', 'G', 'E', 'S', 'E', 'R', 'T', 'N', 'R', 'V'],
     ['X', 'L', 'A', 'C', 'I', 'E', 'R', 'O', 'X', 'O'],
-    ['M', 'E', 'A', 'D', 'O', 'W', 'X', 'P', 'X', 'L']
+    ['M', 'E', 'A', 'D', 'O', 'W', 'X', 'P', 'X', 'O']
 ];
 const natureWords: WordInPuzzle[] = [
     { text: 'FOREST', start: [0, 1], end: [0, 6], direction: 'horizontal' },
