@@ -65,8 +65,22 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-accent/20 p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div 
+      className="relative flex min-h-screen items-center justify-center p-4 overflow-hidden"
+      style={{
+        backgroundImage: 'linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--accent) / 0.2))'
+      }}
+    >
+        <div
+            className="absolute inset-0 z-0 opacity-10"
+            style={{
+                backgroundImage: 'url(https://storage.googleapis.com/project-spark-previews/doodle-background.svg)',
+                backgroundRepeat: 'repeat',
+                backgroundSize: '400px',
+                filter: 'blur(3px)',
+            }}
+        />
+      <Card className="w-full max-w-md shadow-2xl z-10 bg-card/80 backdrop-blur-sm">
         <CardHeader className="text-center">
           <div className="inline-flex items-center justify-center mb-4">
             <Zap className="h-12 w-12 text-primary" />
@@ -101,7 +115,7 @@ export default function LoginForm() {
           <div className="relative my-6">
             <Separator />
             <div className="absolute inset-0 flex items-center">
-              <span className="mx-auto bg-card px-2 text-sm text-muted-foreground">
+              <span className="mx-auto bg-card/80 backdrop-blur-sm px-2 text-sm text-muted-foreground">
                 Or continue with email
               </span>
             </div>
