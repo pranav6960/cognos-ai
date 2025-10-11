@@ -19,7 +19,7 @@ export const MIND_GAMES: Game[] = [
     iconHint: 'sudoku grid numbers',
     path: '/mind-games/sudoku',
     lucideIcon: LayoutGrid,
-    coverImagePath: 'https://placehold.co/300x200/190/90/png?text=Sudoku',
+    coverImagePath: 'https://placehold.co/300x200/1906517/FFFFFF/png?text=Sudoku',
   },
   {
     id: 'word-connect',
@@ -103,7 +103,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'chat bubbles support',
     path: '/stress-relief/ai-chat-friend',
     lucideIcon: BotMessageSquare,
-    coverImagePath: '/images/activity-covers/ai-chat-friend-cover.jpg',
+    coverImagePath: 'https://placehold.co/300x200/2107060/FFFFFF/png?text=AI+Chat',
   },
 ];
 
@@ -567,7 +567,7 @@ const wordSearchGridFood: string[][] = [
     ['C', 'N', 'O', 'O', 'D', 'L', 'E', 'S', 'F', 'F'],
     ['A', 'O', 'S', 'A', 'N', 'D', 'W', 'I', 'C', 'H'],
     ['K', 'O', 'D', 'A', 'I', 'H', 'D', 'N', 'I', 'I'],
-    ['E', 'D', 'L', 'N', 'C', 'O', 'S', 'C', 'X', 'N'],
+    ['E', 'D', 'L', 'N', 'C', 'O', 'S', 'C', 'X', 'I'],
     ['M', 'U', 'F', 'F', 'I', 'N', 'K', 'E', 'N', 'X'],
     ['T', 'A', 'C', 'O', 'S', 'X', 'C', 'A', 'K', 'E'],
     ['S', 'U', 'S', 'H', 'I', 'H', 'I', 'E', 'X', 'S']
