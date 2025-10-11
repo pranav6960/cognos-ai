@@ -75,7 +75,11 @@ Finally, the deployment and maintenance phase ensures that the Cognos applicatio
 
 Testing is a critical phase to guarantee the **Cognos** application’s reliability and user satisfaction. It begins with thorough unit tests for each module, followed by integration tests to confirm smooth data passing and module collaboration. Functional tests validate that the system meets all user requirements accurately. User interface testing ensures that the platform is friendly and accessible. Feedback obtained during testing guides refinements before final deployment, ensuring a polished, dependable user experience.
 
-## 5. List of Abbreviations
+## 5. Use Case Diagram
+
+![Use case diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/use-case.png)
+
+## 6. List of Abbreviations
 
 *   **AI:** Artificial Intelligence
 *   **API:** Application Programming Interface
