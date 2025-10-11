@@ -137,3 +137,25 @@ In the long term, **Cognos** could evolve into a more integrated digital wellnes
 
 5.  **Content Expansion**
     Regularly update the app with new chess puzzles, Sudoku levels, poems, and music tracks, and introduce entirely new game and activity modules to keep the experience fresh and engaging.
+
+## 9. References
+
+### 9.1 Books References
+*   **React - Up & Running: Building Web Applications** by Stoyan Stefanov.
+*   **The Road to Firebase** by Robin Wieruch.
+*   **Learning TypeScript: Enhance Your Web Development Skills with Type-Safe JavaScript** by Josh Goldberg.
+*   **Designing Data-Intensive Applications** by Martin Kleppmann.
+
+### 9.2 Website References
+*   **Next.js Official Documentation:** The primary source for Next.js guides, API references, and tutorials.
+*   **React Official Website:** The official documentation for the React library, including hooks and modern patterns.
+*   **Firebase Documentation:** Comprehensive guides for implementing Firebase Authentication, Firestore, and other services.
+*   **Genkit Documentation:** Official resource for Google's Genkit, providing information on creating AI flows and integrating models.
+*   **Tailwind CSS Documentation:** The official guide for the utility-first CSS framework used for styling.
+*   **ShadCN UI:** Documentation and examples for the UI components used in this project.
+
+### 9.3 Technical Publication References
+*   Vaswani, A., et al. (2017). **"Attention Is All You Need."** *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. (The foundational paper on the Transformer architecture, crucial for modern LLMs).
+*   Brown, T. B., et al. (2020). **"Language Models are Few-Shot Learners."** *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. (Introduced the GPT-3 model and the concept of few-shot learning).
+*   Abadi, M., et al. (2016). **"TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems."** *12th USENIX Symposium on Operating Systems Design and Implementation (OSDI '16)*. (Describes the architecture of a key framework underlying many AI models).
+*   Perez, F., & Granger, B. E. (2007). **"IPython: A System for Interactive Scientific Computing."** *Computing in Science & Engineering, 9(3), 21-29*. (While not directly about GenAI, it covers the interactive computing paradigms that influence modern development tools).
