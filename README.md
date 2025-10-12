@@ -94,7 +94,30 @@ Once the score is successfully updated in the database, the backend confirms the
 
 ![Sequence diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/sequence.png)
 
-## 7. List of Abbreviations
+## 7. Flowchart
+
+The flowchart for the Cognos application illustrates the primary user journey, from initial authentication to engaging with the core features. The flow begins at the **Login Page**, where the user authenticates via Firebase. Upon successful login, the user is directed to the **Modules Page**, which serves as the central hub.
+
+From the Modules Page, the user can select one of two paths: "Mind Games" or "Stress Relief." If the user chooses "Mind Games," they proceed to play a game. Upon completion, the system updates their score, displays a "Points Awarded" notification, and allows them to view the **Leaderboard**, which fetches scores in real-time. If the user chooses the "Stress Relief" path, they engage in a relaxation activity. The diagram shows how all paths are designed to create a continuous and rewarding user experience, seamlessly integrating gameplay, scoring, and relaxation.
+
+![Flowchart for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/flowchart.png)
+
+## 8. Functional Diagram
+
+The functional block diagram for the Cognos application illustrates the high-level architecture and the interactions between its core components. The system is modular, ensuring a clear separation of concerns and enhancing scalability.
+
+*   The **User Interface (Next.js/React)** serves as the primary entry point for all user interactions. From here, users can navigate to the Mind Games or Stress Relief modules and manage their authentication status.
+*   The **Authentication (Firebase Auth)** module handles user login and logout, securely managing user sessions and identities. Upon successful authentication, it communicates with the database to create or retrieve the user's profile.
+*   The **Mind Games Module** contains the logic for all cognitive games. When a user completes a game, it sends completion data to the **User & Scoring Module**.
+*   The **User & Scoring Module** processes the game data, triggers an update to the user's score in the **Database (Firestore)**, and signals the **Notification System (UI Toasts)** to display a "Points Awarded" message.
+*   The **Stress Relief Module** manages relaxation activities. For AI-powered features, it requests responses from the **AI Integration (Genkit)** module, which then returns the generated content to the user interface.
+*   The **Database (Firestore)** is the central repository for all application data, including user profiles and scores. It provides this data to the UI for features like the Leaderboard.
+
+This modular design ensures that each component handles a specific function, leading to a robust and maintainable system architecture.
+
+![Functional Diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/functional-diagram.png)
+
+## 9. List of Abbreviations
 
 *   **AI:** Artificial Intelligence
 *   **API:** Application Programming Interface
@@ -118,7 +141,7 @@ Once the score is successfully updated in the database, the backend confirms the
 *   **UX:** User Experience
 *   **Zod:** A TypeScript-first schema declaration and validation library
 
-## 8. CONCLUSION
+## 10. CONCLUSION
 
 The **Cognos** application offers a practical, engaging, and technologically advanced platform for holistically managing mental well-being. By integrating stimulating mind games with calming stress-relief activities, it provides users with a single, convenient destination to enhance cognitive function and find tranquility. Designed with a user-centric approach, the app leverages a clean user interface, gamification through leaderboards, and interactive AI-powered tools to create an experience that is both rewarding and accessible. The technical foundation on a modern stack ensures the platform is not only scalable and secure but also highly responsive, creating a seamless experience for every user.
 
@@ -126,7 +149,7 @@ Beyond its engaging features, the **Cognos** application has the potential to im
 
 Ultimately, the Cognos app stands as a testament to the positive role technology can play in promoting self-care and enhancing cognitive health. Its design philosophy is centered on the belief that mental fitness tools should be as accessible and engaging as physical fitness apps. As it evolves, the application is poised to become an indispensable companion for anyone looking to invest in their mental fitness, adapt to new challenges, and cultivate a greater sense of peace and clarity in their daily lives, contributing meaningfully to their overall well-being.
 
-## 9. Future Scope
+## 11. Future Scope
 
 The **Cognos** application has significant potential for future growth, positioning it to become a comprehensive and personalized mental wellness companion. One promising direction is the integration of adaptive AI, which would allow the platform to learn from a user's performance and preferences. By analyzing success rates in mind games, the system could dynamically adjust puzzle difficulty, ensuring users remain challenged but not overwhelmed. Similarly, it could recommend specific stress-relief activities based on usage patterns or even the time of day, creating a truly personalized wellness journey.
 
@@ -153,15 +176,15 @@ In the long term, **Cognos** could evolve into a more integrated digital wellnes
 5.  **Content Expansion**
     Regularly update the app with new chess puzzles, Sudoku levels, poems, and music tracks, and introduce entirely new game and activity modules to keep the experience fresh and engaging.
 
-## 10. References
+## 12. References
 
-### 10.1 Books References
+### 12.1 Books References
 *   **React - Up & Running: Building Web Applications** by Stoyan Stefanov.
 *   **The Road to Firebase** by Robin Wieruch.
 *   **Learning TypeScript: Enhance Your Web Development Skills with Type-Safe JavaScript** by Josh Goldberg.
 *   **Designing Data-Intensive Applications** by Martin Kleppmann.
 
-### 10.2 Website References
+### 12.2 Website References
 *   **Next.js Official Documentation:** The primary source for Next.js guides, API references, and tutorials.
 *   **React Official Website:** The official documentation for the React library, including hooks and modern patterns.
 *   **Firebase Documentation:** Comprehensive guides for implementing Firebase Authentication, Firestore, and other services.
@@ -169,7 +192,7 @@ In the long term, **Cognos** could evolve into a more integrated digital wellnes
 *   **Tailwind CSS Documentation:** The official guide for the utility-first CSS framework used for styling.
 *   **ShadCN UI:** Documentation and examples for the UI components used in this project.
 
-### 10.3 Technical Publication References
+### 12.3 Technical Publication References
 *   Vaswani, A., et al. (2017). **"Attention Is All You Need."** *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. (The foundational paper on the Transformer architecture, crucial for modern LLMs).
 *   Brown, T. B., et al. (2020). **"Language Models are Few-Shot Learners."** *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. (Introduced the GPT-3 model and the concept of few-shot learning).
 *   Abadi, M., et al. (2016). **"TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems."** *12th USENIX Symposium on Operating Systems Design and implementation (OSDI '16)*. (Describes the architecture of a key framework underlying many AI models).
