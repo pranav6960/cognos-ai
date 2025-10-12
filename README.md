@@ -77,6 +77,13 @@ Testing is a critical phase to guarantee the **Cognos** application’s reliabil
 
 ## 5. Use Case Diagram
 
+The diagram illustrates a Use Case Diagram for the Cognos System. This diagram represents the interactions between the User and the core functionalities provided by the Cognos System, as well as the system's backend processes.
+
+*   **Login / Authenticate:** The User interacts with the system to log in and authenticate their session, gaining access to the application's features.
+*   **Play Mind Games:** The User can play various mind games, and upon completion, this action updates the score in the backend System.
+*   **Use Stress Relief Tools:** The User can engage with a variety of stress relief tools to relax and find tranquility.
+*   **View Leaderboard:** The User can view the leaderboard, which reads the latest scores from the backend System to display the rankings.
+
 ![Use case diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/use-case.png)
 
 ## 6. List of Abbreviations
