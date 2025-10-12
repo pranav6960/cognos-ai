@@ -86,7 +86,15 @@ The diagram illustrates a Use Case Diagram for the Cognos System. This diagram r
 
 ![Use case diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/use-case.png)
 
-## 6. List of Abbreviations
+## 6. Sequence Diagram
+
+The sequence diagram for the Cognos application demonstrates how users and system components interact to fulfill the core gameplay and scoring loop. In this process, the User begins by selecting a mind game, such as Chess Puzzles, from the App Frontend. The system retrieves and displays the game component, and upon a rewarded action like viewing a solution, it securely calls a backend Server Action to update the score. The backend first verifies the user's identity with Firebase Auth, then instructs the Firestore Database to increment the user's score.
+
+Once the score is successfully updated in the database, the backend confirms the success to the frontend, which in turn triggers a "Points Awarded!" UI notification to the User. When the user later navigates to the Leaderboard, the application subscribes to real-time updates from Firestore, ensuring that the latest scores are pushed to the frontend and displayed instantly. This workflow ensures seamless gameplay, secure and immediate score updates, clear user feedback, and a dynamic leaderboard, offering users an engaging and rewarding experience with the Cognos app.
+
+![Sequence diagram for the Cognos application](https://storage.googleapis.com/project-spark-previews/3d25d197-09d2-44f3-8b7a-62f913d4b684/sequence.png)
+
+## 7. List of Abbreviations
 
 *   **AI:** Artificial Intelligence
 *   **API:** Application Programming Interface
@@ -110,7 +118,7 @@ The diagram illustrates a Use Case Diagram for the Cognos System. This diagram r
 *   **UX:** User Experience
 *   **Zod:** A TypeScript-first schema declaration and validation library
 
-## 7. CONCLUSION
+## 8. CONCLUSION
 
 The **Cognos** application offers a practical, engaging, and technologically advanced platform for holistically managing mental well-being. By integrating stimulating mind games with calming stress-relief activities, it provides users with a single, convenient destination to enhance cognitive function and find tranquility. Designed with a user-centric approach, the app leverages a clean user interface, gamification through leaderboards, and interactive AI-powered tools to create an experience that is both rewarding and accessible. The technical foundation on a modern stack ensures the platform is not only scalable and secure but also highly responsive, creating a seamless experience for every user.
 
@@ -118,7 +126,7 @@ Beyond its engaging features, the **Cognos** application has the potential to im
 
 Ultimately, the Cognos app stands as a testament to the positive role technology can play in promoting self-care and enhancing cognitive health. Its design philosophy is centered on the belief that mental fitness tools should be as accessible and engaging as physical fitness apps. As it evolves, the application is poised to become an indispensable companion for anyone looking to invest in their mental fitness, adapt to new challenges, and cultivate a greater sense of peace and clarity in their daily lives, contributing meaningfully to their overall well-being.
 
-## 8. Future Scope
+## 9. Future Scope
 
 The **Cognos** application has significant potential for future growth, positioning it to become a comprehensive and personalized mental wellness companion. One promising direction is the integration of adaptive AI, which would allow the platform to learn from a user's performance and preferences. By analyzing success rates in mind games, the system could dynamically adjust puzzle difficulty, ensuring users remain challenged but not overwhelmed. Similarly, it could recommend specific stress-relief activities based on usage patterns or even the time of day, creating a truly personalized wellness journey.
 
@@ -145,15 +153,15 @@ In the long term, **Cognos** could evolve into a more integrated digital wellnes
 5.  **Content Expansion**
     Regularly update the app with new chess puzzles, Sudoku levels, poems, and music tracks, and introduce entirely new game and activity modules to keep the experience fresh and engaging.
 
-## 9. References
+## 10. References
 
-### 9.1 Books References
+### 10.1 Books References
 *   **React - Up & Running: Building Web Applications** by Stoyan Stefanov.
 *   **The Road to Firebase** by Robin Wieruch.
 *   **Learning TypeScript: Enhance Your Web Development Skills with Type-Safe JavaScript** by Josh Goldberg.
 *   **Designing Data-Intensive Applications** by Martin Kleppmann.
 
-### 9.2 Website References
+### 10.2 Website References
 *   **Next.js Official Documentation:** The primary source for Next.js guides, API references, and tutorials.
 *   **React Official Website:** The official documentation for the React library, including hooks and modern patterns.
 *   **Firebase Documentation:** Comprehensive guides for implementing Firebase Authentication, Firestore, and other services.
@@ -161,8 +169,8 @@ In the long term, **Cognos** could evolve into a more integrated digital wellnes
 *   **Tailwind CSS Documentation:** The official guide for the utility-first CSS framework used for styling.
 *   **ShadCN UI:** Documentation and examples for the UI components used in this project.
 
-### 9.3 Technical Publication References
+### 10.3 Technical Publication References
 *   Vaswani, A., et al. (2017). **"Attention Is All You Need."** *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. (The foundational paper on the Transformer architecture, crucial for modern LLMs).
 *   Brown, T. B., et al. (2020). **"Language Models are Few-Shot Learners."** *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. (Introduced the GPT-3 model and the concept of few-shot learning).
-*   Abadi, M., et al. (2016). **"TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems."** *12th USENIX Symposium on Operating Systems Design and Implementation (OSDI '16)*. (Describes the architecture of a key framework underlying many AI models).
+*   Abadi, M., et al. (2016). **"TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems."** *12th USENIX Symposium on Operating Systems Design and implementation (OSDI '16)*. (Describes the architecture of a key framework underlying many AI models).
 *   Perez, F., & Granger, B. E. (2007). **"IPython: A System for Interactive Scientific Computing."** *Computing in Science & Engineering, 9(3), 21-29*. (While not directly about GenAI, it covers the interactive computing paradigms that influence modern development tools).
