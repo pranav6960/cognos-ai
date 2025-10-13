@@ -65,6 +65,7 @@ export default function AiChatFriendPage() {
   const [inputValue, setInputValue] = useState('');
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const historyInputRef = useRef<HTMLInputElement>(null);
 
   const initialState = { aiResponse: undefined, error: undefined, fieldErrors: undefined };
   const [state, formAction] = useActionState(handleSendMessageAction, initialState);
@@ -75,7 +76,7 @@ export default function AiChatFriendPage() {
       {
         id: 'initial-ai-greeting',
         sender: 'ai',
-        text: "Hello! I'm AI-MIGO, your AI companion. How are you feeling today? Feel free to share what's on your mind.",
+        text: "Hello! I'm AI-MIGO, your AI companion. I'm here to listen. Feel free to share whatever is on your mind.",
         timestamp: new Date(),
       }
     ]);
@@ -104,6 +105,10 @@ export default function AiChatFriendPage() {
       if (scrollableViewport) {
         scrollableViewport.scrollTop = scrollableViewport.scrollHeight;
       }
+    }
+     if (historyInputRef.current) {
+      // Keep the history input up to date with the latest messages
+      historyInputRef.current.value = JSON.stringify(messages);
     }
   }, [messages]);
 
@@ -204,6 +209,7 @@ export default function AiChatFriendPage() {
             action={handleFormSubmit}
             className="flex w-full items-center space-x-2"
           >
+            <input type="hidden" name="history" ref={historyInputRef} />
             <Textarea
               name="message"
               placeholder="Type your message..."
@@ -214,8 +220,7 @@ export default function AiChatFriendPage() {
                 if (e.key === 'Enter' && !e.shiftKey && !useFormStatus().pending) {
                   e.preventDefault();
                   if (inputValue.trim()) {
-                     const formData = new FormData();
-                     formData.append('message', inputValue);
+                     const formData = new FormData(formRef.current!);
                      handleFormSubmit(formData);
                   }
                 }

@@ -1,12 +1,13 @@
-
 // src/app/stress-relief/ai-chat-friend/actions.ts
 'use server';
 
-import { chatWithFriend, type ChatWithFriendInput, type ChatWithFriendOutput } from '@/ai/flows/chat-with-friend-flow';
+import { empatheticChat, type EmpatheticChatInput } from '@/ai/flows/empathetic-chat-flow';
 import { z } from 'zod';
+import type { ChatMessage } from '@/lib/types';
 
 const InputSchema = z.object({
   message: z.string().min(1, { message: "Message cannot be empty." }).max(2000, { message: "Message is too long."}),
+  history: z.string().optional(), // JSON string of ChatMessage[]
 });
 
 export async function handleSendMessageAction(
@@ -15,6 +16,7 @@ export async function handleSendMessageAction(
 ): Promise<{ aiResponse?: string; error?: string; fieldErrors?: Record<string, string[]> }> {
   const validatedFields = InputSchema.safeParse({
     message: formData.get('message'),
+    history: formData.get('history'),
   });
 
   if (!validatedFields.success) {
@@ -24,10 +26,25 @@ export async function handleSendMessageAction(
     };
   }
 
-  const userMessage = validatedFields.data.message;
+  const { message: userMessage, history: historyJson } = validatedFields.data;
+  
+  let conversationHistory: ChatMessage[] = [];
+  if (historyJson) {
+    try {
+      conversationHistory = JSON.parse(historyJson);
+    } catch (e) {
+      console.error("Error parsing conversation history:", e);
+      return { error: "Could not process conversation history." };
+    }
+  }
+
+  const flowInput: EmpatheticChatInput = {
+    userMessage,
+    conversationHistory,
+  };
 
   try {
-    const result: ChatWithFriendOutput = await chatWithFriend({ userMessage });
+    const result = await empatheticChat(flowInput);
     if (result.aiResponse) {
       return { aiResponse: result.aiResponse };
     }

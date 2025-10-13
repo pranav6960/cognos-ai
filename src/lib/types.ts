@@ -82,7 +82,7 @@ export interface WordSearchPuzzle {
 }
 
 export interface CrackThePinPuzzle {
-  id: string;
+  id:string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   pin: string; // 4-digit string, e.g., "1234"
   hints: string[]; // Array of textual hints
