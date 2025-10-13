@@ -1,7 +1,8 @@
 // src/components/ai/ImageGenerator.tsx
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,7 +33,7 @@ function SubmitButton() {
 
 export default function ImageGenerator() {
   const initialState = { imageDataUri: undefined, error: undefined, fieldErrors: undefined };
-  const [state, formAction] = useFormState(handleGenerateImageAction, initialState);
+  const [state, formAction] = useActionState(handleGenerateImageAction, initialState);
 
   return (
     <Card className="w-full max-w-2xl mx-auto shadow-lg">
