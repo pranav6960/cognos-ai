@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A Genkit flow for an advanced, empathetic AI chat model.
@@ -57,9 +58,10 @@ IMPORTANT RULES:
 Conversation History (for context):
 {{#if conversationHistory}}
   {{#each conversationHistory}}
-    {{#if (eq sender 'user')}}
+    {{#if isUser}}
       User: {{{text}}}
-    {{else}}
+    {{/if}}
+    {{#if isAi}}
       AI: {{{text}}}
     {{/if}}
   {{/each}}
@@ -84,6 +86,9 @@ const empatheticChatFlow = ai.defineFlow(
     const historyWithDateObjects = input.conversationHistory?.map(msg => ({
         ...msg,
         timestamp: new Date(msg.timestamp),
+        // Add boolean flags for the template
+        isUser: msg.sender === 'user',
+        isAi: msg.sender === 'ai',
     })) || [];
 
     const flowInput = { ...input, conversationHistory: historyWithDateObjects };
