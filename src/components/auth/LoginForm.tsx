@@ -34,16 +34,24 @@ export default function LoginForm() {
       : new FacebookAuthProvider();
 
     try {
-      const result = await signInWithPopup(auth, provider);
-      console.log("Logged in user:", result.user.displayName);
-      router.push("/modules");
+      await signInWithPopup(auth, provider);
+      // The AuthGate will handle the redirect, so we don't need an explicit router.push here.
+      // This also prevents a race condition on initial login.
     } catch (error: any) {
-      console.error(`Error with ${providerName} login:`, error);
-      toast({
-        title: "Authentication Failed",
-        description: error.message || `Could not sign in with ${providerName}. Please try again.`,
-        variant: "destructive",
-      });
+      if (error.code === 'auth/popup-closed-by-user') {
+        toast({
+          title: "Login Canceled",
+          description: "You closed the login window. Please try again when you're ready.",
+          variant: "default",
+        });
+      } else {
+        console.error(`Error with ${providerName} login:`, error);
+        toast({
+          title: "Authentication Failed",
+          description: error.message || `Could not sign in with ${providerName}. Please try again.`,
+          variant: "destructive",
+        });
+      }
     } finally {
       setIsLoading(null);
     }
@@ -71,7 +79,7 @@ export default function LoginForm() {
             await createUserWithEmailAndPassword(auth, email, password);
             toast({ title: "Sign Up Successful", description: "Welcome to Cognos!" });
         }
-        router.push('/modules');
+        // AuthGate will handle the redirect
     } catch (error: any) {
         console.error("Email auth error:", error);
         toast({
