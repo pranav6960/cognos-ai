@@ -6,8 +6,8 @@ import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 
-// Your web app's Firebase configuration is now constructed directly inside the provider
-// This makes the dependency on environment variables more explicit and robust.
+// Your web app's Firebase configuration.
+// By defining this at the top level, Next.js can correctly bundle the environment variables for the client.
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -16,6 +16,7 @@ const firebaseConfig = {
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
+
 
 interface FirebaseContextType {
   app: FirebaseApp | null;
@@ -37,7 +38,8 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
   });
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && firebaseConfig.apiKey) { // Ensure API key exists before initializing
+    // Check if running on the client and if the API key is provided before initializing.
+    if (typeof window !== 'undefined' && firebaseConfig.apiKey) {
       const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
       const auth = getAuth(app);
       const firestore = getFirestore(app);
