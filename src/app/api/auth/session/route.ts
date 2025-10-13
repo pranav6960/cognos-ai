@@ -3,6 +3,9 @@ import { auth } from '@/lib/firebase/server';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
+// This file is kept for potential future use with server-side rendering strategies,
+// but is currently not actively used in the main client-side authentication flow.
+
 // POST request to create a session
 export async function POST(request: Request) {
   const { idToken } = await request.json();

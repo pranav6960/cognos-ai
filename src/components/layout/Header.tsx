@@ -29,6 +29,7 @@ export default function Header() {
         title: "Logged Out",
         description: "You have been successfully logged out.",
       });
+      // Explicitly redirect to clear state and ensure user lands on login page.
       router.push("/");
     } catch (error: any) {
       console.error("Error signing out:", error);

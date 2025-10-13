@@ -6,7 +6,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { User, onIdTokenChanged } from 'firebase/auth';
 import { useAuth as useFirebaseAuth, useFirestore } from '@/lib/firebase/provider'; // Use the new provider hooks
 import { Skeleton } from '@/components/ui/skeleton';
-import { setDoc, doc } from 'firebase/firestore';
+import { setDoc, doc, getDoc } from 'firebase/firestore';
 import type { AppUser } from '@/lib/types';
 
 
@@ -20,31 +20,23 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
 });
 
-// Server action to handle session logic
-async function handleSession(idToken: string | null) {
-  const response = await fetch('/api/auth/session', {
-    method: idToken ? 'POST' : 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ idToken }),
-  });
-  return response.ok;
-}
-
 async function createUserInFirestore(user: User, firestore: any) {
     if (!firestore) return; // Guard against uninitialized firestore
     const userRef = doc(firestore, 'users', user.uid);
-    const userPayload: AppUser = {
-        uid: user.uid,
-        email: user.email,
-        displayName: user.displayName,
-        avatarUrl: user.photoURL,
-        score: 0, // Initial score
-    };
-    // Use setDoc with merge:true to create or update, but not overwrite existing data if user logs in again.
-    // This is useful if you manually add fields to the user doc in Firestore.
-    await setDoc(userRef, userPayload, { merge: true });
+    
+    // Check if the user document already exists before creating it
+    const docSnap = await getDoc(userRef);
+    if (!docSnap.exists()) {
+        const userPayload: AppUser = {
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            avatarUrl: user.photoURL,
+            score: 0, // Initial score
+        };
+        // Use setDoc to create the user document only if it doesn't exist
+        await setDoc(userRef, userPayload);
+    }
 }
 
 
@@ -63,8 +55,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const unsubscribe = onIdTokenChanged(auth, async (newUser) => {
       setUser(newUser);
       setLoading(false);
-      const idToken = newUser ? await newUser.getIdToken() : null;
-      await handleSession(idToken);
       
       // Create user document in Firestore on first login
       if (newUser && firestore) {
