@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Wand2, Image as ImageIcon, AlertCircle, Loader2 } from "lucide-react";
 import { handleGenerateImageAction } from '@/app/stress-relief/ai-image-generator/actions';
+import { cn } from '@/lib/utils';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -34,6 +35,8 @@ function SubmitButton() {
 export default function ImageGenerator() {
   const initialState = { imageDataUri: undefined, error: undefined, fieldErrors: undefined };
   const [state, formAction] = useActionState(handleGenerateImageAction, initialState);
+  const { pending } = useFormStatus();
+
 
   return (
     <Card className="w-full max-w-2xl mx-auto shadow-lg">
@@ -55,7 +58,7 @@ export default function ImageGenerator() {
               name="prompt"
               placeholder="e.g., A serene landscape with a crystal blue lake and snowy mountains"
               className="text-base py-3 px-4"
-              disabled={useFormStatus().pending}
+              disabled={pending}
             />
             {state?.fieldErrors?.prompt && (
               <p className="text-sm text-destructive mt-1">{state.fieldErrors.prompt.join(', ')}</p>
@@ -70,37 +73,44 @@ export default function ImageGenerator() {
             </Alert>
           )}
 
-          {state?.imageDataUri && (
-            <div className="mt-6 border rounded-lg overflow-hidden shadow-md aspect-square relative bg-muted">
-              <Image
-                src={state.imageDataUri}
-                alt="Generated AI Image"
-                layout="fill"
-                objectFit="contain"
-                className="transition-opacity duration-500 opacity-0 data-[loaded=true]:opacity-100"
-                data-loaded="false"
-                onLoad={(event) => {
-                  const img = event.target as HTMLImageElement;
-                  img.setAttribute('data-loaded', 'true');
-                }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                 {useFormStatus().pending && <Loader2 className="h-8 w-8 animate-spin text-primary" />}
-              </div>
-            </div>
-          )}
-          {!state?.imageDataUri && useFormStatus().pending && (
-             <div className="mt-6 border rounded-lg overflow-hidden shadow-md aspect-square relative bg-muted flex items-center justify-center">
-                <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                <p className="ml-3 text-muted-foreground">Generating your masterpiece...</p>
-             </div>
-          )}
-           {!state?.imageDataUri && !useFormStatus().pending && !state?.error && (
-            <div className="mt-6 border-2 border-dashed rounded-lg p-12 text-center bg-muted/50">
-              <ImageIcon className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-              <p className="text-muted-foreground">Your generated image will appear here.</p>
-            </div>
-          )}
+          <div className="mt-6 border rounded-lg overflow-hidden shadow-md aspect-square relative bg-muted">
+            {pending && !state?.imageDataUri && (
+                <div className="absolute inset-0 flex items-center justify-center bg-background/50">
+                     <div className="w-full h-full bg-muted animate-pulse"></div>
+                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+                        <p className="text-lg font-semibold text-foreground">Generating your masterpiece...</p>
+                        <p className="text-sm text-muted-foreground">This can take a moment.</p>
+                    </div>
+                </div>
+            )}
+            
+            {!pending && state?.imageDataUri && (
+                <Image
+                    src={state.imageDataUri}
+                    alt="Generated AI Image"
+                    layout="fill"
+                    objectFit="contain"
+                    className="transition-all duration-700 ease-in-out"
+                    onLoad={(e) => {
+                        const img = e.target as HTMLImageElement;
+                        img.classList.remove('blur-xl', 'scale-110');
+                        img.classList.add('blur-0', 'scale-100');
+                    }}
+                    // Start with blur and slightly zoomed in for the effect
+                    initial={{ blur: 'xl', scale: 1.1 }}
+                />
+            )}
+
+            {!pending && !state?.imageDataUri && (
+                 <div className="absolute inset-0 flex items-center justify-center p-12 text-center bg-muted/50">
+                    <div className="flex flex-col items-center">
+                        <ImageIcon className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
+                        <p className="text-muted-foreground">Your generated image will appear here.</p>
+                    </div>
+                </div>
+            )}
+        </div>
 
 
         </CardContent>
