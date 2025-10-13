@@ -21,13 +21,13 @@ const MessageSchema = z.object({
 });
 
 
-export const EmpatheticChatInputSchema = z.object({
+const EmpatheticChatInputSchema = z.object({
   userMessage: z.string().describe('The latest message from the user.'),
   conversationHistory: z.array(MessageSchema).optional().describe('The history of the conversation so far.'),
 });
 export type EmpatheticChatInput = z.infer<typeof EmpatheticChatInputSchema>;
 
-export const EmpatheticChatOutputSchema = z.object({
+const EmpatheticChatOutputSchema = z.object({
   aiResponse: z.string().describe("The AI's adaptive and empathetic response."),
 });
 export type EmpatheticChatOutput = z.infer<typeof EmpatheticChatOutputSchema>;
