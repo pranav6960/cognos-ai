@@ -50,7 +50,7 @@ const messageVariants = {
       damping: 20,
     },
   },
-  exit: (isUser: boolean) => ({ // Though messages are not typically removed in this chat
+  exit: (isUser: boolean) => ({
     opacity: 0,
     x: isUser ? 50 : -50,
     transition: {
@@ -58,6 +58,70 @@ const messageVariants = {
     },
   }),
 };
+
+// New component to correctly use useFormStatus
+function ChatForm({
+  formAction,
+  formRef,
+  historyInputRef,
+  handleFormSubmit,
+  setInputValue,
+  inputValue,
+  state
+}: {
+  formAction: any;
+  formRef: React.RefObject<HTMLFormElement>;
+  historyInputRef: React.RefObject<HTMLInputElement>;
+  handleFormSubmit: (formData: FormData) => void;
+  setInputValue: (value: string) => void;
+  inputValue: string;
+  state: any;
+}) {
+  const { pending } = useFormStatus();
+
+  return (
+    <>
+      <form
+        ref={formRef}
+        action={formAction}
+        onSubmit={(e) => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          handleFormSubmit(formData);
+        }}
+        className="flex w-full items-center space-x-2"
+      >
+        <input type="hidden" name="history" ref={historyInputRef} />
+        <Textarea
+          name="message"
+          placeholder="Type your message..."
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          className="flex-grow resize-none min-h-[40px] max-h-[120px] py-2"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !pending) {
+              e.preventDefault();
+              if (inputValue.trim()) {
+                 const formData = new FormData(formRef.current!);
+                 handleFormSubmit(formData);
+              }
+            }
+          }}
+          disabled={pending}
+          rows={1}
+        />
+        <SubmitButton />
+      </form>
+      {state?.fieldErrors?.message && (
+        <Alert variant="destructive" className="mt-2 mx-4 mb-2">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Input Error</AlertTitle>
+          <AlertDescription>{state.fieldErrors.message.join(', ')}</AlertDescription>
+        </Alert>
+      )}
+    </>
+  );
+}
 
 
 export default function AiChatFriendPage() {
@@ -203,41 +267,17 @@ export default function AiChatFriendPage() {
           </CardContent>
         </ScrollArea>
 
-        <CardFooter className="border-t pt-4 pb-4">
-          <form
-            ref={formRef}
-            action={handleFormSubmit}
-            className="flex w-full items-center space-x-2"
-          >
-            <input type="hidden" name="history" ref={historyInputRef} />
-            <Textarea
-              name="message"
-              placeholder="Type your message..."
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              className="flex-grow resize-none min-h-[40px] max-h-[120px] py-2"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !useFormStatus().pending) {
-                  e.preventDefault();
-                  if (inputValue.trim()) {
-                     const formData = new FormData(formRef.current!);
-                     handleFormSubmit(formData);
-                  }
-                }
-              }}
-              disabled={useFormStatus().pending}
-              rows={1}
+        <CardFooter className="border-t pt-4 pb-4 flex-col items-start">
+           <ChatForm
+              formAction={formAction}
+              formRef={formRef}
+              historyInputRef={historyInputRef}
+              handleFormSubmit={handleFormSubmit}
+              setInputValue={setInputValue}
+              inputValue={inputValue}
+              state={state}
             />
-            <SubmitButton />
-          </form>
         </CardFooter>
-         {state?.fieldErrors?.message && (
-          <Alert variant="destructive" className="mt-2 mx-4 mb-2">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Input Error</AlertTitle>
-            <AlertDescription>{state.fieldErrors.message.join(', ')}</AlertDescription>
-          </Alert>
-        )}
       </Card>
     </AppLayout>
   );
