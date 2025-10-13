@@ -41,6 +41,22 @@ async function createUserInFirestore(user: User, firestore: any) {
 
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  // --- START: BYPASS LOGIN IMPLEMENTATION ---
+  const bypassUser = {
+    uid: 'bypass-user-id',
+    email: 'dev@cognos.app',
+    displayName: 'Dev User',
+    photoURL: 'https://placehold.co/100x100.png',
+  } as User;
+
+  const [user, setUser] = useState<User | null>(bypassUser);
+  const [loading, setLoading] = useState(false);
+
+  // The original authentication logic is commented out below.
+  // To re-enable real authentication, remove the bypass implementation
+  // above and uncomment the block below.
+
+  /*
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const auth = useFirebaseAuth(); // Get auth from the provider
@@ -64,6 +80,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => unsubscribe();
   }, [auth, firestore]);
+  */
+  // --- END: BYPASS LOGIN IMPLEMENTATION ---
+
 
   return (
     <AuthContext.Provider value={{ user, loading }}>
@@ -93,9 +112,8 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     }
   }, [user, loading, router, pathname]);
 
-  // While loading, show a skeleton UI. This is important to prevent
-  // rendering the login page briefly before redirecting.
-  if (loading) {
+  // While loading authentication, show a skeleton UI.
+  if (loading && pathname !== '/') {
      return (
         <div className="flex min-h-screen items-center justify-center">
             <div className="flex flex-col items-center space-y-4">
