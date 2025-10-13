@@ -1,15 +1,14 @@
 // src/app/leaderboard/page.tsx
 "use client";
 
-import { useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle } from "lucide-react";
-import { collection, query, orderBy, limit } from "firebase/firestore";
-import { useFirestoreQueryData } from "@tanstack-query-firebase/react";
+import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
 import { useFirestore } from "@/lib/firebase/provider"; // Import the useFirestore hook
 import type { UserScore, AppUser } from '@/lib/types';
 
@@ -40,39 +39,49 @@ const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string 
 
 
 export default function LeaderboardPage() {
-    const firestore = useFirestore(); // Get firestore instance from the provider
+  const firestore = useFirestore();
+  const [users, setUsers] = useState<AppUser[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
 
-    const firestoreQuery = useMemo(() => {
-        if (!firestore) return null; // Return null if firestore is not available yet
-        return query(
-            collection(firestore, "users"),
-            orderBy("score", "desc"),
-            limit(10) // Fetch top 10 users
-        );
-    }, [firestore]);
+  useEffect(() => {
+    if (!firestore) return;
 
-    const { data: users, isLoading, error } = useFirestoreQueryData<AppUser>(
-        ['leaderboardUsers'],
-        firestoreQuery,
-        {
-            subscribe: true, // This enables real-time updates
-            idField: 'id',
-            enabled: !!firestoreQuery, // Only run the query when it's not null
-        }
+    setIsLoading(true);
+    const usersQuery = query(
+      collection(firestore, "users"),
+      orderBy("score", "desc"),
+      limit(10)
     );
 
-    const scores: UserScore[] = useMemo(() => {
-        if (!users) return [];
-        return users.map((user, index) => ({
-            id: user.uid,
-            rank: index + 1,
-            name: user.displayName || 'Anonymous',
-            avatarUrl: user.avatarUrl || undefined,
-            score: user.score,
-        }));
-    }, [users]);
+    const unsubscribe = onSnapshot(usersQuery, (querySnapshot) => {
+      const usersData: AppUser[] = [];
+      querySnapshot.forEach((doc) => {
+        usersData.push({ ...doc.data(), uid: doc.id } as AppUser);
+      });
+      setUsers(usersData);
+      setIsLoading(false);
+    }, (err) => {
+      console.error("Leaderboard snapshot error:", err);
+      setError(err);
+      setIsLoading(false);
+    });
 
-    const winner = scores.length > 0 ? scores[0] : undefined;
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, [firestore]);
+
+  const scores: UserScore[] = useMemo(() => {
+    return users.map((user, index) => ({
+      id: user.uid,
+      rank: index + 1,
+      name: user.displayName || 'Anonymous',
+      avatarUrl: user.avatarUrl || undefined,
+      score: user.score,
+    }));
+  }, [users]);
+
+  const winner = scores.length > 0 ? scores[0] : undefined;
 
   const renderScoreTable = (scoresToRender: UserScore[]) => (
     <Table>
@@ -107,29 +116,29 @@ export default function LeaderboardPage() {
 
   const renderContent = () => {
     if (isLoading || !firestore) {
-        return <div className="flex justify-center items-center py-10"><Loader2 className="h-8 w-8 animate-spin mr-2"/> Loading Leaderboard...</div>;
+      return <div className="flex justify-center items-center py-10"><Loader2 className="h-8 w-8 animate-spin mr-2" /> Loading Leaderboard...</div>;
     }
     if (error) {
-        return <div className="flex justify-center items-center py-10 text-destructive"><AlertTriangle className="h-8 w-8 mr-2"/> Error: {error.message}</div>;
+      return <div className="flex justify-center items-center py-10 text-destructive"><AlertTriangle className="h-8 w-8 mr-2" /> Error: {error.message}</div>;
     }
-     if (!scores || scores.length === 0) {
+    if (!scores || scores.length === 0) {
       return <div className="text-center py-10 text-muted-foreground">The leaderboard is empty. Play some games to get on the board!</div>;
     }
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="md:col-span-1">
-                {winner && <TopPlayerCard player={winner} period="Overall" />}
-            </div>
-            <Card className="md:col-span-2">
-                <CardHeader>
-                    <CardTitle className="flex items-center"><TrendingUp className="mr-2 h-6 w-6 text-primary"/>Top Players</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    {renderScoreTable(scores)}
-                </CardContent>
-            </Card>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="md:col-span-1">
+          {winner && <TopPlayerCard player={winner} period="Overall" />}
         </div>
+        <Card className="md:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center"><TrendingUp className="mr-2 h-6 w-6 text-primary" />Top Players</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {renderScoreTable(scores)}
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 
@@ -139,7 +148,6 @@ export default function LeaderboardPage() {
       <p className="mb-8 text-lg text-muted-foreground max-w-2xl">
         See who's topping the charts in Mind Games! Scores are updated in real-time.
       </p>
-      {/* For now, we only have one "overall" leaderboard. Tabs can be added back later for daily/weekly. */}
       {renderContent()}
     </AppLayout>
   );
