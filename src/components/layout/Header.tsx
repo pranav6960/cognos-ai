@@ -11,11 +11,13 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { signOut } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
+import { useIsClient } from "@/hooks/use-is-client";
 
 export default function Header() {
   const router = useRouter();
   const auth = useFirebaseAuth(); // Get auth from the provider
   const isMobile = useIsMobile();
+  const isClient = useIsClient();
   const { toast } = useToast();
 
   const handleLogout = async () => {
@@ -73,25 +75,27 @@ export default function Header() {
             {APP_NAME}
           </span>
         </Link>
-
-        {isMobile ? (
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] p-6">
-              <nav className="flex flex-col gap-4 mt-8">
-                <NavLinks inSheet={true} />
-              </nav>
-            </SheetContent>
-          </Sheet>
-        ) : (
-          <nav className="flex items-center gap-2">
-            <NavLinks />
-          </nav>
+        
+        {isClient && (
+          isMobile ? (
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] p-6">
+                <nav className="flex flex-col gap-4 mt-8">
+                  <NavLinks inSheet={true} />
+                </nav>
+              </SheetContent>
+            </Sheet>
+          ) : (
+            <nav className="flex items-center gap-2">
+              <NavLinks />
+            </nav>
+          )
         )}
       </div>
     </header>
