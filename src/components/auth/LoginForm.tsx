@@ -49,18 +49,38 @@ export default function LoginForm() {
     }
   };
   
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Bypassing authentication as requested.
-    // This will not create a real session but will allow entry to the app.
-    if (email && password) {
-      toast({
-        title: "Bypassing Login",
-        description: "Navigating to the app. Note: You are not truly authenticated.",
-      });
-      router.push('/modules');
-    } else {
-        toast({ title: "Missing Fields", description: "Please enter any email and password to proceed.", variant: "destructive" });
+    if (!auth) {
+        toast({ title: "Authentication service is not ready.", variant: "destructive" });
+        return;
+    }
+    if (!email || !password) {
+        toast({ title: "Missing Fields", description: "Please enter both email and password.", variant: "destructive" });
+        return;
+    }
+
+    setIsLoading('email');
+    try {
+        if (isLoginMode) {
+            // Login existing user
+            await signInWithEmailAndPassword(auth, email, password);
+            toast({ title: "Login Successful", description: "Welcome back!" });
+        } else {
+            // Sign up new user
+            await createUserWithEmailAndPassword(auth, email, password);
+            toast({ title: "Sign Up Successful", description: "Welcome to Cognos!" });
+        }
+        router.push('/modules');
+    } catch (error: any) {
+        console.error("Email auth error:", error);
+        toast({
+            title: isLoginMode ? "Login Failed" : "Sign Up Failed",
+            description: error.code?.replace('auth/', '').replace(/-/g, ' ') || "An unknown error occurred.",
+            variant: "destructive",
+        });
+    } finally {
+        setIsLoading(null);
     }
   };
 
@@ -121,7 +141,7 @@ export default function LoginForm() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleEmailAuth} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -148,7 +168,7 @@ export default function LoginForm() {
                 disabled={!!isLoading}
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading}>
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading || !auth}>
               {isLoading === 'email' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Mail className="mr-2 h-5 w-5" />}
               {isLoginMode ? 'Login with Email' : 'Sign Up with Email'}
             </Button>
