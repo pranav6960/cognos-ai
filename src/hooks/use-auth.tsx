@@ -80,15 +80,21 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!loading && !user && pathname !== '/') {
-      router.push('/');
-    }
-    
+    // If authentication is done loading and we have a user,
+    // but they are on the login page, redirect them to the main app.
     if (!loading && user && pathname === '/') {
       router.push('/modules');
     }
+    
+    // If authentication is done loading, we don't have a user,
+    // and they are NOT on the login page, redirect them there.
+    if (!loading && !user && pathname !== '/') {
+      router.push('/');
+    }
   }, [user, loading, router, pathname]);
 
+  // While loading, show a skeleton UI. This is important to prevent
+  // rendering the login page briefly before redirecting.
   if (loading) {
      return (
         <div className="flex min-h-screen items-center justify-center">
@@ -106,12 +112,17 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  // If we are on the login page OR we have a user, render the children.
-  // Otherwise, the effect will handle the redirect.
+  // If we are on a page that requires auth but we are not logged in, we return null
+  // while the redirect effect above is running.
+  if (!user && pathname !== '/') {
+    return null;
+  }
+  
+  // If we are logged in OR we are on the public login page, render the children.
   if (user || pathname === '/') {
     return <>{children}</>;
   }
   
-  // Return null or a loader while redirecting
+  // Default case, should not be hit often.
   return null;
 };
