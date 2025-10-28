@@ -1,5 +1,8 @@
 # Cognos - Your Mind Companion
 
+*   **Engineered a full-stack, server-rendered application using Next.js, React, and TypeScript**, leveraging the App Router for optimized performance and a modular component structure with ShadCN UI and Tailwind CSS. The backend is powered by Firebase (Firestore and Auth), with data mutations handled securely through Next.js Server Actions, resulting in a responsive user experience featuring a live leaderboard with real-time data synchronization.
+*   **Integrated multiple generative AI features using Google's Genkit framework**, including an empathetic AI chat companion with conversational memory and a text-to-image generator. This involved designing and implementing custom Genkit flows with detailed prompt engineering and Zod-based schemas for structured I/O, demonstrating the ability to build and connect complex, AI-driven functionalities within a modern web application.
+
 Cognos is a web-based application designed to provide a holistic approach to mental well-being by combining cognitive training exercises with stress-relief activities. It offers a unified platform where users can engage their minds with games like Sudoku and Chess Puzzles, and find tranquility through features like guided breathing, poem reading, and AI-powered wellness tools.
 
 The project is built on a modern, scalable tech stack to deliver a seamless and interactive user experience.
