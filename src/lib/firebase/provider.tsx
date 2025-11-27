@@ -57,7 +57,7 @@ const FirebaseAndAuthContext = createContext<FirebaseAndAuthContextType>({
 
 // --- Combined Provider ---
 export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
-  const [firebaseApp, setFirebaseApp] = useState<FirebaseApp | null>(null);
+  const [app, setApp] = useState<FirebaseApp | null>(null);
   const [auth, setAuth] = useState<Auth | null>(null);
   const [firestore, setFirestore] = useState<Firestore | null>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -66,20 +66,20 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
   // 1. Initialize Firebase App
   useEffect(() => {
     if (typeof window !== 'undefined' && firebaseConfig.apiKey) {
-      const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-      const authInstance = getAuth(app);
-      const firestoreInstance = getFirestore(app);
+      const firebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+      const authInstance = getAuth(firebaseApp);
+      const firestoreInstance = getFirestore(firebaseApp);
       
-      setFirebaseApp(app);
+      setApp(firebaseApp);
       setAuth(authInstance);
       setFirestore(firestoreInstance);
     }
   }, []);
 
-  // 2. Listen for Auth State Changes (depends on auth instance)
+  // 2. Listen for Auth State Changes (depends on auth and firestore instances)
   useEffect(() => {
+    // Only proceed if auth and firestore services are initialized
     if (!auth || !firestore) {
-      // If services are not ready, we are still loading.
       setLoading(true);
       return;
     }
@@ -102,14 +102,14 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
   }, [auth, firestore]);
 
   const contextValue = {
-    app: firebaseApp,
+    app,
     auth,
     firestore,
     user,
     loading,
   };
-
-  // Render children only when firebase is fully initialized and auth state is determined
+  
+  // Conditionally render loading state or children
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
