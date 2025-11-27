@@ -1,21 +1,13 @@
 // src/app/api/auth/session/route.ts
+'use server';
+
 import { auth } from '@/lib/firebase/server';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
-// This file is kept for potential future use with server-side rendering strategies,
-// but is currently not actively used in the main client-side authentication flow.
+const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
 
-// POST request to create a session
-export async function POST(request: Request) {
-  const { idToken } = await request.json();
-
-  if (!idToken) {
-    return NextResponse.json({ error: 'ID token is required.' }, { status: 400 });
-  }
-
-  const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
-
+export async function createSession(idToken: string) {
   try {
     const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn });
     cookies().set('session', sessionCookie, {
@@ -24,15 +16,38 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === 'production',
       path: '/',
     });
-    return NextResponse.json({ status: 'success' });
+    return { status: 'success' };
   } catch (error) {
     console.error('Error creating session cookie:', error);
-    return NextResponse.json({ error: 'Failed to create session.' }, { status: 401 });
+    return { error: 'Failed to create session.' };
   }
+}
+
+export async function deleteSession() {
+  cookies().delete('session');
+  return { status: 'success' };
+}
+
+
+// POST request to create a session - can be used as a standalone route if needed
+export async function POST(request: Request) {
+  const { idToken } = await request.json();
+
+  if (!idToken) {
+    return NextResponse.json({ error: 'ID token is required.' }, { status: 400 });
+  }
+  
+  const result = await createSession(idToken);
+
+  if (result.error) {
+     return NextResponse.json({ error: result.error }, { status: 401 });
+  }
+
+  return NextResponse.json({ status: 'success' });
 }
 
 // DELETE request to clear the session
 export async function DELETE() {
-  cookies().delete('session');
+  await deleteSession();
   return NextResponse.json({ status: 'success' });
 }

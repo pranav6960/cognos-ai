@@ -8,6 +8,7 @@ import { useAuth as useFirebaseAuth, useFirestore } from '@/lib/firebase/provide
 import { Skeleton } from '@/components/ui/skeleton';
 import { setDoc, doc, getDoc } from 'firebase/firestore';
 import type { AppUser } from '@/lib/types';
+import { createSession, deleteSession } from '@/app/api/auth/session/route';
 
 
 interface AuthContextType {
@@ -59,6 +60,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Create user document in Firestore on first login
       if (newUser && firestore) {
         await createUserInFirestore(newUser, firestore);
+        const idToken = await newUser.getIdToken();
+        await createSession(idToken); // Create session on the server
+      } else {
+        // User logged out
+        await deleteSession();
       }
     });
 
@@ -81,7 +87,7 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (loading) return; // Wait until authentication status is resolved
+    if (loading && pathname !== '/') return; // Wait until authentication status is resolved, except for login page
 
     // If authentication is done loading and we have a user,
     // but they are on the login page, redirect them to the main app.
