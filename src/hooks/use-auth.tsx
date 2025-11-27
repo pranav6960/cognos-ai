@@ -1,108 +1,31 @@
 // src/hooks/use-auth.tsx
 "use client";
 
-import React, { useState, useEffect, useContext, createContext, ReactNode } from 'react';
+import React, { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { User, onIdTokenChanged } from 'firebase/auth';
-import { useAuth as useFirebaseAuth, useFirestore } from '@/lib/firebase/provider'; // Use the new provider hooks
+import { useAuth as useFirebaseAndAuth } from '@/lib/firebase/provider'; // Import the consolidated hook
 import { Skeleton } from '@/components/ui/skeleton';
-import { setDoc, doc, getDoc } from 'firebase/firestore';
-import type { AppUser } from '@/lib/types';
-import { createSession, deleteSession } from '@/app/api/auth/session/route';
 
+// Re-export the main hook for convenience if other files already use it
+export const useAuth = useFirebaseAndAuth;
 
-interface AuthContextType {
-  user: User | null;
-  loading: boolean;
-}
-
-const AuthContext = createContext<AuthContextType>({
-  user: null,
-  loading: true,
-});
-
-async function createUserInFirestore(user: User, firestore: any) {
-    if (!firestore) return; // Guard against uninitialized firestore
-    const userRef = doc(firestore, 'users', user.uid);
-    
-    // Check if the user document already exists before creating it
-    const docSnap = await getDoc(userRef);
-    if (!docSnap.exists()) {
-        const userPayload: AppUser = {
-            uid: user.uid,
-            email: user.email,
-            displayName: user.displayName,
-            avatarUrl: user.photoURL,
-            score: 0, // Initial score
-        };
-        // Use setDoc to create the user document only if it doesn't exist
-        await setDoc(userRef, userPayload);
-    }
-}
-
-
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const auth = useFirebaseAuth(); // Get auth from the provider
-  const firestore = useFirestore(); // Get firestore from the provider
-
-  useEffect(() => {
-    if (!auth) {
-        // If auth is not ready, we are still in a loading state.
-        setLoading(true);
-        return;
-    }
-    const unsubscribe = onIdTokenChanged(auth, async (newUser) => {
-      setUser(newUser);
-      setLoading(false);
-      
-      // Create user document in Firestore on first login
-      if (newUser && firestore) {
-        await createUserInFirestore(newUser, firestore);
-        const idToken = await newUser.getIdToken();
-        await createSession(idToken); // Create session on the server
-      } else {
-        // User logged out
-        await deleteSession();
-      }
-    });
-
-    return () => unsubscribe();
-  }, [auth, firestore]);
-
-
-  return (
-    <AuthContext.Provider value={{ user, loading }}>
-      {children}
-    </AuthContext.Provider>
-  );
-};
-
-export const useAuth = () => useContext(AuthContext);
-
-export const AuthGate = ({ children }: { children: ReactNode }) => {
+export const AuthGate = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (loading && pathname !== '/') return; // Wait until authentication status is resolved, except for login page
+    if (loading && pathname !== '/') return;
 
-    // If authentication is done loading and we have a user,
-    // but they are on the login page, redirect them to the main app.
     if (user && pathname === '/') {
       router.push('/modules');
     }
     
-    // If authentication is done loading, we don't have a user,
-    // and they are NOT on the login page, redirect them there.
     if (!user && pathname !== '/') {
       router.push('/');
     }
   }, [user, loading, router, pathname]);
 
-  // While loading authentication, show a skeleton UI, but not for the login page.
   if (loading && pathname !== '/') {
      return (
         <div className="flex min-h-screen items-center justify-center">
@@ -120,17 +43,13 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  // If we are on a page that requires auth but we are not logged in (and not loading), we return null
-  // while the redirect effect above is running.
   if (!user && pathname !== '/') {
     return null;
   }
   
-  // If we are logged in OR we are on the public login page, render the children.
   if (user || pathname === '/') {
     return <>{children}</>;
   }
   
-  // Default case, should not be hit often.
   return null;
 };

@@ -3,7 +3,7 @@ import {Geist, Geist_Mono} from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import PageTransition from '@/components/layout/PageTransition';
-import { AuthProvider, AuthGate } from '@/hooks/use-auth';
+import { AuthGate } from '@/hooks/use-auth';
 import { FirebaseProvider } from '@/lib/firebase/provider'; // Import the new provider
 
 const geistSans = Geist({
@@ -29,14 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <FirebaseProvider> {/* Add the FirebaseProvider at the root */}
-          <AuthProvider>
-            <AuthGate>
-              <PageTransition>
-                {children}
-              </PageTransition>
-            </AuthGate>
-          </AuthProvider>
+        <FirebaseProvider> {/* The single provider for both Firebase and Auth */}
+          <AuthGate>
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </AuthGate>
         </FirebaseProvider>
         <Toaster />
       </body>

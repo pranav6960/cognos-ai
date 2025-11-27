@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
+import { useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

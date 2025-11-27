@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, LogOut, Zap } from "lucide-react";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useAuth as useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
+import { useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
 import { signOut } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import { useIsClient } from "@/hooks/use-is-client";
