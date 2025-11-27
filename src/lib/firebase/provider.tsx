@@ -120,7 +120,6 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
     loading,
   };
   
-  // Conditionally render loading state or children
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
