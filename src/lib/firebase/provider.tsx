@@ -3,8 +3,8 @@
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
-import { getAuth, onIdTokenChanged, type Auth, type User } from "firebase/auth";
-import { getFirestore, type Firestore, doc, getDoc, setDoc } from "firebase/firestore";
+import { getAuth, onIdTokenChanged, type Auth, type User, connectAuthEmulator } from "firebase/auth";
+import { getFirestore, type Firestore, doc, getDoc, setDoc, connectFirestoreEmulator } from "firebase/firestore";
 import { Skeleton } from '@/components/ui/skeleton';
 import type { AppUser } from '@/lib/types';
 import { createSession, deleteSession } from '@/app/api/auth/session/route';
@@ -63,13 +63,24 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // 1. Initialize Firebase App
+  // 1. Initialize Firebase App and Connect to Emulators in Dev
   useEffect(() => {
     if (typeof window !== 'undefined' && firebaseConfig.apiKey) {
       const firebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
       const authInstance = getAuth(firebaseApp);
       const firestoreInstance = getFirestore(firebaseApp);
       
+      // Connect to emulators in development
+      if (process.env.NODE_ENV === 'development') {
+        try {
+            connectAuthEmulator(authInstance, 'http://127.0.0.1:9099', { disableWarnings: true });
+            connectFirestoreEmulator(firestoreInstance, '127.0.0.1', 8080);
+            console.log("Successfully connected to Firebase emulators.");
+        } catch (error) {
+            console.error("Error connecting to Firebase emulators:", error);
+        }
+      }
+
       setApp(firebaseApp);
       setAuth(authInstance);
       setFirestore(firestoreInstance);
@@ -117,7 +128,7 @@ export const FirebaseProvider = ({ children }: { children: ReactNode }) => {
           <Skeleton className="h-12 w-12 rounded-full" />
           <Skeleton className="h-6 w-[250px]" />
           <Skeleton className="h-4 w-[200px]" />
-          <div className="pt-6 w-full space-y-4">
+          <div className="pt-6 w-full max-w-md space-y-4">
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-12 w-full" />
