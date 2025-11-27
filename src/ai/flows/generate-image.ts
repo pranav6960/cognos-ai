@@ -37,13 +37,14 @@ const generateImageFlow = ai.defineFlow(
   },
   async input => {
     const {media} = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-exp',
+      model: 'googleai/imagen-4.0-fast-generate-001',
       prompt: input.prompt,
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-      },
     });
 
-    return {imageDataUri: media.url!};
+    if (!media.url) {
+      throw new Error('Image generation failed to return a valid image.');
+    }
+
+    return {imageDataUri: media.url};
   }
 );
