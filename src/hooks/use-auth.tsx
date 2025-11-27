@@ -41,22 +41,6 @@ async function createUserInFirestore(user: User, firestore: any) {
 
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  // --- START: BYPASS LOGIN IMPLEMENTATION ---
-  const bypassUser = {
-    uid: 'bypass-user-id',
-    email: 'dev@cognos.app',
-    displayName: 'Dev User',
-    photoURL: 'https://placehold.co/100x100.png',
-  } as User;
-
-  const [user, setUser] = useState<User | null>(bypassUser);
-  const [loading, setLoading] = useState(false);
-
-  // The original authentication logic is commented out below.
-  // To re-enable real authentication, remove the bypass implementation
-  // above and uncomment the block below.
-
-  /*
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const auth = useFirebaseAuth(); // Get auth from the provider
@@ -80,8 +64,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => unsubscribe();
   }, [auth, firestore]);
-  */
-  // --- END: BYPASS LOGIN IMPLEMENTATION ---
 
 
   return (
@@ -99,15 +81,17 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (loading) return; // Wait until authentication status is resolved
+
     // If authentication is done loading and we have a user,
     // but they are on the login page, redirect them to the main app.
-    if (!loading && user && pathname === '/') {
+    if (user && pathname === '/') {
       router.push('/modules');
     }
     
     // If authentication is done loading, we don't have a user,
     // and they are NOT on the login page, redirect them there.
-    if (!loading && !user && pathname !== '/') {
+    if (!user && pathname !== '/') {
       router.push('/');
     }
   }, [user, loading, router, pathname]);
