@@ -96,7 +96,7 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     }
   }, [user, loading, router, pathname]);
 
-  // While loading authentication, show a skeleton UI.
+  // While loading authentication, show a skeleton UI, but not for the login page.
   if (loading && pathname !== '/') {
      return (
         <div className="flex min-h-screen items-center justify-center">
@@ -114,7 +114,7 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  // If we are on a page that requires auth but we are not logged in, we return null
+  // If we are on a page that requires auth but we are not logged in (and not loading), we return null
   // while the redirect effect above is running.
   if (!user && pathname !== '/') {
     return null;
