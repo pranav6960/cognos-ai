@@ -237,25 +237,41 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     id: 'track1',
     title: 'Peaceful Morning',
     artist: 'Ambient Harmony',
-    audioSrc: '/audio/peaceful-morning.mp3',
-    coverImage: 'https://placehold.co/300x300.png?text=Peaceful+Morning',
+    audioSrc: '/audio/track1.mp3',
+    coverImage: 'https://placehold.co/400x400/a7c5eb/FFFFFF/png?text=Track+1',
     iconHint: 'sunrise gentle music'
   },
   {
     id: 'track2',
     title: 'Forest Stream',
-    artist: 'Nature Sounds Collective',
-    audioSrc: '/audio/forest-stream.mp3',
-    coverImage: 'https://placehold.co/300x300.png?text=Forest+Stream',
+    artist: 'Nature Sounds',
+    audioSrc: '/audio/track2.mp3',
+    coverImage: 'https://placehold.co/400x400/8fbc8f/FFFFFF/png?text=Track+2',
     iconHint: 'forest stream nature'
   },
   {
     id: 'track3',
     title: 'Starlight Meditation',
     artist: 'Cosmic Serenity',
-    audioSrc: '/audio/starlight-meditation.mp3',
-    coverImage: 'https://placehold.co/300x300.png?text=Starlight+Meditation',
+    audioSrc: '/audio/track3.mp3',
+    coverImage: 'https://placehold.co/400x400/483d8b/FFFFFF/png?text=Track+3',
     iconHint: 'stars galaxy meditation'
+  },
+  {
+    id: 'track4',
+    title: 'Ocean Waves',
+    artist: 'Coastal Calm',
+    audioSrc: '/audio/track4.mp3',
+    coverImage: 'https://placehold.co/400x400/00ced1/FFFFFF/png?text=Track+4',
+    iconHint: 'ocean waves beach'
+  },
+  {
+    id: 'track5',
+    title: 'Cozy Evening',
+    artist: 'Fireside Moods',
+    audioSrc: '/audio/track5.mp3',
+    coverImage: 'https://placehold.co/400x400/d2691e/FFFFFF/png?text=Track+5',
+    iconHint: 'fireplace cozy warm'
   },
 ];
 
