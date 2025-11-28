@@ -30,19 +30,12 @@ export default function SoothingMusicPage() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // When the track changes, load the new source
-    if (audio.src !== window.location.origin + currentTrack.audioSrc) {
-        audio.load();
-    }
-
     if (isPlaying) {
-      // Wait for the audio to be ready to play before calling play()
       audio.play().catch(e => console.error("Audio play failed:", e));
     } else {
       audio.pause();
     }
-  }, [isPlaying, currentTrackIndex, currentTrack.audioSrc]);
-
+  }, [isPlaying]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -54,6 +47,13 @@ export default function SoothingMusicPage() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    
+    // When track changes, update src, load, and play if it was playing.
+    audio.src = currentTrack.audioSrc;
+    audio.load();
+    if (isPlaying) {
+        audio.play().catch(e => console.error("Audio play failed on track change:", e));
+    }
 
     const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
     const handleLoadedMetadata = () => setDuration(audio.duration);
@@ -78,12 +78,12 @@ export default function SoothingMusicPage() {
 
   const handleNextTrack = () => {
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MUSIC_TRACKS.length);
-    setIsPlaying(true);
+    // Don't set isPlaying here, the effect will handle it.
   };
 
   const handlePrevTrack = () => {
     setCurrentTrackIndex((prevIndex) => (prevIndex - 1 + MUSIC_TRACKS.length) % MUSIC_TRACKS.length);
-     setIsPlaying(true);
+     // Don't set isPlaying here, the effect will handle it.
   };
 
   const handleVolumeChange = (value: number[]) => {
