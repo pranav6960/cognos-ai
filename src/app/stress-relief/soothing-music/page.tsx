@@ -78,12 +78,10 @@ export default function SoothingMusicPage() {
 
   const handleNextTrack = () => {
     setCurrentTrackIndex((prevIndex) => (prevIndex + 1) % MUSIC_TRACKS.length);
-    // Don't set isPlaying here, the effect will handle it.
   };
 
   const handlePrevTrack = () => {
     setCurrentTrackIndex((prevIndex) => (prevIndex - 1 + MUSIC_TRACKS.length) % MUSIC_TRACKS.length);
-     // Don't set isPlaying here, the effect will handle it.
   };
 
   const handleVolumeChange = (value: number[]) => {
