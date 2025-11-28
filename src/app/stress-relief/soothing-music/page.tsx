@@ -1,3 +1,4 @@
+
 // src/app/stress-relief/soothing-music/page.tsx
 "use client";
 
@@ -145,7 +146,7 @@ export default function SoothingMusicPage() {
                 alt={currentTrack.title}
                 layout="fill"
                 objectFit="cover"
-                data-ai-hint={!currentTrack.coverImage ? currentTrack.iconHint : undefined}
+                data-ai-hint={currentTrack.iconHint}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             </motion.div>
@@ -210,3 +211,5 @@ export default function SoothingMusicPage() {
     </AppLayout>
   );
 }
+
+    

@@ -238,40 +238,40 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     title: 'The Flute of Sri Krishna',
     artist: 'Karthikeya 2',
     audioSrc: '/audio/track1.mp3',
-    coverImage: 'https://placehold.co/400x400/a7c5eb/FFFFFF/png?text=Track+1',
-    iconHint: 'flute krishna divine'
+    coverImage: 'https://picsum.photos/seed/1/400/400',
+    iconHint: 'flute krishna'
   },
   {
     id: 'track2',
     title: 'Experience',
     artist: 'Ludovico Einaudi',
     audioSrc: '/audio/track2.mp3',
-    coverImage: 'https://placehold.co/400x400/8fbc8f/FFFFFF/png?text=Track+2',
-    iconHint: 'piano orchestral emotional'
+    coverImage: 'https://picsum.photos/seed/2/400/400',
+    iconHint: 'piano orchestral'
   },
   {
     id: 'track3',
     title: 'Ilayaraja - Instrumental',
     artist: 'Instrumental Collection',
     audioSrc: '/audio/track3.mp3',
-    coverImage: 'https://placehold.co/400x400/483d8b/FFFFFF/png?text=Track+3',
-    iconHint: 'indian instrumental retro'
+    coverImage: 'https://picsum.photos/seed/3/400/400',
+    iconHint: 'retro instrumental'
   },
   {
     id: 'track4',
     title: 'Photograph - Violin Cover',
     artist: 'Ed Sheeran',
     audioSrc: '/audio/track4.mp3',
-    coverImage: 'https://placehold.co/400x400/00ced1/FFFFFF/png?text=Track+4',
-    iconHint: 'violin romantic cover'
+    coverImage: 'https://picsum.photos/seed/4/400/400',
+    iconHint: 'violin romantic'
   },
   {
     id: 'track5',
     title: 'Nijanga Nenena',
     artist: 'Kotha Bangaru Lokam',
     audioSrc: '/audio/track5.mp3',
-    coverImage: 'https://placehold.co/400x400/d2691e/FFFFFF/png?text=Track+5',
-    iconHint: 'telugu melody love'
+    coverImage: 'https://picsum.photos/seed/5/400/400',
+    iconHint: 'love melody'
   },
 ];
 
@@ -507,7 +507,7 @@ const wordSearchGridNature: string[][] = [
     ['A', 'R', 'X', 'E', 'O', 'C', 'I', 'Y', 'I', 'N'],
     ['I', 'L', 'S', 'A', 'W', 'I', 'E', 'O', 'E', 'X'],
     ['N', 'G', 'E', 'S', 'E', 'R', 'T', 'N', 'R', 'V'],
-    ['X', 'L', 'A', 'C', 'I', 'E', 'R', 'O', 'X', 'O'],
+    ['X', 'L', 'A', 'C', 'I', 'E', 'R', 'O', 'X', 'V'],
     ['M', 'E', 'A', 'D', 'O', 'W', 'X', 'P', 'X', 'O']
 ];
 const natureWords: WordInPuzzle[] = [
@@ -962,3 +962,5 @@ export const YOGA_EXERCISES: YogaExercise[] = [
     repetition: 'Repeat 10 rounds. Adjust to 6 or 8 count when more advanced.',
   },
 ];
+
+    
