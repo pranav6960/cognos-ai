@@ -235,43 +235,43 @@ export const POEMS: Poem[] = [
 export const MUSIC_TRACKS: MusicTrack[] = [
   {
     id: 'track1',
-    title: 'Peaceful Morning',
-    artist: 'Ambient Harmony',
+    title: 'The Flute of Sri Krishna',
+    artist: 'Karthikeya 2',
     audioSrc: '/audio/track1.mp3',
     coverImage: 'https://placehold.co/400x400/a7c5eb/FFFFFF/png?text=Track+1',
-    iconHint: 'sunrise gentle music'
+    iconHint: 'flute krishna divine'
   },
   {
     id: 'track2',
-    title: 'Forest Stream',
-    artist: 'Nature Sounds',
+    title: 'Experience',
+    artist: 'Ludovico Einaudi',
     audioSrc: '/audio/track2.mp3',
     coverImage: 'https://placehold.co/400x400/8fbc8f/FFFFFF/png?text=Track+2',
-    iconHint: 'forest stream nature'
+    iconHint: 'piano orchestral emotional'
   },
   {
     id: 'track3',
-    title: 'Starlight Meditation',
-    artist: 'Cosmic Serenity',
+    title: 'Ilayaraja - Instrumental',
+    artist: 'Instrumental Collection',
     audioSrc: '/audio/track3.mp3',
     coverImage: 'https://placehold.co/400x400/483d8b/FFFFFF/png?text=Track+3',
-    iconHint: 'stars galaxy meditation'
+    iconHint: 'indian instrumental retro'
   },
   {
     id: 'track4',
-    title: 'Ocean Waves',
-    artist: 'Coastal Calm',
+    title: 'Photograph - Violin Cover',
+    artist: 'Ed Sheeran',
     audioSrc: '/audio/track4.mp3',
     coverImage: 'https://placehold.co/400x400/00ced1/FFFFFF/png?text=Track+4',
-    iconHint: 'ocean waves beach'
+    iconHint: 'violin romantic cover'
   },
   {
     id: 'track5',
-    title: 'Cozy Evening',
-    artist: 'Fireside Moods',
+    title: 'Nijanga Nenena',
+    artist: 'Kotha Bangaru Lokam',
     audioSrc: '/audio/track5.mp3',
     coverImage: 'https://placehold.co/400x400/d2691e/FFFFFF/png?text=Track+5',
-    iconHint: 'fireplace cozy warm'
+    iconHint: 'telugu melody love'
   },
 ];
 
@@ -554,8 +554,8 @@ const wordSearchGridSpace: string[][] = [
     ['G', 'A', 'L', 'A', 'X', 'Y', 'P', 'R', 'A', 'A'],
     ['R', 'X', 'X', 'X', 'X', 'X', 'L', 'O', 'S', 'S'],
     ['A', 'C', 'O', 'M', 'E', 'T', 'A', 'C', 'T', 'T'],
-    ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'E'],
-    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'R'],
+    ['V', 'P', 'L', 'X', 'B', 'X', 'N', 'K', 'E', 'R'],
+    ['I', 'L', 'A', 'N', 'E', 'T', 'O', 'R', 'R', 'E'],
     ['T', 'A', 'N', 'X', 'U', 'X', 'B', 'X', 'O', 'O'],
     ['Y', 'N', 'E', 'B', 'U', 'L', 'A', 'T', 'I', 'I'],
     ['X', 'E', 'T', 'X', 'X', 'U', 'X', 'C', 'D', 'D'],
