@@ -5,40 +5,28 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, LogOut, Zap } from "lucide-react";
+import { Menu, LogOut, Zap, Award } from "lucide-react";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
-import { signOut } from "firebase/auth";
+import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { useIsClient } from "@/hooks/use-is-client";
 
 export default function Header() {
   const router = useRouter();
-  const auth = useFirebaseAuth(); // Get auth from the provider
+  const { logout, user, score } = useAuth(); // Use the provider's auth hook
   const isMobile = useIsMobile();
   const isClient = useIsClient();
   const { toast } = useToast();
 
-  const handleLogout = async () => {
-    if (!auth) return;
-    try {
-      await signOut(auth);
-      // The AuthGate will handle redirecting to the login page
-      toast({
-        title: "Logged Out",
-        description: "You have been successfully logged out.",
-      });
-      // Explicitly redirect to clear state and ensure user lands on login page.
-      router.push("/");
-    } catch (error: any) {
-      console.error("Error signing out:", error);
-      toast({
-        title: "Logout Failed",
-        description: error.message || "An error occurred during logout.",
-        variant: "destructive",
-      });
-    }
+  const handleLogout = () => {
+    logout();
+    toast({
+      title: "Logged Out",
+      description: "You have been successfully logged out.",
+    });
+    // AuthGate will handle redirecting to the login page
+    router.push("/");
   };
 
   const NavLinks = ({ inSheet = false }: { inSheet?: boolean }) => (
@@ -79,23 +67,39 @@ export default function Header() {
         
         {isClient && (
           isMobile ? (
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="icon">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px] p-6">
-                <nav className="flex flex-col gap-4 mt-8">
-                  <NavLinks inSheet={true} />
-                </nav>
-              </SheetContent>
-            </Sheet>
+            <div className="flex items-center gap-2">
+              {user && (
+                <div className="flex items-center gap-2 text-sm font-semibold bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1">
+                  <Award className="h-4 w-4" />
+                  <span>{score}</span>
+                </div>
+              )}
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px] sm:w-[400px] p-6">
+                  <nav className="flex flex-col gap-4 mt-8">
+                    <NavLinks inSheet={true} />
+                  </nav>
+                </SheetContent>
+              </Sheet>
+            </div>
           ) : (
-            <nav className="flex items-center gap-2">
-              <NavLinks />
-            </nav>
+            <div className="flex items-center gap-4">
+              {user && (
+                <div className="flex items-center gap-2 text-sm font-semibold bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1">
+                  <Award className="h-4 w-4" />
+                  <span>{score}</span>
+                </div>
+              )}
+              <nav className="flex items-center gap-2">
+                <NavLinks />
+              </nav>
+            </div>
           )
         )}
       </div>

@@ -13,8 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { MIND_GAMES, CRACK_THE_PIN_PUZZLES } from '@/lib/constants';
 import type { CrackThePinPuzzle } from '@/lib/types';
 import { ArrowLeft, KeyRound, Lightbulb, RefreshCw, CheckCircle, XCircle, ListChecks, Info, RotateCcw } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { updateUserScore } from '@/lib/firebase/actions';
+import { useAuth } from '@/hooks/use-auth';
 
 type GameStatus = 'playing' | 'won' | 'lost';
 interface FeedbackEntry {
@@ -31,6 +30,7 @@ export default function CrackThePinPage() {
   const [attemptsLeft, setAttemptsLeft] = useState(currentPuzzle.maxAttempts);
   const [feedbackHistory, setFeedbackHistory] = useState<FeedbackEntry[]>([]);
   const [gameStatus, setGameStatus] = useState<GameStatus>('playing');
+  const { addScore } = useAuth();
 
   const gameInfo = MIND_GAMES.find(g => g.id === 'crack-the-pin');
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -71,7 +71,7 @@ export default function CrackThePinPage() {
     }
   };
 
-  const handleSubmitGuess = async () => {
+  const handleSubmitGuess = () => {
     if (gameStatus !== 'playing') return;
 
     const guessedPin = guess.join('');
@@ -110,12 +110,8 @@ export default function CrackThePinPage() {
 
     if (bulls === 4) {
       setGameStatus('won');
-      const result = await updateUserScore();
-      if (result.success) {
-        toast({ title: "Congratulations!", description: "You cracked the PIN! (+10 points)", variant: "default", duration: 5000 });
-      } else {
-        toast({ title: "Score Error", description: result.error, variant: "destructive" });
-      }
+      addScore(10);
+      toast({ title: "Congratulations!", description: "You cracked the PIN! (+10 points)", variant: "default", duration: 5000 });
     } else if (attemptsLeft - 1 === 0) {
       setGameStatus('lost');
       toast({ title: "Game Over", description: `You ran out of attempts. The PIN was ${currentPuzzle.pin}.`, variant: "destructive", duration: 5000 });

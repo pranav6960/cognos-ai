@@ -3,8 +3,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { useFirebaseAuth } from "@/lib/firebase/provider"; // Use the provider's auth hook
+// import { GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { useAuth } from "@/hooks/use-auth"; // Use the provider's auth hook
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,80 +16,27 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function LoginForm() {
   const router = useRouter();
-  const auth = useFirebaseAuth(); // Get auth from the provider
+  const { login } = useAuth(); // Get login function from the bypass-ready provider
   const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("dev@cognos.app");
+  const [password, setPassword] = useState("password");
   const [isLoading, setIsLoading] = useState<null | 'google' | 'facebook' | 'email'>(null);
   const [isLoginMode, setIsLoginMode] = useState(true);
 
-  const handleOAuthLogin = async (providerName: 'google' | 'facebook') => {
-    if (!auth) {
-        toast({ title: "Authentication service is not ready.", description: "Please wait a moment and try again.", variant: "destructive" });
-        return;
-    }
-    setIsLoading(providerName);
-    const provider = providerName === 'google' 
-      ? new GoogleAuthProvider() 
-      : new FacebookAuthProvider();
-
-    try {
-      await signInWithPopup(auth, provider);
-      // The AuthGate will handle the redirect, so we don't need an explicit router.push here.
-      // This also prevents a race condition on initial login.
-    } catch (error: any) {
-      if (error.code === 'auth/popup-closed-by-user') {
-        toast({
-          title: "Login Canceled",
-          description: "You closed the login window. Please try again when you're ready.",
-          variant: "default",
-        });
-      } else {
-        console.error(`Error with ${providerName} login:`, error);
-        toast({
-          title: "Authentication Failed",
-          description: error.message || `Could not sign in with ${providerName}. Please try again.`,
-          variant: "destructive",
-        });
-      }
-    } finally {
-      setIsLoading(null);
-    }
-  };
-  
-  const handleEmailAuth = async (e: React.FormEvent) => {
+  const handleBypassLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth) {
-        toast({ title: "Authentication service is not ready.", variant: "destructive" });
-        return;
+    if (!email) {
+      toast({ title: "Email Required", description: "Please enter an email to proceed.", variant: "destructive" });
+      return;
     }
-    if (!email || !password) {
-        toast({ title: "Missing Fields", description: "Please enter both email and password.", variant: "destructive" });
-        return;
-    }
-
     setIsLoading('email');
-    try {
-        if (isLoginMode) {
-            // Login existing user
-            await signInWithEmailAndPassword(auth, email, password);
-            toast({ title: "Login Successful", description: "Welcome back!" });
-        } else {
-            // Sign up new user
-            await createUserWithEmailAndPassword(auth, email, password);
-            toast({ title: "Sign Up Successful", description: "Welcome to Cognos!" });
-        }
-        // AuthGate will handle the redirect
-    } catch (error: any) {
-        console.error("Email auth error:", error);
-        toast({
-            title: isLoginMode ? "Login Failed" : "Sign Up Failed",
-            description: error.code?.replace('auth/', '').replace(/-/g, ' ') || "An unknown error occurred.",
-            variant: "destructive",
-        });
-    } finally {
-        setIsLoading(null);
-    }
+    
+    // Bypass logic: log in with a mock user
+    login({ email, displayName: 'Dev User' });
+
+    toast({ title: "Bypass Login Successful", description: "Welcome, Dev User!" });
+    
+    // No need to set loading to null, as AuthGate will redirect
   };
 
   return (
@@ -121,21 +68,21 @@ export default function LoginForm() {
             <Button 
               variant="outline" 
               className="w-full py-6 text-base" 
-              onClick={() => handleOAuthLogin("google")}
               type="button"
-              disabled={!!isLoading || !auth}
+              disabled={true}
+              title="Disabled for demo"
             >
-              {isLoading === 'google' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Chrome className="mr-2 h-5 w-5" />}
+              <Chrome className="mr-2 h-5 w-5" />
               Continue with Google
             </Button>
             <Button 
               variant="outline" 
               className="w-full py-6 text-base" 
-              onClick={() => handleOAuthLogin("facebook")}
               type="button"
-              disabled={!!isLoading || !auth}
+              disabled={true}
+              title="Disabled for demo"
             >
-              {isLoading === 'facebook' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Facebook className="mr-2 h-5 w-5" />}
+              <Facebook className="mr-2 h-5 w-5" />
               Continue with Facebook
             </Button>
           </div>
@@ -149,7 +96,7 @@ export default function LoginForm() {
             </div>
           </div>
 
-          <form onSubmit={handleEmailAuth} className="space-y-4">
+          <form onSubmit={handleBypassLogin} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -176,14 +123,14 @@ export default function LoginForm() {
                 disabled={!!isLoading}
               />
             </div>
-            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading || !auth}>
+            <Button type="submit" className="w-full py-6 text-base font-semibold" disabled={!!isLoading}>
               {isLoading === 'email' ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Mail className="mr-2 h-5 w-5" />}
               {isLoginMode ? 'Login with Email' : 'Sign Up with Email'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex-col text-center text-sm text-muted-foreground">
-          <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2">
+           <Button variant="link" onClick={() => setIsLoginMode(!isLoginMode)} className="mb-2" disabled>
             {isLoginMode ? "Don't have an account? Sign Up" : "Already have an account? Login"}
           </Button>
           <p>

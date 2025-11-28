@@ -14,9 +14,10 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { CODE_MASTER_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { CodeMasterPuzzle, FindErrorPuzzle, FillCodePuzzle, GuessOutputPuzzle } from '@/lib/types';
-import { ArrowLeft, CheckCircle, XCircle, Lightbulb, RefreshCw, Terminal, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, CheckCircle, XCircle, Lightbulb, RefreshCw, Terminal, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { updateUserScore } from '@/lib/firebase/actions';
+import { useAuth } from '@/hooks/use-auth';
+import { Input } from "@/components/ui/input";
 
 export default function CodeMasterPage() {
   const { toast } = useToast();
@@ -29,6 +30,7 @@ export default function CodeMasterPage() {
   const [quizCompleted, setQuizCompleted] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const { addScore } = useAuth();
 
   const gameInfo = MIND_GAMES.find(g => g.id === 'code-master');
 
@@ -36,7 +38,6 @@ export default function CodeMasterPage() {
     // Shuffle puzzles or take them in order
     const shuffledPuzzles = [...CODE_MASTER_PUZZLES].sort(() => Math.random() - 0.5);
     setPuzzles(shuffledPuzzles);
-    setCurrentPuzzle(shuffledPuzzles[0] || null);
     startNewGame(shuffledPuzzles);
   }, []);
 
@@ -61,7 +62,7 @@ export default function CodeMasterPage() {
     setIsCorrect(null);
   };
 
-  const handleAnswerSubmit = async () => {
+  const handleAnswerSubmit = () => {
     if (!currentPuzzle || showFeedback) return;
 
     let correct = false;
@@ -70,8 +71,6 @@ export default function CodeMasterPage() {
     switch (currentPuzzle.puzzleType) {
       case 'findError':
         answerToCheck = userAnswer.trim();
-        // For simplicity, we'll do a case-insensitive partial match for error descriptions.
-        // A more robust system might involve keywords or specific error codes.
         correct = (currentPuzzle as FindErrorPuzzle).correctAnswerDescription.toLowerCase().includes(answerToCheck.toLowerCase()) && answerToCheck !== '';
         break;
       case 'fillCode':
@@ -89,16 +88,12 @@ export default function CodeMasterPage() {
 
     if (correct) {
       setScore(prevScore => prevScore + 1);
-      const result = await updateUserScore();
-      if(result.success){
-        toast({
-            title: "Correct!",
-            description: "Great job! You earned 10 points.",
-            variant: "default",
-        });
-      } else {
-        toast({ title: "Score Error", description: result.error, variant: "destructive" });
-      }
+      addScore(10);
+      toast({
+          title: "Correct!",
+          description: "Great job! You earned 10 points.",
+          variant: "default",
+      });
     } else {
       toast({
         title: "Incorrect",
@@ -297,7 +292,3 @@ export default function CodeMasterPage() {
     </AppLayout>
   );
 }
-
-// Need to import Input component for GuessOutput
-import { Input } from "@/components/ui/input";
-import { ArrowRight } from 'lucide-react'; // Added for Next Puzzle button

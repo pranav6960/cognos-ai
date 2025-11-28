@@ -1,16 +1,15 @@
 // src/app/leaderboard/page.tsx
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import AppLayout from '@/components/layout/AppLayout';
 import PageTitle from '@/components/shared/PageTitle';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle } from "lucide-react";
-import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
-import { useFirestore } from "@/lib/firebase/provider"; // Import the useFirestore hook
-import type { UserScore, AppUser } from '@/lib/types';
+import { Crown, TrendingUp, UserCircle2, Loader2, AlertTriangle, Info } from "lucide-react";
+import type { UserScore } from '@/lib/types';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 
 const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string }) => {
@@ -39,48 +38,17 @@ const TopPlayerCard = ({ player, period }: { player?: UserScore, period: string 
 
 
 export default function LeaderboardPage() {
-  const firestore = useFirestore();
-  const [users, setUsers] = useState<AppUser[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  
+  // Mock data for the demo
+  const mockScores: UserScore[] = [
+      { id: '1', rank: 1, name: 'Dev User', score: 1250, avatarUrl: 'https://placehold.co/100x100.png' },
+      { id: '2', rank: 2, name: 'AI Alex', score: 1100, avatarUrl: 'https://placehold.co/100x100.png' },
+      { id: '3', rank: 3, name: 'Code Master', score: 980, avatarUrl: 'https://placehold.co/100x100.png' },
+      { id: '4', rank: 4, name: 'Zen Zebra', score: 850, avatarUrl: 'https://placehold.co/100x100.png' },
+      { id: '5', rank: 5, name: 'React Ranger', score: 720, avatarUrl: 'https://placehold.co/100x100.png' },
+  ];
 
-  useEffect(() => {
-    if (!firestore) return;
-
-    setIsLoading(true);
-    const usersQuery = query(
-      collection(firestore, "users"),
-      orderBy("score", "desc"),
-      limit(10)
-    );
-
-    const unsubscribe = onSnapshot(usersQuery, (querySnapshot) => {
-      const usersData: AppUser[] = [];
-      querySnapshot.forEach((doc) => {
-        usersData.push({ ...doc.data(), uid: doc.id } as AppUser);
-      });
-      setUsers(usersData);
-      setIsLoading(false);
-    }, (err) => {
-      console.error("Leaderboard snapshot error:", err);
-      setError(err);
-      setIsLoading(false);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
-  }, [firestore]);
-
-  const scores: UserScore[] = useMemo(() => {
-    return users.map((user, index) => ({
-      id: user.uid,
-      rank: index + 1,
-      name: user.displayName || 'Anonymous',
-      avatarUrl: user.avatarUrl || undefined,
-      score: user.score,
-    }));
-  }, [users]);
-
+  const [scores] = useState<UserScore[]>(mockScores);
   const winner = scores.length > 0 ? scores[0] : undefined;
 
   const renderScoreTable = (scoresToRender: UserScore[]) => (
@@ -115,16 +83,6 @@ export default function LeaderboardPage() {
   );
 
   const renderContent = () => {
-    if (isLoading || !firestore) {
-      return <div className="flex justify-center items-center py-10"><Loader2 className="h-8 w-8 animate-spin mr-2" /> Loading Leaderboard...</div>;
-    }
-    if (error) {
-      return <div className="flex justify-center items-center py-10 text-destructive"><AlertTriangle className="h-8 w-8 mr-2" /> Error: {error.message}</div>;
-    }
-    if (!scores || scores.length === 0) {
-      return <div className="text-center py-10 text-muted-foreground">The leaderboard is empty. Play some games to get on the board!</div>;
-    }
-
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="md:col-span-1">
@@ -145,6 +103,13 @@ export default function LeaderboardPage() {
   return (
     <AppLayout>
       <PageTitle>Leaderboard</PageTitle>
+       <Alert className="mb-8 bg-yellow-500/10 border-yellow-500/30 text-yellow-700 dark:text-yellow-400">
+        <Info className="h-5 w-5" />
+        <AlertTitle className="font-semibold">Demo Mode</AlertTitle>
+        <AlertDescription>
+          The leaderboard is currently showing static data. Real-time scoring is disabled for this demo.
+        </AlertDescription>
+      </Alert>
       <p className="mb-8 text-lg text-muted-foreground max-w-2xl">
         See who's topping the charts in Mind Games! Scores are updated in real-time.
       </p>

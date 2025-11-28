@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 
 interface ChessPuzzleDisplayProps {
   puzzle: ChessPuzzle;
-  onSolutionShown: () => Promise<void>;
+  onSolutionShown: () => void;
 }
 
 export default function ChessPuzzleDisplay({ puzzle, onSolutionShown }: ChessPuzzleDisplayProps) {

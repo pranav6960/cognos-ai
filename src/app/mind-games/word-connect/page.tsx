@@ -1,4 +1,3 @@
-
 // src/app/mind-games/word-connect/page.tsx
 "use client";
 
@@ -11,10 +10,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { WORD_SEARCH_PUZZLES, MIND_GAMES } from '@/lib/constants';
-import type { WordSearchPuzzle, WordInPuzzle, CellCoordinate, WordDirection } from '@/lib/types';
-import { ArrowLeft, RefreshCw, Lightbulb, CheckCircle, ListChecks, Palette } from 'lucide-react';
+import type { WordSearchPuzzle, CellCoordinate, WordDirection } from '@/lib/types';
+import { ArrowLeft, RefreshCw, Lightbulb, CheckCircle, ListChecks } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { updateUserScore } from '@/lib/firebase/actions';
+import { useAuth } from '@/hooks/use-auth';
 
 const pathHighlightColors = [
   'bg-yellow-400/70', 'bg-blue-400/70', 'bg-green-400/70', 
@@ -30,6 +29,7 @@ export default function WordConnectPage() {
   const [selectedCells, setSelectedCells] = useState<CellCoordinate[]>([]); // Max 2 cells: start and end
   const [foundWords, setFoundWords] = useState<string[]>([]);
   const [foundWordPaths, setFoundWordPaths] = useState<{ path: CellCoordinate[], color: string }[]>([]);
+  const { addScore } = useAuth();
 
   const gameInfo = MIND_GAMES.find(g => g.id === 'word-connect');
 
@@ -44,41 +44,23 @@ export default function WordConnectPage() {
     resetGameStateForPuzzle(WORD_SEARCH_PUZZLES[currentPuzzleIndex]);
   }, [currentPuzzleIndex, resetGameStateForPuzzle]);
 
-  const getPathCells = (start: CellCoordinate, end: CellCoordinate, direction: WordDirection): CellCoordinate[] => {
+  const getPathCells = (start: CellCoordinate, end: CellCoordinate): CellCoordinate[] => {
     const path: CellCoordinate[] = [];
-    let r = start.row;
-    let c = start.col;
     const dr = Math.sign(end.row - start.row);
     const dc = Math.sign(end.col - start.col);
+    let r = start.row;
+    let c = start.col;
 
     while (true) {
       path.push({ row: r, col: c });
       if (r === end.row && c === end.col) break;
-      
-      // Determine movement based on direction
-      let moved = false;
-      if (direction === 'horizontal' || direction === 'diagonal_down_right' || direction === 'diagonal_up_right' || direction === 'diagonal_down_left' || direction === 'diagonal_up_left') {
-        if (c !== end.col) {
-          c += dc;
-          moved = true;
-        }
-      }
-      if (direction === 'vertical' || direction === 'diagonal_down_right' || direction === 'diagonal_up_right' || direction === 'diagonal_down_left' || direction === 'diagonal_up_left') {
-         if (r !== end.row) {
-          r += dr;
-          moved = true;
-        }
-      }
-
-      // If direction is strictly horizontal or vertical but one dimension is already matched, stop early for that dimension
-      if (direction === 'horizontal' && r !== end.row) break; // Should not happen if word is truly horizontal
-      if (direction === 'vertical' && c !== end.col) break; // Should not happen if word is truly vertical
-      
-       // Safety break for misconfigured words or issues, or if no move was made
-      if (path.length > Math.max(currentPuzzle.grid.length, currentPuzzle.grid[0]?.length || 0) * 2 || !moved) break;
+      r += dr;
+      c += dc;
+      if (path.length > 20) break; // Safety break
     }
     return path;
   };
+  
 
   const handleCellClick = (row: number, col: number) => {
     if (foundWords.length === currentPuzzle.words.length) return; // Game over
@@ -91,7 +73,7 @@ export default function WordConnectPage() {
       // Attempt to find word
       const [startCell, endCell] = newSelectedCells;
       
-      currentPuzzle.words.forEach(async (wordDef) => {
+      currentPuzzle.words.forEach((wordDef) => {
         if (foundWords.includes(wordDef.text)) return;
 
         const potentialMatch = 
@@ -99,22 +81,14 @@ export default function WordConnectPage() {
           (wordDef.start[0] === endCell.row && wordDef.start[1] === endCell.col && wordDef.end[0] === startCell.row && wordDef.end[1] === startCell.col);
 
         if (potentialMatch) {
-          // For reversed selection, use wordDef's start/end for path generation
           const pathStart = {row: wordDef.start[0], col: wordDef.start[1]};
           const pathEnd = {row: wordDef.end[0], col: wordDef.end[1]};
-
-          const wordPath = getPathCells(pathStart, pathEnd, wordDef.direction);
+          const wordPath = getPathCells(pathStart, pathEnd);
           
           let extractedWord = "";
-          for (const cell of wordPath) {
-             if(currentPuzzle.grid[cell.row] && currentPuzzle.grid[cell.row][cell.col]) {
-                extractedWord += currentPuzzle.grid[cell.row][cell.col];
-             } else {
-                // Invalid cell access, likely bad path or grid
-                extractedWord = "INVALID_PATH"; 
-                break;
-             }
-          }
+          wordPath.forEach(cell => {
+              extractedWord += currentPuzzle.grid[cell.row][cell.col];
+          });
           
           if (extractedWord === wordDef.text) {
             setFoundWords(prev => [...prev, wordDef.text]);
@@ -128,24 +102,19 @@ export default function WordConnectPage() {
             });
 
             if (foundWords.length + 1 === currentPuzzle.words.length) {
-                const result = await updateUserScore();
-                if(result.success) {
-                    toast({
-                        title: "Congratulations!",
-                        description: "You found all the words! (+10 points)",
-                        variant: "default",
-                        duration: 5000,
-                    });
-                } else {
-                    toast({ title: "Score Error", description: result.error, variant: "destructive" });
-                }
+                addScore(10);
+                toast({
+                    title: "Congratulations!",
+                    description: "You found all the words! (+10 points)",
+                    variant: "default",
+                    duration: 5000,
+                });
             }
           }
         }
       });
-      // Reset selection after attempt
       setTimeout(() => setSelectedCells([]), 100); 
-    } else { // length is 2, reset and start new selection
+    } else { 
       newSelectedCells.splice(0, 2, { row, col });
     }
     setSelectedCells(newSelectedCells);
@@ -162,7 +131,6 @@ export default function WordConnectPage() {
   const handleNewPuzzle = () => {
     const nextIndex = (currentPuzzleIndex + 1) % WORD_SEARCH_PUZZLES.length;
     setCurrentPuzzleIndex(nextIndex);
-    // useEffect will handle resetting game state
      toast({
         title: "New Puzzle",
         description: `Loading puzzle ${nextIndex + 1} of ${WORD_SEARCH_PUZZLES.length}.`,
@@ -192,7 +160,7 @@ export default function WordConnectPage() {
       </div>
       
       <div className="flex flex-col lg:flex-row gap-8 items-start">
-        <div className="flex-grow w-full lg:max-w-xl"> {/* Adjusted for larger grid potentially */}
+        <div className="flex-grow w-full lg:max-w-xl">
           <PageTitle>{gameInfo.name} - Puzzle {currentPuzzleIndex + 1}</PageTitle>
           <WordSearchDisplay 
             grid={currentPuzzle.grid}
@@ -239,11 +207,6 @@ export default function WordConnectPage() {
                  <p className="text-xs text-muted-foreground pt-2">
                     Click the first and last letter of a word to select it. Words can be horizontal, vertical, or diagonal.
                  </p>
-                 {currentPuzzle.difficulty === 'Custom' && (
-                    <p className="text-xs text-yellow-600 dark:text-yellow-400 pt-1">
-                        Note: This is a placeholder puzzle. You'll need to design the grid and word placements.
-                    </p>
-                 )}
             </div>
           </CardContent>
         </Card>

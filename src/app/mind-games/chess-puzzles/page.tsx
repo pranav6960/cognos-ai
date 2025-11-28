@@ -12,12 +12,13 @@ import { useToast } from '@/hooks/use-toast';
 import { CHESS_PUZZLES, MIND_GAMES } from '@/lib/constants';
 import type { ChessPuzzle } from '@/lib/types';
 import { ArrowLeft, ChevronLeft, ChevronRight, Puzzle as PuzzleIcon, RefreshCw } from 'lucide-react';
-import { updateUserScore } from '@/lib/firebase/actions';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function ChessPuzzlesPage() {
   const { toast } = useToast();
   const [currentPuzzleIndex, setCurrentPuzzleIndex] = useState(0);
   const [currentPuzzle, setCurrentPuzzle] = useState<ChessPuzzle>(CHESS_PUZZLES[currentPuzzleIndex]);
+  const { addScore } = useAuth();
   
   const gameInfo = MIND_GAMES.find(g => g.id === 'chess-puzzles');
 
@@ -41,16 +42,12 @@ export default function ChessPuzzlesPage() {
     });
   };
   
-  const onSolutionShown = async () => {
-    const result = await updateUserScore();
-    if (result.success) {
-      toast({
-        title: "Points Awarded!",
-        description: `You've earned 10 points for attempting the puzzle.`,
-      });
-    } else {
-      toast({ title: "Score Error", description: result.error, variant: "destructive" });
-    }
+  const onSolutionShown = () => {
+    addScore(10);
+    toast({
+      title: "Points Awarded!",
+      description: `You've earned 10 points for attempting the puzzle.`,
+    });
   };
 
   if (!gameInfo) {
