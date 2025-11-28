@@ -37,7 +37,7 @@ const generateImageFlow = ai.defineFlow(
   },
   async input => {
     const {media} = await ai.generate({
-      model: 'googleai/imagen-2-plus-001',
+      model: 'googleai/imagen-3.0-fast-generate-001', // Use a known, supported model
       prompt: input.prompt,
     });
 
