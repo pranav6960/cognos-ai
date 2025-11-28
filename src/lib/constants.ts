@@ -103,7 +103,7 @@ export const STRESS_RELIEF_ACTIVITIES: Activity[] = [
     iconHint: 'chat bubbles support',
     path: '/stress-relief/ai-chat-friend',
     lucideIcon: BotMessageSquare,
-    coverImagePath: 'https://placehold.co/300x200/2107060/FFFFFF/png?text=AI+Chat',
+    coverImagePath: '/images/activity-covers/aimigo.jpg',
   },
 ];
 
