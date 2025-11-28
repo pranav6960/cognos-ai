@@ -30,12 +30,19 @@ export default function SoothingMusicPage() {
     const audio = audioRef.current;
     if (!audio) return;
 
+    // When the track changes, load the new source
+    if (audio.src !== window.location.origin + currentTrack.audioSrc) {
+        audio.load();
+    }
+
     if (isPlaying) {
+      // Wait for the audio to be ready to play before calling play()
       audio.play().catch(e => console.error("Audio play failed:", e));
     } else {
       audio.pause();
     }
-  }, [isPlaying, currentTrackIndex]);
+  }, [isPlaying, currentTrackIndex, currentTrack.audioSrc]);
+
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -61,6 +68,7 @@ export default function SoothingMusicPage() {
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
       audio.removeEventListener('ended', handleEnded);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTrackIndex]);
 
 
@@ -93,6 +101,7 @@ export default function SoothingMusicPage() {
   };
 
   const formatTime = (seconds: number) => {
+    if (isNaN(seconds) || seconds < 0) return "0:00";
     const minutes = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
