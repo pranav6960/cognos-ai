@@ -37,7 +37,7 @@ const generateImageFlow = ai.defineFlow(
   },
   async input => {
     const {media} = await ai.generate({
-      model: 'googleai/imagen-3.0-generate-002', // Use a valid and supported Imagen model for the Gemini API.
+      model: 'googleai/imagen-4.0-fast-generate-001', // Use a valid and supported Imagen model for the Gemini API.
       prompt: input.prompt,
     });
 
