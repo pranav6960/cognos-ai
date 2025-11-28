@@ -238,40 +238,35 @@ export const MUSIC_TRACKS: MusicTrack[] = [
     title: 'The Flute of Sri Krishna',
     artist: 'Karthikeya 2',
     audioSrc: '/audio/track1.mp3',
-    coverImage: 'https://picsum.photos/seed/1/400/400',
-    iconHint: 'flute krishna'
+    coverImage: '/images/music-covers/track1-cover.jpg',
   },
   {
     id: 'track2',
     title: 'Experience',
     artist: 'Ludovico Einaudi',
     audioSrc: '/audio/track2.mp3',
-    coverImage: 'https://picsum.photos/seed/2/400/400',
-    iconHint: 'piano orchestral'
+    coverImage: '/images/music-covers/track2-cover.jpg',
   },
   {
     id: 'track3',
     title: 'Ilayaraja - Instrumental',
     artist: 'Instrumental Collection',
     audioSrc: '/audio/track3.mp3',
-    coverImage: 'https://picsum.photos/seed/3/400/400',
-    iconHint: 'retro instrumental'
+    coverImage: '/images/music-covers/track3-cover.jpg',
   },
   {
     id: 'track4',
     title: 'Photograph - Violin Cover',
     artist: 'Ed Sheeran',
     audioSrc: '/audio/track4.mp3',
-    coverImage: 'https://picsum.photos/seed/4/400/400',
-    iconHint: 'violin romantic'
+    coverImage: '/images/music-covers/track4-cover.jpg',
   },
   {
     id: 'track5',
     title: 'Nijanga Nenena',
     artist: 'Kotha Bangaru Lokam',
     audioSrc: '/audio/track5.mp3',
-    coverImage: 'https://picsum.photos/seed/5/400/400',
-    iconHint: 'love melody'
+    coverImage: '/images/music-covers/track5-cover.jpg',
   },
 ];
 
