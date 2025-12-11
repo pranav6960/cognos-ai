@@ -6,6 +6,34 @@ The platform offers two core modules: "Mind Games," featuring logic-based challe
 
 Built using Next.js, React, and TypeScript with Tailwind CSS and Framer Motion for UI, Cognos ensures a fast, secure, and interactive user experience with Firebase-based OAuth login.
 
+## Getting Started
+
+To run this project locally, follow these steps:
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/cognos.git
+    cd cognos
+    ```
+
+2.  **Install dependencies:**
+    You'll need Node.js v20.x or higher.
+    ```bash
+    npm install
+    ```
+
+3.  **Set up environment variables:**
+    Create a `.env.local` file in the root of the project and add your Google AI API Key.
+    ```
+    GOOGLE_API_KEY=your_api_key_here
+    ```
+
+4.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:9002](http://localhost:9002) in your browser to see the application.
+
 ## Core Features in Detail
 
 ### Mind Games Module
@@ -39,11 +67,6 @@ The technology stack was meticulously chosen to build a modern, scalable, and pe
     - **Framer Motion** was integrated to add fluid animations and page transitions, enhancing the overall user experience.
 - **Iconography:** **Lucide React** was used for its comprehensive library of clean, lightweight, and consistent icons.
 
-## Software Requirements
+## License
 
-To run this project locally, you will need the following software installed:
-- **Operating System:** Windows 10/11, macOS 11+, or a modern Linux distribution.
-- **Runtimes:** Node.js v20.x or higher, with npm v10.x or higher.
-- **Editor:** Visual Studio Code (Recommended).
-- **Browser:** The latest version of Chrome, Firefox, or Edge.
-- **Version Control:** Git is recommended for version control.
+This project is open source and licensed under the **MIT License**. See the [LICENSE](LICENSE) file for more details.
